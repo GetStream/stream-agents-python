@@ -1,0 +1,38 @@
+# Byte-compiled files and caches
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Distribution and packaging
+build/
+dist/
+*.egg-info/
+
+# Environments and credentials
+.venv
+.env
+.env.*
+.python-version
+
+# Model files that tests download
+*.onnx
+*.pt
+
+# What an agent directory was last synced as. Local to whoever ran it.
+.agent_sync
+
+# Editors and the OS
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code's local state; the skills are shared
+.claude/*
+!.claude/skills/
