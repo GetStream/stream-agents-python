@@ -2,7 +2,7 @@
 
 import numpy as np
 from getstream.video.rtc.track_util import AudioFormat, PcmData
-from vision_agents.plugins.local.tracks import LocalOutputAudioTrack
+from stream_agents.plugins.local.tracks import LocalOutputAudioTrack
 
 from .fakes import _FakeAudioOutput
 

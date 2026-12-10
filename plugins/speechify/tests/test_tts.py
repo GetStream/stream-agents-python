@@ -1,7 +1,7 @@
 import os
 
 import pytest
-from vision_agents.plugins import speechify
+from stream_agents.plugins import speechify
 
 
 def _require_speechify_api_key() -> str:
@@ -33,7 +33,7 @@ class TestSpeechifyTTS:
         try:
             assert (
                 tts.client._client_wrapper.get_headers()["Speechify-Caller"]
-                == "vision-agents"
+                == "stream-agents"
             )
         finally:
             await tts.close()

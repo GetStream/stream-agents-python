@@ -2235,7 +2235,7 @@ def _component_info(component: Component) -> dict[str, MetadataValue]:
 
     # Parse the package name to use as "provider"
     parts = type(component).__module__.split(".")
-    if len(parts) >= 3 and parts[0] == "vision_agents" and parts[1] == "plugins":
+    if len(parts) >= 3 and parts[0] == "stream_agents" and parts[1] == "plugins":
         provider = parts[2]
     else:
         provider = type(component).__name__
@@ -2267,11 +2267,11 @@ def _accelerated_defaults(
 ) -> tuple[EdgeTransport, LLM | AudioLLM | VideoLLM, User, Optional[Telephony]]:
     """Fill in the acceleration plugins when an agent is built from a stored config."""
     try:
-        from vision_agents.plugins import getstream, stream
+        from stream_agents.plugins import getstream, stream
     except ImportError as exc:
         raise ValueError(
-            "Agent(config=) needs vision-agents-plugins-stream and "
-            "vision-agents-plugins-getstream"
+            "Agent(config=) needs stream-agents-plugins-stream and "
+            "stream-agents-plugins-getstream"
         ) from exc
 
     if edge is None:

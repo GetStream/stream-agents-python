@@ -5,7 +5,7 @@ import base64
 import json
 from datetime import datetime
 
-from vision_agents.plugins import telnyx
+from stream_agents.plugins import telnyx
 
 
 class FakeWebSocket:

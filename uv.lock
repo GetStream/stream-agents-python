@@ -10,47 +10,47 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "vision-agents",
-    "vision-agents-plugins-anam",
-    "vision-agents-plugins-anthropic",
-    "vision-agents-plugins-assemblyai",
-    "vision-agents-plugins-aws",
-    "vision-agents-plugins-cartesia",
-    "vision-agents-plugins-decart",
-    "vision-agents-plugins-deepgram",
-    "vision-agents-plugins-elevenlabs",
-    "vision-agents-plugins-fast-whisper",
-    "vision-agents-plugins-fish",
-    "vision-agents-plugins-gemini",
-    "vision-agents-plugins-getstream",
-    "vision-agents-plugins-huggingface",
-    "vision-agents-plugins-inworld",
-    "vision-agents-plugins-kokoro",
-    "vision-agents-plugins-local",
-    "vision-agents-plugins-minimax",
-    "vision-agents-plugins-mistral",
-    "vision-agents-plugins-moondream",
-    "vision-agents-plugins-nvidia",
-    "vision-agents-plugins-omni",
-    "vision-agents-plugins-openai",
-    "vision-agents-plugins-openrouter",
-    "vision-agents-plugins-pocket",
-    "vision-agents-plugins-qdrant",
-    "vision-agents-plugins-qwen",
-    "vision-agents-plugins-roboflow",
-    "vision-agents-plugins-sarvam",
-    "vision-agents-plugins-smart-turn",
-    "vision-agents-plugins-speechify",
-    "vision-agents-plugins-stream",
-    "vision-agents-plugins-telnyx",
-    "vision-agents-plugins-tencent",
-    "vision-agents-plugins-turbopuffer",
-    "vision-agents-plugins-twelvelabs",
-    "vision-agents-plugins-twilio",
-    "vision-agents-plugins-ultralytics",
-    "vision-agents-plugins-vogent",
-    "vision-agents-plugins-wizper",
-    "vision-agents-plugins-xai",
+    "stream-agents",
+    "stream-agents-plugins-anam",
+    "stream-agents-plugins-anthropic",
+    "stream-agents-plugins-assemblyai",
+    "stream-agents-plugins-aws",
+    "stream-agents-plugins-cartesia",
+    "stream-agents-plugins-decart",
+    "stream-agents-plugins-deepgram",
+    "stream-agents-plugins-elevenlabs",
+    "stream-agents-plugins-fast-whisper",
+    "stream-agents-plugins-fish",
+    "stream-agents-plugins-gemini",
+    "stream-agents-plugins-getstream",
+    "stream-agents-plugins-huggingface",
+    "stream-agents-plugins-inworld",
+    "stream-agents-plugins-kokoro",
+    "stream-agents-plugins-local",
+    "stream-agents-plugins-minimax",
+    "stream-agents-plugins-mistral",
+    "stream-agents-plugins-moondream",
+    "stream-agents-plugins-nvidia",
+    "stream-agents-plugins-omni",
+    "stream-agents-plugins-openai",
+    "stream-agents-plugins-openrouter",
+    "stream-agents-plugins-pocket",
+    "stream-agents-plugins-qdrant",
+    "stream-agents-plugins-qwen",
+    "stream-agents-plugins-roboflow",
+    "stream-agents-plugins-sarvam",
+    "stream-agents-plugins-smart-turn",
+    "stream-agents-plugins-speechify",
+    "stream-agents-plugins-stream",
+    "stream-agents-plugins-telnyx",
+    "stream-agents-plugins-tencent",
+    "stream-agents-plugins-turbopuffer",
+    "stream-agents-plugins-twelvelabs",
+    "stream-agents-plugins-twilio",
+    "stream-agents-plugins-ultralytics",
+    "stream-agents-plugins-vogent",
+    "stream-agents-plugins-wizper",
+    "stream-agents-plugins-xai",
 ]
 overrides = [{ name = "numpy", specifier = ">=1.26.0,<2.0" }]
 build-constraints = [{ name = "cython", specifier = "<3.3" }]
@@ -6352,7 +6352,7 @@ wheels = [
 ]
 
 [[package]]
-name = "vision-agents"
+name = "stream-agents"
 source = { editable = "core" }
 dependencies = [
     { name = "aiortc" },
@@ -6374,25 +6374,25 @@ dependencies = [
 
 [package.optional-dependencies]
 anam = [
-    { name = "vision-agents-plugins-anam" },
+    { name = "stream-agents-plugins-anam" },
 ]
 anthropic = [
-    { name = "vision-agents-plugins-anthropic" },
+    { name = "stream-agents-plugins-anthropic" },
 ]
 assemblyai = [
-    { name = "vision-agents-plugins-assemblyai" },
+    { name = "stream-agents-plugins-assemblyai" },
 ]
 aws = [
-    { name = "vision-agents-plugins-aws" },
+    { name = "stream-agents-plugins-aws" },
 ]
 cartesia = [
-    { name = "vision-agents-plugins-cartesia" },
+    { name = "stream-agents-plugins-cartesia" },
 ]
 decart = [
-    { name = "vision-agents-plugins-decart" },
+    { name = "stream-agents-plugins-decart" },
 ]
 deepgram = [
-    { name = "vision-agents-plugins-deepgram" },
+    { name = "stream-agents-plugins-deepgram" },
 ]
 dev = [
     { name = "mypy" },
@@ -6400,106 +6400,106 @@ dev = [
     { name = "ruff" },
 ]
 elevenlabs = [
-    { name = "vision-agents-plugins-elevenlabs" },
+    { name = "stream-agents-plugins-elevenlabs" },
 ]
 fast-whisper = [
-    { name = "vision-agents-plugins-fast-whisper" },
+    { name = "stream-agents-plugins-fast-whisper" },
 ]
 fish = [
-    { name = "vision-agents-plugins-fish" },
+    { name = "stream-agents-plugins-fish" },
 ]
 gemini = [
-    { name = "vision-agents-plugins-gemini" },
+    { name = "stream-agents-plugins-gemini" },
 ]
 getstream = [
-    { name = "vision-agents-plugins-getstream" },
+    { name = "stream-agents-plugins-getstream" },
 ]
 huggingface = [
-    { name = "vision-agents-plugins-huggingface" },
+    { name = "stream-agents-plugins-huggingface" },
 ]
 inworld = [
-    { name = "vision-agents-plugins-inworld" },
+    { name = "stream-agents-plugins-inworld" },
 ]
 kokoro = [
-    { name = "vision-agents-plugins-kokoro" },
+    { name = "stream-agents-plugins-kokoro" },
 ]
 local = [
-    { name = "vision-agents-plugins-local" },
+    { name = "stream-agents-plugins-local" },
 ]
 minimax = [
-    { name = "vision-agents-plugins-minimax" },
+    { name = "stream-agents-plugins-minimax" },
 ]
 mistral = [
-    { name = "vision-agents-plugins-mistral" },
+    { name = "stream-agents-plugins-mistral" },
 ]
 moondream = [
-    { name = "vision-agents-plugins-moondream" },
+    { name = "stream-agents-plugins-moondream" },
 ]
 nvidia = [
-    { name = "vision-agents-plugins-nvidia" },
+    { name = "stream-agents-plugins-nvidia" },
 ]
 omni = [
-    { name = "vision-agents-plugins-omni" },
+    { name = "stream-agents-plugins-omni" },
 ]
 openai = [
-    { name = "vision-agents-plugins-openai" },
+    { name = "stream-agents-plugins-openai" },
 ]
 openrouter = [
-    { name = "vision-agents-plugins-openrouter" },
+    { name = "stream-agents-plugins-openrouter" },
 ]
 pocket = [
-    { name = "vision-agents-plugins-pocket" },
+    { name = "stream-agents-plugins-pocket" },
 ]
 qdrant = [
-    { name = "vision-agents-plugins-qdrant" },
+    { name = "stream-agents-plugins-qdrant" },
 ]
 qwen = [
-    { name = "vision-agents-plugins-qwen" },
+    { name = "stream-agents-plugins-qwen" },
 ]
 redis = [
     { name = "redis", extra = ["hiredis"] },
 ]
 roboflow = [
-    { name = "vision-agents-plugins-roboflow" },
+    { name = "stream-agents-plugins-roboflow" },
 ]
 sarvam = [
-    { name = "vision-agents-plugins-sarvam" },
+    { name = "stream-agents-plugins-sarvam" },
 ]
 smart-turn = [
-    { name = "vision-agents-plugins-smart-turn" },
+    { name = "stream-agents-plugins-smart-turn" },
 ]
 speechify = [
-    { name = "vision-agents-plugins-speechify" },
+    { name = "stream-agents-plugins-speechify" },
 ]
 stream = [
-    { name = "vision-agents-plugins-stream" },
+    { name = "stream-agents-plugins-stream" },
 ]
 telnyx = [
-    { name = "vision-agents-plugins-telnyx" },
+    { name = "stream-agents-plugins-telnyx" },
 ]
 tencent = [
-    { name = "vision-agents-plugins-tencent", marker = "sys_platform == 'linux'" },
+    { name = "stream-agents-plugins-tencent", marker = "sys_platform == 'linux'" },
 ]
 turbopuffer = [
-    { name = "vision-agents-plugins-turbopuffer" },
+    { name = "stream-agents-plugins-turbopuffer" },
 ]
 twelvelabs = [
-    { name = "vision-agents-plugins-twelvelabs" },
+    { name = "stream-agents-plugins-twelvelabs" },
 ]
 twilio = [
-    { name = "vision-agents-plugins-twilio" },
+    { name = "stream-agents-plugins-twilio" },
 ]
 ultralytics = [
-    { name = "vision-agents-plugins-ultralytics" },
+    { name = "stream-agents-plugins-ultralytics" },
 ]
 vogent = [
-    { name = "vision-agents-plugins-vogent" },
+    { name = "stream-agents-plugins-vogent" },
 ]
 wizper = [
-    { name = "vision-agents-plugins-wizper" },
+    { name = "stream-agents-plugins-wizper" },
 ]
 xai = [
-    { name = "vision-agents-plugins-xai" },
+    { name = "stream-agents-plugins-xai" },
 ]
 
 [package.metadata]
@@ -6523,55 +6523,55 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "urllib3", specifier = ">=2.6.3" },
     { name = "uvicorn", specifier = ">=0.38.0" },
-    { name = "vision-agents-plugins-anam", marker = "extra == 'anam'", editable = "plugins/anam" },
-    { name = "vision-agents-plugins-anthropic", marker = "extra == 'anthropic'", editable = "plugins/anthropic" },
-    { name = "vision-agents-plugins-assemblyai", marker = "extra == 'assemblyai'", editable = "plugins/assemblyai" },
-    { name = "vision-agents-plugins-aws", marker = "extra == 'aws'", editable = "plugins/aws" },
-    { name = "vision-agents-plugins-cartesia", marker = "extra == 'cartesia'", editable = "plugins/cartesia" },
-    { name = "vision-agents-plugins-decart", marker = "extra == 'decart'", editable = "plugins/decart" },
-    { name = "vision-agents-plugins-deepgram", marker = "extra == 'deepgram'", editable = "plugins/deepgram" },
-    { name = "vision-agents-plugins-elevenlabs", marker = "extra == 'elevenlabs'", editable = "plugins/elevenlabs" },
-    { name = "vision-agents-plugins-fast-whisper", marker = "extra == 'fast-whisper'", editable = "plugins/fast_whisper" },
-    { name = "vision-agents-plugins-fish", marker = "extra == 'fish'", editable = "plugins/fish" },
-    { name = "vision-agents-plugins-gemini", marker = "extra == 'gemini'", editable = "plugins/gemini" },
-    { name = "vision-agents-plugins-getstream", marker = "extra == 'getstream'", editable = "plugins/getstream" },
-    { name = "vision-agents-plugins-huggingface", marker = "extra == 'huggingface'", editable = "plugins/huggingface" },
-    { name = "vision-agents-plugins-inworld", marker = "extra == 'inworld'", editable = "plugins/inworld" },
-    { name = "vision-agents-plugins-kokoro", marker = "extra == 'kokoro'", editable = "plugins/kokoro" },
-    { name = "vision-agents-plugins-local", marker = "extra == 'local'", editable = "plugins/local" },
-    { name = "vision-agents-plugins-minimax", marker = "extra == 'minimax'", editable = "plugins/minimax" },
-    { name = "vision-agents-plugins-mistral", marker = "extra == 'mistral'", editable = "plugins/mistral" },
-    { name = "vision-agents-plugins-moondream", marker = "extra == 'moondream'", editable = "plugins/moondream" },
-    { name = "vision-agents-plugins-nvidia", marker = "extra == 'nvidia'", editable = "plugins/nvidia" },
-    { name = "vision-agents-plugins-omni", marker = "extra == 'omni'", editable = "plugins/omni" },
-    { name = "vision-agents-plugins-openai", marker = "extra == 'openai'", editable = "plugins/openai" },
-    { name = "vision-agents-plugins-openrouter", marker = "extra == 'openrouter'", editable = "plugins/openrouter" },
-    { name = "vision-agents-plugins-pocket", marker = "extra == 'pocket'", editable = "plugins/pocket" },
-    { name = "vision-agents-plugins-qdrant", marker = "extra == 'qdrant'", editable = "plugins/qdrant" },
-    { name = "vision-agents-plugins-qwen", marker = "extra == 'qwen'", editable = "plugins/qwen" },
-    { name = "vision-agents-plugins-roboflow", marker = "extra == 'roboflow'", editable = "plugins/roboflow" },
-    { name = "vision-agents-plugins-sarvam", marker = "extra == 'sarvam'", editable = "plugins/sarvam" },
-    { name = "vision-agents-plugins-smart-turn", marker = "extra == 'smart-turn'", editable = "plugins/smart_turn" },
-    { name = "vision-agents-plugins-speechify", marker = "extra == 'speechify'", editable = "plugins/speechify" },
-    { name = "vision-agents-plugins-stream", marker = "extra == 'stream'", editable = "plugins/stream" },
-    { name = "vision-agents-plugins-telnyx", marker = "extra == 'telnyx'", editable = "plugins/telnyx" },
-    { name = "vision-agents-plugins-tencent", marker = "sys_platform == 'linux' and extra == 'tencent'", editable = "plugins/tencent" },
-    { name = "vision-agents-plugins-turbopuffer", marker = "extra == 'turbopuffer'", editable = "plugins/turbopuffer" },
-    { name = "vision-agents-plugins-twelvelabs", marker = "extra == 'twelvelabs'", editable = "plugins/twelvelabs" },
-    { name = "vision-agents-plugins-twilio", marker = "extra == 'twilio'", editable = "plugins/twilio" },
-    { name = "vision-agents-plugins-ultralytics", marker = "extra == 'ultralytics'", editable = "plugins/ultralytics" },
-    { name = "vision-agents-plugins-vogent", marker = "extra == 'vogent'", editable = "plugins/vogent" },
-    { name = "vision-agents-plugins-wizper", marker = "extra == 'wizper'", editable = "plugins/wizper" },
-    { name = "vision-agents-plugins-xai", marker = "extra == 'xai'", editable = "plugins/xai" },
+    { name = "stream-agents-plugins-anam", marker = "extra == 'anam'", editable = "plugins/anam" },
+    { name = "stream-agents-plugins-anthropic", marker = "extra == 'anthropic'", editable = "plugins/anthropic" },
+    { name = "stream-agents-plugins-assemblyai", marker = "extra == 'assemblyai'", editable = "plugins/assemblyai" },
+    { name = "stream-agents-plugins-aws", marker = "extra == 'aws'", editable = "plugins/aws" },
+    { name = "stream-agents-plugins-cartesia", marker = "extra == 'cartesia'", editable = "plugins/cartesia" },
+    { name = "stream-agents-plugins-decart", marker = "extra == 'decart'", editable = "plugins/decart" },
+    { name = "stream-agents-plugins-deepgram", marker = "extra == 'deepgram'", editable = "plugins/deepgram" },
+    { name = "stream-agents-plugins-elevenlabs", marker = "extra == 'elevenlabs'", editable = "plugins/elevenlabs" },
+    { name = "stream-agents-plugins-fast-whisper", marker = "extra == 'fast-whisper'", editable = "plugins/fast_whisper" },
+    { name = "stream-agents-plugins-fish", marker = "extra == 'fish'", editable = "plugins/fish" },
+    { name = "stream-agents-plugins-gemini", marker = "extra == 'gemini'", editable = "plugins/gemini" },
+    { name = "stream-agents-plugins-getstream", marker = "extra == 'getstream'", editable = "plugins/getstream" },
+    { name = "stream-agents-plugins-huggingface", marker = "extra == 'huggingface'", editable = "plugins/huggingface" },
+    { name = "stream-agents-plugins-inworld", marker = "extra == 'inworld'", editable = "plugins/inworld" },
+    { name = "stream-agents-plugins-kokoro", marker = "extra == 'kokoro'", editable = "plugins/kokoro" },
+    { name = "stream-agents-plugins-local", marker = "extra == 'local'", editable = "plugins/local" },
+    { name = "stream-agents-plugins-minimax", marker = "extra == 'minimax'", editable = "plugins/minimax" },
+    { name = "stream-agents-plugins-mistral", marker = "extra == 'mistral'", editable = "plugins/mistral" },
+    { name = "stream-agents-plugins-moondream", marker = "extra == 'moondream'", editable = "plugins/moondream" },
+    { name = "stream-agents-plugins-nvidia", marker = "extra == 'nvidia'", editable = "plugins/nvidia" },
+    { name = "stream-agents-plugins-omni", marker = "extra == 'omni'", editable = "plugins/omni" },
+    { name = "stream-agents-plugins-openai", marker = "extra == 'openai'", editable = "plugins/openai" },
+    { name = "stream-agents-plugins-openrouter", marker = "extra == 'openrouter'", editable = "plugins/openrouter" },
+    { name = "stream-agents-plugins-pocket", marker = "extra == 'pocket'", editable = "plugins/pocket" },
+    { name = "stream-agents-plugins-qdrant", marker = "extra == 'qdrant'", editable = "plugins/qdrant" },
+    { name = "stream-agents-plugins-qwen", marker = "extra == 'qwen'", editable = "plugins/qwen" },
+    { name = "stream-agents-plugins-roboflow", marker = "extra == 'roboflow'", editable = "plugins/roboflow" },
+    { name = "stream-agents-plugins-sarvam", marker = "extra == 'sarvam'", editable = "plugins/sarvam" },
+    { name = "stream-agents-plugins-smart-turn", marker = "extra == 'smart-turn'", editable = "plugins/smart_turn" },
+    { name = "stream-agents-plugins-speechify", marker = "extra == 'speechify'", editable = "plugins/speechify" },
+    { name = "stream-agents-plugins-stream", marker = "extra == 'stream'", editable = "plugins/stream" },
+    { name = "stream-agents-plugins-telnyx", marker = "extra == 'telnyx'", editable = "plugins/telnyx" },
+    { name = "stream-agents-plugins-tencent", marker = "sys_platform == 'linux' and extra == 'tencent'", editable = "plugins/tencent" },
+    { name = "stream-agents-plugins-turbopuffer", marker = "extra == 'turbopuffer'", editable = "plugins/turbopuffer" },
+    { name = "stream-agents-plugins-twelvelabs", marker = "extra == 'twelvelabs'", editable = "plugins/twelvelabs" },
+    { name = "stream-agents-plugins-twilio", marker = "extra == 'twilio'", editable = "plugins/twilio" },
+    { name = "stream-agents-plugins-ultralytics", marker = "extra == 'ultralytics'", editable = "plugins/ultralytics" },
+    { name = "stream-agents-plugins-vogent", marker = "extra == 'vogent'", editable = "plugins/vogent" },
+    { name = "stream-agents-plugins-wizper", marker = "extra == 'wizper'", editable = "plugins/wizper" },
+    { name = "stream-agents-plugins-xai", marker = "extra == 'xai'", editable = "plugins/xai" },
 ]
 provides-extras = ["anam", "anthropic", "assemblyai", "aws", "cartesia", "decart", "deepgram", "dev", "elevenlabs", "fast-whisper", "fish", "gemini", "getstream", "huggingface", "inworld", "kokoro", "local", "minimax", "mistral", "moondream", "nvidia", "omni", "openai", "openrouter", "pocket", "qdrant", "qwen", "redis", "roboflow", "sarvam", "smart-turn", "speechify", "stream", "telnyx", "tencent", "turbopuffer", "twelvelabs", "twilio", "ultralytics", "vogent", "wizper", "xai"]
 
 [[package]]
-name = "vision-agents-plugins-anam"
+name = "stream-agents-plugins-anam"
 source = { editable = "plugins/anam" }
 dependencies = [
     { name = "anam" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6583,7 +6583,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "anam", specifier = ">=0.6.0,<0.7" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6593,11 +6593,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-anthropic"
+name = "stream-agents-plugins-anthropic"
 source = { editable = "plugins/anthropic" }
 dependencies = [
     { name = "anthropic" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6609,7 +6609,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", specifier = ">=0.7.0,<1" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6619,11 +6619,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-assemblyai"
+name = "stream-agents-plugins-assemblyai"
 source = { editable = "plugins/assemblyai" }
 dependencies = [
     { name = "aiohttp" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6635,7 +6635,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.13.3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6645,14 +6645,14 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-aws"
+name = "stream-agents-plugins-aws"
 source = { editable = "plugins/aws" }
 dependencies = [
     { name = "aws-sdk-bedrock-runtime" },
     { name = "aws-sdk-transcribe-streaming" },
     { name = "boto3" },
     { name = "onnxruntime" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6667,7 +6667,7 @@ requires-dist = [
     { name = "aws-sdk-transcribe-streaming", specifier = ">=0.5.0,<1" },
     { name = "boto3", specifier = ">=1.42.65,<2" },
     { name = "onnxruntime", specifier = ">=1.16.1,<2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6677,11 +6677,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-cartesia"
+name = "stream-agents-plugins-cartesia"
 source = { editable = "plugins/cartesia" }
 dependencies = [
     { name = "cartesia" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
     { name = "websockets" },
 ]
 
@@ -6694,7 +6694,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cartesia", specifier = ">=3.0.2,<3.1" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
     { name = "websockets", specifier = ">=15.0.1,<16" },
 ]
 
@@ -6705,11 +6705,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-decart"
+name = "stream-agents-plugins-decart"
 source = { editable = "plugins/decart" }
 dependencies = [
     { name = "decart" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6721,7 +6721,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "decart", specifier = ">=0.0.34,<0.0.36" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6731,11 +6731,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-deepgram"
+name = "stream-agents-plugins-deepgram"
 source = { editable = "plugins/deepgram" }
 dependencies = [
     { name = "deepgram-sdk" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6747,7 +6747,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "deepgram-sdk", specifier = ">=7.7.0,<7.8.0" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6757,11 +6757,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-elevenlabs"
+name = "stream-agents-plugins-elevenlabs"
 source = { editable = "plugins/elevenlabs" }
 dependencies = [
     { name = "elevenlabs" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6773,7 +6773,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "elevenlabs", specifier = ">=2.38.1,<3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6783,11 +6783,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-fast-whisper"
+name = "stream-agents-plugins-fast-whisper"
 source = { editable = "plugins/fast_whisper" }
 dependencies = [
     { name = "faster-whisper" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6799,7 +6799,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "faster-whisper", specifier = ">=1.2.1,<2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6809,11 +6809,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-fish"
+name = "stream-agents-plugins-fish"
 source = { editable = "plugins/fish" }
 dependencies = [
     { name = "fish-audio-sdk" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6825,7 +6825,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fish-audio-sdk", specifier = ">=1.3.0,<2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6835,11 +6835,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-gemini"
+name = "stream-agents-plugins-gemini"
 source = { editable = "plugins/gemini" }
 dependencies = [
     { name = "google-genai" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6852,7 +6852,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "google-genai", specifier = ">=2.19.0,<3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6863,11 +6863,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-getstream"
+name = "stream-agents-plugins-getstream"
 source = { editable = "plugins/getstream" }
 dependencies = [
     { name = "getstream", extra = ["telemetry", "webrtc"] },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6879,7 +6879,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "getstream", extras = ["telemetry", "webrtc"], specifier = ">=4.1.0,<5" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -6889,11 +6889,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-huggingface"
+name = "stream-agents-plugins-huggingface"
 source = { editable = "plugins/huggingface" }
 dependencies = [
     { name = "huggingface-hub" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.optional-dependencies]
@@ -6933,7 +6933,7 @@ requires-dist = [
     { name = "torch", marker = "extra == 'transformers-quantized'", specifier = ">=2.0.0,<3" },
     { name = "transformers", marker = "extra == 'transformers'", specifier = ">=4.45.0,<5" },
     { name = "transformers", marker = "extra == 'transformers-quantized'", specifier = ">=4.45.0,<5" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 provides-extras = ["transformers", "transformers-quantized"]
 
@@ -6944,14 +6944,14 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-inworld"
+name = "stream-agents-plugins-inworld"
 source = { editable = "plugins/inworld" }
 dependencies = [
     { name = "aiortc" },
     { name = "httpx" },
     { name = "openai", extra = ["realtime"] },
-    { name = "vision-agents" },
-    { name = "vision-agents-plugins-openai" },
+    { name = "stream-agents" },
+    { name = "stream-agents-plugins-openai" },
     { name = "websockets" },
 ]
 
@@ -6966,8 +6966,8 @@ requires-dist = [
     { name = "aiortc", specifier = ">=1.9" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "openai", extras = ["realtime"], specifier = ">=2.26.0,<3" },
-    { name = "vision-agents", editable = "core" },
-    { name = "vision-agents-plugins-openai", editable = "plugins/openai" },
+    { name = "stream-agents", editable = "core" },
+    { name = "stream-agents-plugins-openai", editable = "plugins/openai" },
     { name = "websockets", specifier = ">=14.0" },
 ]
 
@@ -6978,13 +6978,13 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-kokoro"
+name = "stream-agents-plugins-kokoro"
 source = { editable = "plugins/kokoro" }
 dependencies = [
     { name = "kokoro" },
     { name = "misaki", extra = ["en"] },
     { name = "numpy" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -6998,7 +6998,7 @@ requires-dist = [
     { name = "kokoro", specifier = ">=0.9.4" },
     { name = "misaki", extras = ["en"], specifier = ">=0.9.4" },
     { name = "numpy", specifier = ">=2.2.6,<2.3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7008,13 +7008,13 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-local"
+name = "stream-agents-plugins-local"
 source = { editable = "plugins/local" }
 dependencies = [
     { name = "aiortc" },
     { name = "av" },
     { name = "sounddevice" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7028,7 +7028,7 @@ requires-dist = [
     { name = "aiortc", specifier = ">=1.14.0,<1.15.0" },
     { name = "av", specifier = ">=14.2.0,<17" },
     { name = "sounddevice", specifier = ">=0.5.0" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7038,12 +7038,12 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-minimax"
+name = "stream-agents-plugins-minimax"
 source = { editable = "plugins/minimax" }
 dependencies = [
     { name = "openai" },
-    { name = "vision-agents" },
-    { name = "vision-agents-plugins-openai" },
+    { name = "stream-agents" },
+    { name = "stream-agents-plugins-openai" },
 ]
 
 [package.dev-dependencies]
@@ -7055,8 +7055,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "openai", specifier = ">=2.26.0,<3" },
-    { name = "vision-agents", editable = "core" },
-    { name = "vision-agents-plugins-openai", editable = "plugins/openai" },
+    { name = "stream-agents", editable = "core" },
+    { name = "stream-agents-plugins-openai", editable = "plugins/openai" },
 ]
 
 [package.metadata.requires-dev]
@@ -7066,11 +7066,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-mistral"
+name = "stream-agents-plugins-mistral"
 source = { editable = "plugins/mistral" }
 dependencies = [
     { name = "mistralai", extra = ["realtime"] },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7082,7 +7082,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "mistralai", extras = ["realtime"], specifier = ">=1.12.4,<2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7092,7 +7092,7 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-moondream"
+name = "stream-agents-plugins-moondream"
 source = { editable = "plugins/moondream" }
 dependencies = [
     { name = "accelerate" },
@@ -7103,7 +7103,7 @@ dependencies = [
     { name = "pillow" },
     { name = "torch" },
     { name = "transformers" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7121,7 +7121,7 @@ requires-dist = [
     { name = "pillow", specifier = ">=10.4.0,<11" },
     { name = "torch", specifier = ">=2.10.0,<3" },
     { name = "transformers", specifier = ">=4.57.6,<5" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7131,11 +7131,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-nvidia"
+name = "stream-agents-plugins-nvidia"
 source = { editable = "plugins/nvidia" }
 dependencies = [
     { name = "aiohttp" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7147,7 +7147,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.13.3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7157,7 +7157,7 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-omni"
+name = "stream-agents-plugins-omni"
 source = { editable = "plugins/omni" }
 dependencies = [
     { name = "getstream" },
@@ -7179,11 +7179,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-openai"
+name = "stream-agents-plugins-openai"
 source = { editable = "plugins/openai" }
 dependencies = [
     { name = "openai", extra = ["realtime"] },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7195,7 +7195,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "openai", extras = ["realtime"], specifier = ">=2.26.0,<3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7205,11 +7205,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-openrouter"
+name = "stream-agents-plugins-openrouter"
 source = { editable = "plugins/openrouter" }
 dependencies = [
     { name = "openai" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7221,7 +7221,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "openai", specifier = ">=2.26.0,<3" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7231,11 +7231,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-pocket"
+name = "stream-agents-plugins-pocket"
 source = { editable = "plugins/pocket" }
 dependencies = [
     { name = "pocket-tts" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7247,7 +7247,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "pocket-tts", specifier = ">=1.1.1" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7257,12 +7257,12 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-qdrant"
+name = "stream-agents-plugins-qdrant"
 source = { editable = "plugins/qdrant" }
 dependencies = [
     { name = "langchain-text-splitters" },
     { name = "qdrant-client", extra = ["fastembed"] },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7276,7 +7276,7 @@ dev = [
 requires-dist = [
     { name = "langchain-text-splitters", specifier = ">=1.1.1" },
     { name = "qdrant-client", extras = ["fastembed"], specifier = ">=1.12.0,<1.18.0" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7287,11 +7287,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-qwen"
+name = "stream-agents-plugins-qwen"
 source = { editable = "plugins/qwen" }
 dependencies = [
     { name = "numpy" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
     { name = "websockets" },
 ]
 
@@ -7304,7 +7304,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "numpy" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
     { name = "websockets", specifier = ">=15.0.1" },
 ]
 
@@ -7315,14 +7315,14 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-roboflow"
+name = "stream-agents-plugins-roboflow"
 source = { editable = "plugins/roboflow" }
 dependencies = [
     { name = "inference-sdk" },
     { name = "numpy" },
     { name = "rfdetr" },
     { name = "supervision" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7337,7 +7337,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.0.0" },
     { name = "rfdetr", specifier = ">=1.4.3" },
     { name = "supervision", specifier = ">=0.21.0,<0.28" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7347,12 +7347,12 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-sarvam"
+name = "stream-agents-plugins-sarvam"
 source = { editable = "plugins/sarvam" }
 dependencies = [
     { name = "aiohttp" },
-    { name = "vision-agents" },
-    { name = "vision-agents-plugins-openai" },
+    { name = "stream-agents" },
+    { name = "stream-agents-plugins-openai" },
 ]
 
 [package.dev-dependencies]
@@ -7364,8 +7364,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.13.3" },
-    { name = "vision-agents", editable = "core" },
-    { name = "vision-agents-plugins-openai", editable = "plugins/openai" },
+    { name = "stream-agents", editable = "core" },
+    { name = "stream-agents-plugins-openai", editable = "plugins/openai" },
 ]
 
 [package.metadata.requires-dev]
@@ -7375,14 +7375,14 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-smart-turn"
+name = "stream-agents-plugins-smart-turn"
 source = { editable = "plugins/smart_turn" }
 dependencies = [
     { name = "httpx" },
     { name = "numpy" },
     { name = "onnxruntime" },
     { name = "transformers" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7397,7 +7397,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.2.6,<2.3" },
     { name = "onnxruntime", specifier = ">=1.24.3,<2" },
     { name = "transformers", specifier = ">=4.57.6,<5" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7407,11 +7407,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-speechify"
+name = "stream-agents-plugins-speechify"
 source = { editable = "plugins/speechify" }
 dependencies = [
     { name = "speechify-api" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7423,7 +7423,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "speechify-api", specifier = ">=3.0.1" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7433,14 +7433,14 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-stream"
+name = "stream-agents-plugins-stream"
 source = { editable = "plugins/stream" }
 dependencies = [
     { name = "aiohttp" },
     { name = "attrs" },
     { name = "httpx" },
     { name = "pyyaml" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7455,7 +7455,7 @@ requires-dist = [
     { name = "attrs", specifier = ">=23.2" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7465,15 +7465,15 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-telnyx"
+name = "stream-agents-plugins-telnyx"
 source = { editable = "plugins/telnyx" }
 dependencies = [
     { name = "aiohttp" },
     { name = "cryptography" },
     { name = "fastapi" },
     { name = "numpy" },
-    { name = "vision-agents" },
-    { name = "vision-agents-plugins-openai" },
+    { name = "stream-agents" },
+    { name = "stream-agents-plugins-openai" },
 ]
 
 [package.dev-dependencies]
@@ -7488,8 +7488,8 @@ requires-dist = [
     { name = "cryptography", specifier = ">=44.0.0" },
     { name = "fastapi", specifier = ">=0.135.1" },
     { name = "numpy", specifier = ">=1.24.0" },
-    { name = "vision-agents", editable = "core" },
-    { name = "vision-agents-plugins-openai", editable = "plugins/openai" },
+    { name = "stream-agents", editable = "core" },
+    { name = "stream-agents-plugins-openai", editable = "plugins/openai" },
 ]
 
 [package.metadata.requires-dev]
@@ -7499,12 +7499,12 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-tencent"
+name = "stream-agents-plugins-tencent"
 source = { editable = "plugins/tencent" }
 dependencies = [
     { name = "liteav", marker = "sys_platform == 'linux'" },
     { name = "tls-sig-api-v2" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7517,7 +7517,7 @@ dev = [
 requires-dist = [
     { name = "liteav", marker = "sys_platform == 'linux'", specifier = ">=13.2" },
     { name = "tls-sig-api-v2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7527,13 +7527,13 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-turbopuffer"
+name = "stream-agents-plugins-turbopuffer"
 source = { editable = "plugins/turbopuffer" }
 dependencies = [
     { name = "langchain-google-genai" },
     { name = "langchain-text-splitters" },
     { name = "turbopuffer" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7547,7 +7547,7 @@ requires-dist = [
     { name = "langchain-google-genai", specifier = ">=4.2.1" },
     { name = "langchain-text-splitters", specifier = ">=1.1.1" },
     { name = "turbopuffer", specifier = ">=1.17.0,<1.22" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7557,12 +7557,12 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-twelvelabs"
+name = "stream-agents-plugins-twelvelabs"
 source = { editable = "plugins/twelvelabs" }
 dependencies = [
     { name = "av" },
     { name = "twelvelabs" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7576,7 +7576,7 @@ dev = [
 requires-dist = [
     { name = "av", specifier = ">=12.0.0" },
     { name = "twelvelabs", specifier = ">=1.2.8,<2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7587,13 +7587,13 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-twilio"
+name = "stream-agents-plugins-twilio"
 source = { editable = "plugins/twilio" }
 dependencies = [
     { name = "fastapi" },
     { name = "numpy" },
     { name = "twilio" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7607,7 +7607,7 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.135.1" },
     { name = "numpy", specifier = ">=1.24.0" },
     { name = "twilio", specifier = ">=9.10.3,<10" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7617,12 +7617,12 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-ultralytics"
+name = "stream-agents-plugins-ultralytics"
 source = { editable = "plugins/ultralytics" }
 dependencies = [
     { name = "numpy" },
     { name = "ultralytics" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7635,7 +7635,7 @@ dev = [
 requires-dist = [
     { name = "numpy", specifier = ">=2.0.0" },
     { name = "ultralytics", specifier = ">=8.4.21" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7645,13 +7645,13 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-vogent"
+name = "stream-agents-plugins-vogent"
 source = { editable = "plugins/vogent" }
 dependencies = [
     { name = "faster-whisper" },
     { name = "httpx" },
     { name = "onnxruntime" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
     { name = "vogent-turn" },
 ]
 
@@ -7659,7 +7659,7 @@ dependencies = [
 dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
-    { name = "vision-agents-plugins-deepgram" },
+    { name = "stream-agents-plugins-deepgram" },
 ]
 
 [package.metadata]
@@ -7667,7 +7667,7 @@ requires-dist = [
     { name = "faster-whisper", specifier = ">=1.2.1,<2" },
     { name = "httpx", specifier = ">=0.28.1,<1" },
     { name = "onnxruntime", specifier = ">=1.24.3,<2" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
     { name = "vogent-turn", specifier = ">=0.1.1,<1" },
 ]
 
@@ -7675,15 +7675,15 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = ">=8.4.1" },
     { name = "pytest-asyncio", specifier = ">=1.0.0" },
-    { name = "vision-agents-plugins-deepgram", editable = "plugins/deepgram" },
+    { name = "stream-agents-plugins-deepgram", editable = "plugins/deepgram" },
 ]
 
 [[package]]
-name = "vision-agents-plugins-wizper"
+name = "stream-agents-plugins-wizper"
 source = { editable = "plugins/wizper" }
 dependencies = [
     { name = "fal-client" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
 ]
 
 [package.dev-dependencies]
@@ -7696,7 +7696,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fal-client", specifier = ">=0.13.1" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
 ]
 
 [package.metadata.requires-dev]
@@ -7707,11 +7707,11 @@ dev = [
 ]
 
 [[package]]
-name = "vision-agents-plugins-xai"
+name = "stream-agents-plugins-xai"
 source = { editable = "plugins/xai" }
 dependencies = [
     { name = "aiohttp" },
-    { name = "vision-agents" },
+    { name = "stream-agents" },
     { name = "websockets" },
     { name = "xai-sdk" },
 ]
@@ -7732,7 +7732,7 @@ dev = [
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.13.3,<4" },
     { name = "pydub", marker = "extra == 'mp3'", specifier = ">=0.25" },
-    { name = "vision-agents", editable = "core" },
+    { name = "stream-agents", editable = "core" },
     { name = "websockets", specifier = ">=15.0,<16" },
     { name = "xai-sdk", specifier = ">=1.8.0,<2" },
 ]

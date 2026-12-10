@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from vision_agents.cli.agent import agent_cmd
-from vision_agents.cli.init import init_cmd
+from stream_agents.cli.agent import agent_cmd
+from stream_agents.cli.init import init_cmd
 
 
 class TestInitCommand:
@@ -46,7 +46,7 @@ class TestInitCommand:
         result = runner.invoke(init_cmd, [])
         assert result.exit_code != 0
         assert "agent name is required" in result.output
-        assert "vision-agents init my-agent" in result.output
+        assert "stream-agents init my-agent" in result.output
 
 
 class TestAgentCommand:
@@ -69,13 +69,13 @@ class TestAgentCommand:
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
         assert result.exit_code != 0
-        assert "[tool.vision-agents.agent]" in result.output
+        assert "[tool.stream-agents.agent]" in result.output
 
     def test_errors_when_entrypoint_is_not_module_attribute_form(
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "agent.py"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "agent.py"\n'
         )
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
@@ -86,7 +86,7 @@ class TestAgentCommand:
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "agent:runner:extra"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "agent:runner:extra"\n'
         )
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
@@ -97,7 +97,7 @@ class TestAgentCommand:
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "agent.py:runner"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "agent.py:runner"\n'
         )
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
@@ -109,7 +109,7 @@ class TestAgentCommand:
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "no_such_mod:runner"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "no_such_mod:runner"\n'
         )
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
@@ -120,21 +120,21 @@ class TestAgentCommand:
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "stub_attr_missing:runner"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "stub_attr_missing:runner"\n'
         )
         (tmp_path / "stub_attr_missing.py").write_text("present = 1\n")
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
         assert result.exit_code != 0
         assert "has no attribute 'runner'" in result.output
-        assert "tool.vision-agents.agent.entrypoint" in result.output
+        assert "tool.stream-agents.agent.entrypoint" in result.output
         assert str(tmp_path / "pyproject.toml") in result.output
 
     def test_attribute_missing_suggests_close_match(
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "stub_typo:runneraa"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "stub_typo:runneraa"\n'
         )
         (tmp_path / "stub_typo.py").write_text("runner = 1\n")
         monkeypatch.chdir(tmp_path)
@@ -142,27 +142,27 @@ class TestAgentCommand:
         assert result.exit_code != 0
         assert "Did you mean 'stub_typo:runner'?" in result.output
 
-    def test_errors_when_vision_agents_section_is_not_a_table(
+    def test_errors_when_stream_agents_section_is_not_a_table(
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
-        (tmp_path / "pyproject.toml").write_text('[tool]\nvision-agents = "oops"\n')
+        (tmp_path / "pyproject.toml").write_text('[tool]\nstream-agents = "oops"\n')
         monkeypatch.chdir(tmp_path)
         result = runner.invoke(agent_cmd, [])
         assert result.exit_code != 0
-        assert "[tool.vision-agents.agent]" in result.output
+        assert "[tool.stream-agents.agent]" in result.output
 
     def test_dispatches_to_dotted_module_entrypoint(
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         log_file = tmp_path / "called.txt"
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "pkg.api:runner"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "pkg.api:runner"\n'
         )
         pkg = tmp_path / "pkg"
         pkg.mkdir()
         (pkg / "__init__.py").write_text("")
         (pkg / "api.py").write_text(
-            "from vision_agents.core import Runner\n"
+            "from stream_agents.core import Runner\n"
             "class _Runner(Runner):\n"
             "    def __init__(self): pass\n"
             "    def cli(self, args=None):\n"
@@ -179,10 +179,10 @@ class TestAgentCommand:
     ):
         log_file = tmp_path / "called.txt"
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "stub_runner:runner"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "stub_runner:runner"\n'
         )
         (tmp_path / "stub_runner.py").write_text(
-            "from vision_agents.core import Runner\n"
+            "from stream_agents.core import Runner\n"
             "class _Runner(Runner):\n"
             "    def __init__(self): pass\n"
             "    def cli(self, args=None):\n"
@@ -198,7 +198,7 @@ class TestAgentCommand:
         self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ):
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "stub_not_runner:thing"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "stub_not_runner:thing"\n'
         )
         (tmp_path / "stub_not_runner.py").write_text(
             "class Thing:\n    def cli(self): pass\nthing = Thing()\n"
@@ -214,11 +214,11 @@ class TestAgentCommand:
     ):
         log_file = tmp_path / "called.txt"
         (tmp_path / "pyproject.toml").write_text(
-            '[tool.vision-agents.agent]\nentrypoint = "wrong:runner"\n'
+            '[tool.stream-agents.agent]\nentrypoint = "wrong:runner"\n'
         )
         (tmp_path / "override_mod.py").write_text(
             "import sys\n"
-            "from vision_agents.core import Runner\n"
+            "from stream_agents.core import Runner\n"
             "class _Runner(Runner):\n"
             "    def __init__(self): pass\n"
             "    def cli(self, args=None):\n"
@@ -235,7 +235,7 @@ class TestAgentCommand:
     ):
         log_file = tmp_path / "called.txt"
         (tmp_path / "noconfig_mod.py").write_text(
-            "from vision_agents.core import Runner\n"
+            "from stream_agents.core import Runner\n"
             "class _Runner(Runner):\n"
             "    def __init__(self): pass\n"
             "    def cli(self, args=None):\n"

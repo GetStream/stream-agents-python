@@ -23,8 +23,8 @@ import torch
 from PIL import Image
 import av
 
-from vision_agents.plugins.moondream import LocalDetectionProcessor
-from vision_agents.plugins.moondream.moondream_utils import annotate_detections
+from stream_agents.plugins.moondream import LocalDetectionProcessor
+from stream_agents.plugins.moondream.moondream_utils import annotate_detections
 import logging
 
 logger = logging.getLogger(__name__)

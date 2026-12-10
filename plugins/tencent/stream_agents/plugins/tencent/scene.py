@@ -2,7 +2,7 @@
 
 import os
 
-from vision_agents.plugins.tencent.bindings import (
+from stream_agents.plugins.tencent.bindings import (
     TRTC_SCENE_CALL,
     TRTC_SCENE_RECORD,
     TRTC_SCENE_VIDEOCALL,

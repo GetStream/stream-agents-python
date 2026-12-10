@@ -3,7 +3,7 @@ import os
 from typing import AsyncIterator, Iterator, Optional
 
 from getstream.video.rtc.track_util import AudioFormat, PcmData
-from vision_agents.core import tts
+from stream_agents.core import tts
 
 from speechify import AsyncSpeechify
 
@@ -45,7 +45,7 @@ class TTS(tts.TTS):
             if client is not None
             else AsyncSpeechify(
                 token=self.api_key,
-                headers={"Speechify-Caller": "vision-agents"},
+                headers={"Speechify-Caller": "stream-agents"},
             )
         )
         self.voice_id = voice_id

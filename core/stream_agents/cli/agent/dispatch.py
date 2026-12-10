@@ -7,11 +7,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from vision_agents.cli.agent.models import ResolvedEntrypoint
-from vision_agents.cli.errors import CliError
-from vision_agents.core import Runner
+from stream_agents.cli.agent.models import ResolvedEntrypoint
+from stream_agents.cli.errors import CliError
+from stream_agents.core import Runner
 
-_CONFIG_KEY = "tool.vision-agents.agent.entrypoint"
+_CONFIG_KEY = "tool.stream-agents.agent.entrypoint"
 
 
 @contextmanager

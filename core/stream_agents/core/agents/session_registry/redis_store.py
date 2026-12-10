@@ -8,7 +8,7 @@ except ImportError as err:
     if err.name and err.name.startswith("redis"):
         raise ModuleNotFoundError(
             "Redis support requires the `redis` extra. "
-            "Install it with: pip install 'vision-agents[redis]'",
+            "Install it with: pip install 'stream-agents[redis]'",
             name="redis",
         ) from err
     raise
@@ -37,7 +37,7 @@ class RedisSessionKVStore(SessionKVStore):
         *,
         client: redis.Redis | None = None,
         url: str | None = None,
-        key_prefix: str = "vision_agents:",
+        key_prefix: str = "stream_agents:",
     ) -> None:
         if client is not None and url is not None:
             raise ValueError("Provide either a Redis client or a URL, not both")

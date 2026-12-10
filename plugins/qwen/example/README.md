@@ -1,6 +1,6 @@
 # Qwen Realtime Example
 
-This example demonstrates how to use Qwen Realtime with Vision Agents for real-time conversations.
+This example demonstrates how to use Qwen Realtime with Stream Agents for real-time conversations.
 
 ## Features
 
@@ -11,7 +11,7 @@ This example demonstrates how to use Qwen Realtime with Vision Agents for real-t
 ## Installation
 
 ```bash
-uv add "vision-agents[qwen]"
+uv add "stream-agents[qwen]"
 ```
 
 ## Quick Start
@@ -39,9 +39,9 @@ uv run python qwen_realtime_example.py run
 ```python
 from dotenv import load_dotenv
 
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, qwen
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, qwen
 
 load_dotenv()
 
@@ -88,7 +88,7 @@ if __name__ == "__main__":
 - Python 3.10+
 - DashScope API key
 - Stream API credentials (configured via `getstream.Edge()`)
-- `vision-agents` framework
+- `stream-agents` framework
 
 ## Notes
 

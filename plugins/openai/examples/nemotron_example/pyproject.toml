@@ -1,18 +1,18 @@
 [project]
 name = "nemotron-example"
 version = "0.1.0"
-description = "Fraud detection demo using NVIDIA Nemotron on Baseten with Vision Agents"
+description = "Fraud detection demo using NVIDIA Nemotron on Baseten with Stream Agents"
 requires-python = ">=3.10"
 dependencies = [
-    "vision-agents",
-    "vision-agents-plugins-openai",
-    "vision-agents-plugins-getstream",
-    "vision-agents-plugins-deepgram",
+    "stream-agents",
+    "stream-agents-plugins-openai",
+    "stream-agents-plugins-getstream",
+    "stream-agents-plugins-deepgram",
     "python-dotenv",
 ]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
-vision-agents-plugins-openai = { workspace = true }
-vision-agents-plugins-getstream = { workspace = true }
-vision-agents-plugins-deepgram = { workspace = true }
+stream-agents = { workspace = true }
+stream-agents-plugins-openai = { workspace = true }
+stream-agents-plugins-getstream = { workspace = true }
+stream-agents-plugins-deepgram = { workspace = true }

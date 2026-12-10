@@ -3,15 +3,15 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-anam"
+name = "stream-agents-plugins-anam"
 dynamic = ["version"]
-description = "Anam avatar plugin for Vision Agents"
+description = "Anam avatar plugin for Stream Agents"
 readme = "README.md"
 keywords = ["anam", "avatars", "AI", "voice agents", "agents"]
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "anam>=0.6.0, <0.7",
 ]
 
@@ -25,13 +25,13 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
+stream-agents = { workspace = true }
 
 [dependency-groups]
 dev = [

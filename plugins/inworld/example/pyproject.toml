@@ -1,20 +1,20 @@
 [project]
 name = "inworld-tts-example"
 version = "0.1.0"
-description = "Example using Inworld AI TTS with Vision Agents"
+description = "Example using Inworld AI TTS with Stream Agents"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "vision-agents-plugins-inworld",
-    "vision-agents-plugins-getstream",
-    "vision-agents-plugins-smart-turn",
-    "vision-agents-plugins-gemini",
-    "vision-agents-plugins-deepgram",
+    "stream-agents-plugins-inworld",
+    "stream-agents-plugins-getstream",
+    "stream-agents-plugins-smart-turn",
+    "stream-agents-plugins-gemini",
+    "stream-agents-plugins-deepgram",
     "python-dotenv",
 ]
 
 [tool.uv.sources]
-vision-agents-plugins-inworld = { workspace = true }
-vision-agents-plugins-getstream = { workspace = true }
-vision-agents-plugins-smart-turn = { workspace = true }
-vision-agents-plugins-gemini = { workspace = true }
-vision-agents-plugins-deepgram = { workspace = true }
+stream-agents-plugins-inworld = { workspace = true }
+stream-agents-plugins-getstream = { workspace = true }
+stream-agents-plugins-smart-turn = { workspace = true }
+stream-agents-plugins-gemini = { workspace = true }
+stream-agents-plugins-deepgram = { workspace = true }

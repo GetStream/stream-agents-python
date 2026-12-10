@@ -19,8 +19,8 @@ import sys
 import wave
 
 from dotenv import load_dotenv
-from vision_agents.plugins import speechify
-from vision_agents.plugins.speechify.tts import SAMPLE_RATE
+from stream_agents.plugins import speechify
+from stream_agents.plugins.speechify.tts import SAMPLE_RATE
 
 load_dotenv()
 
@@ -31,7 +31,7 @@ async def main() -> None:
     text = (
         sys.argv[1]
         if len(sys.argv) > 1
-        else "Hello from Speechify running in Vision Agents."
+        else "Hello from Speechify running in Stream Agents."
     )
 
     tts = speechify.TTS()

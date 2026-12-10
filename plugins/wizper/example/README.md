@@ -1,6 +1,6 @@
 # Wizper STT Example
 
-This directory contains an example demonstrating how to use the Wizper STT plugin with Vision Agents.
+This directory contains an example demonstrating how to use the Wizper STT plugin with Stream Agents.
 
 ## Overview
 
@@ -87,8 +87,8 @@ Handler logs/processes transcript
 ## Additional Resources
 
 - [FAL.ai Documentation](https://fal.ai/docs)
-- [Vision Agents Documentation](https://visionagents.ai)
-- [GetStream Documentation](https://getstream.io/?utm_source=github.com&utm_medium=referral&utm_campaign=vision_agents)
+- [Stream Agents Documentation](https://visionagents.ai)
+- [GetStream Documentation](https://getstream.io/?utm_source=github.com&utm_medium=referral&utm_campaign=stream_agents)
 
 ## Troubleshooting
 

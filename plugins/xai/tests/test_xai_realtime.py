@@ -5,8 +5,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from dotenv import load_dotenv
 from getstream.video.rtc import PcmData
-from vision_agents.core.llm.realtime import RealtimeAudioOutput
-from vision_agents.plugins.xai import Realtime
+from stream_agents.core.llm.realtime import RealtimeAudioOutput
+from stream_agents.plugins.xai import Realtime
 
 load_dotenv()
 
@@ -95,7 +95,7 @@ class TestXAIRealtimeConfiguration:
 
         with (
             patch(
-                "vision_agents.plugins.xai.xai_realtime.websockets.connect",
+                "stream_agents.plugins.xai.xai_realtime.websockets.connect",
                 return_value=connection,
             ) as connect,
             patch.object(realtime, "_configure_session", new=AsyncMock()),

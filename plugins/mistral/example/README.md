@@ -1,6 +1,6 @@
 # Mistral Voxtral STT Example
 
-This example demonstrates using Mistral Voxtral for real-time speech-to-text transcription with Vision Agents.
+This example demonstrates using Mistral Voxtral for real-time speech-to-text transcription with Stream Agents.
 
 ## Setup
 

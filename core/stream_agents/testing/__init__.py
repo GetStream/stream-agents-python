@@ -1,4 +1,4 @@
-"""Testing framework for Vision-Agents.
+"""Testing framework for Stream Agents.
 
 Provides text-only testing of agents without requiring audio/video
 infrastructure or edge connections.
@@ -34,17 +34,17 @@ Key exports:
     answer: what the agent does with a participant's words, for tests of what an LLM sends.
 """
 
-from vision_agents.testing._events import (
+from stream_agents.testing._events import (
     ChatMessageEvent,
     FunctionCallEvent,
     FunctionCallOutputEvent,
     RunEvent,
 )
-from vision_agents.testing._judge import Judge, JudgeVerdict, LLMJudge
-from vision_agents.testing._run_result import TestResponse
-from vision_agents.testing._session import TestSession
-from vision_agents.testing._turns import answer
-from vision_agents.testing._utils import collect_simple_response
+from stream_agents.testing._judge import Judge, JudgeVerdict, LLMJudge
+from stream_agents.testing._run_result import TestResponse
+from stream_agents.testing._session import TestSession
+from stream_agents.testing._turns import answer
+from stream_agents.testing._utils import collect_simple_response
 
 __all__ = [
     "Judge",

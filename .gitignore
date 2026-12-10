@@ -19,6 +19,7 @@ dist/
 .venv
 .env
 .env.*
+!.env.example
 .python-version
 
 # Model files that tests download

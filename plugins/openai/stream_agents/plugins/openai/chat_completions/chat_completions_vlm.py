@@ -10,10 +10,10 @@ import av
 from aiortc.mediastreams import MediaStreamTrack, VideoStreamTrack
 from openai import AsyncOpenAI, AsyncStream, OpenAIError
 from openai.types.chat.chat_completion_chunk import ChatCompletionChunk
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal, VideoLLM
-from vision_agents.core.utils.video_forwarder import VideoForwarder
-from vision_agents.core.utils.video_utils import frame_to_jpeg_bytes
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal, VideoLLM
+from stream_agents.core.utils.video_forwarder import VideoForwarder
+from stream_agents.core.utils.video_utils import frame_to_jpeg_bytes
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,7 @@ class ChatCompletionsVLM(VideoLLM):
 
     Examples:
 
-        from vision_agents.plugins import openai
+        from stream_agents.plugins import openai
         llm = openai.ChatCompletionsVLM(model="qwen-3-vl-32b")
 
     """

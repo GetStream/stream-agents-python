@@ -2,7 +2,7 @@
 
 import pytest
 
-from vision_agents.plugins.tencent.bindings import (
+from stream_agents.plugins.tencent.bindings import (
     LITEAV_IMPORT_ERROR,
     require_liteav,
 )

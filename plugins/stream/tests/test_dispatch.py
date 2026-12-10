@@ -8,11 +8,11 @@ from typing import Any, AsyncIterator, Iterator, Optional
 import pytest
 from aiohttp import WSCloseCode, WSMsgType, web
 from aiohttp.test_utils import TestServer
-from vision_agents.core import Agent
-from vision_agents.core.llm import ImageContent
-from vision_agents.core.messaging import InboundMessage
-from vision_agents.core.telephony import InboundCall
-from vision_agents.plugins import stream
+from stream_agents.core import Agent
+from stream_agents.core.llm import ImageContent
+from stream_agents.core.messaging import InboundMessage
+from stream_agents.core.telephony import InboundCall
+from stream_agents.plugins import stream
 
 SETTLE = 2.0
 

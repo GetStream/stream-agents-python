@@ -11,7 +11,7 @@ import av
 import numpy as np
 import pytest
 from PIL import Image
-from vision_agents.plugins.ultralytics import YOLOPoseProcessor
+from stream_agents.plugins.ultralytics import YOLOPoseProcessor
 
 logger = logging.getLogger(__name__)
 

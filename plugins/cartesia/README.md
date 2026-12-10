@@ -9,9 +9,9 @@ The Cartesia plugin for the Stream Python AI SDK allows you to add STT and TTS f
 Install the Stream Cartesia plugin with
 
 ```bash
-uv add "vision-agents[cartesia]"
+uv add "stream-agents[cartesia]"
 # or directly
-uv add vision-agents-plugins-cartesia
+uv add stream-agents-plugins-cartesia
 ```
 
 ## Examples
@@ -27,7 +27,7 @@ The Cartesia plugin for Stream exposes `STT` and `TTS` classes:
 
 ```python
 
-from vision_agents.plugins import cartesia
+from stream_agents.plugins import cartesia
 
 stt = cartesia.STT()
 tts = cartesia.TTS()
@@ -63,7 +63,7 @@ These are the parameters available in the Cartesia TTS plugin for you to customi
 
 ### Send audio to transcribe speech
 
-`STT` streams PCM audio to Cartesia Ink and emits transcript and turn events that Vision Agents can use for interruption and eager turn handling.
+`STT` streams PCM audio to Cartesia Ink and emits transcript and turn events that Stream Agents can use for interruption and eager turn handling.
 
 ```python  theme={null}
 agent = Agent(

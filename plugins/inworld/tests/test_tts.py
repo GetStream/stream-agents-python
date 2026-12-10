@@ -2,7 +2,7 @@ import os
 
 import pytest
 from dotenv import load_dotenv
-from vision_agents.plugins import inworld
+from stream_agents.plugins import inworld
 
 load_dotenv()
 

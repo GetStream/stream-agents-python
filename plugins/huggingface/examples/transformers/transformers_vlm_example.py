@@ -1,7 +1,7 @@
 """
 Transformers Local VLM Example
 
-Demonstrates running a local vision-language model with Vision Agents.
+Demonstrates running a local vision-language model with Stream Agents.
 The model runs directly on your hardware for image + text understanding.
 
 Creates an agent that uses:
@@ -20,9 +20,9 @@ First run will download the model (~4GB for Qwen2-VL-2B).
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, huggingface
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, huggingface
 
 logger = logging.getLogger(__name__)
 

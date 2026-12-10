@@ -6,8 +6,8 @@ import pytest
 from dotenv import load_dotenv
 from getstream.video.rtc.track_util import AudioFormat, PcmData
 from scipy import signal
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.llm.realtime import (
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.llm.realtime import (
     RealtimeAgentSpeechEnded,
     RealtimeAgentSpeechStarted,
     RealtimeAgentTranscript,
@@ -17,7 +17,7 @@ from vision_agents.core.llm.realtime import (
     RealtimeUserSpeechStarted,
     RealtimeUserTranscript,
 )
-from vision_agents.plugins.openai import Realtime
+from stream_agents.plugins.openai import Realtime
 
 load_dotenv()
 

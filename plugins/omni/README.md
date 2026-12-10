@@ -21,13 +21,13 @@ message records the provider it came through.
 ## Installation
 
 ```bash
-uv add "vision-agents[omni]"
+uv add "stream-agents[omni]"
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import omni
+from stream_agents.plugins import omni
 
 providers = omni.ProviderRegistry()
 

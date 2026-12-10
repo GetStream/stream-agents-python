@@ -1,19 +1,19 @@
-# Decart Plugin for Vision Agents
+# Decart Plugin for Stream Agents
 
-Decart integration for Vision Agents framework, enabling real-time video restyling capabilities.
+Decart integration for Stream Agents framework, enabling real-time video restyling capabilities.
 
 It enables features such as:
 
 - Real-time video transformation using generative AI models
 - Dynamic style changing via prompts
-- Seamless integration with Vision Agents video pipeline
+- Seamless integration with Stream Agents video pipeline
 
 ## Installation
 
 ```bash
-uv add "vision-agents[decart]"
+uv add "stream-agents[decart]"
 # or directly
-uv add vision-agents-plugins-decart
+uv add stream-agents-plugins-decart
 ```
 
 ## Usage
@@ -21,8 +21,8 @@ uv add vision-agents-plugins-decart
 This example shows how to use the `RestylingProcessor` to transform a user's video feed in real-time.
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.plugins import getstream, gemini, decart
+from stream_agents.core import User, Agent
+from stream_agents.plugins import getstream, gemini, decart
 
 processor = decart.RestylingProcessor(
     initial_prompt="Studio Ghibli animation style",

@@ -6,20 +6,20 @@ Hybrid search RAG (Retrieval Augmented Generation) using Qdrant's built-in faste
 
 - **Hybrid Search**: Dense vector (semantic) + BM25 sparse (keyword) via native Qdrant RRF fusion
 - **fastembed Native**: No external embedding dependencies — Qdrant client handles everything
-- **Implements RAG Interface**: Compatible with Vision Agents RAG base class
+- **Implements RAG Interface**: Compatible with Stream Agents RAG base class
 
 ## Installation
 
 ```bash
-uv add "vision-agents[qdrant]"
+uv add "stream-agents[qdrant]"
 # or directly
-uv add vision-agents-plugins-qdrant
+uv add stream-agents-plugins-qdrant
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import qdrant
+from stream_agents.plugins import qdrant
 
 # Initialize RAG (connects to local Qdrant by default)
 rag = qdrant.QdrantRAG(collection="my-knowledge")

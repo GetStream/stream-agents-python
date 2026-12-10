@@ -2,7 +2,7 @@ from collections.abc import Mapping
 
 import pytest
 
-from vision_agents.plugins.omni import (
+from stream_agents.plugins.omni import (
     Channel,
     OmniMessage,
     OmniProvider,

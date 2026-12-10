@@ -3,15 +3,15 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-kokoro"
+name = "stream-agents-plugins-kokoro"
 dynamic = ["version"]
-description = "Kokoro TTS integration for Vision Agents"
+description = "Kokoro TTS integration for Stream Agents"
 readme = "README.md"
 keywords = ["kokoro", "TTS", "text-to-speech", "AI", "voice agents", "agents"]
 requires-python = ">=3.10,<3.14"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "kokoro>=0.9.4",
     "misaki[en]>=0.9.4",
     "numpy>=2.2.6,<2.3",
@@ -27,13 +27,13 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
+stream-agents = { workspace = true }
 
 [dependency-groups]
 dev = [

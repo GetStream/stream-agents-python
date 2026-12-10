@@ -1,8 +1,8 @@
 from datetime import datetime
 from dotenv import load_dotenv
 
-from vision_agents.plugins import twilio
-from vision_agents.plugins.twilio import CallWebhookInput
+from stream_agents.plugins import twilio
+from stream_agents.plugins.twilio import CallWebhookInput
 
 
 load_dotenv()

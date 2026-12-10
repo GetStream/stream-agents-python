@@ -1,11 +1,11 @@
 # Kokoro TTS Plugin
 
-This package integrates the open-weight [Kokoro-82M TTS model](https://github.com/hexgrad/kokoro) with Vision Agents.
+This package integrates the open-weight [Kokoro-82M TTS model](https://github.com/hexgrad/kokoro) with Stream Agents.
 
-Kokoro runs locally and produces 24 kHz mono PCM audio. Model initialization is handled by the Vision Agents warmup lifecycle.
+Kokoro runs locally and produces 24 kHz mono PCM audio. Model initialization is handled by the Stream Agents warmup lifecycle.
 
 ```python
-from vision_agents.plugins import kokoro
+from stream_agents.plugins import kokoro
 
 tts = kokoro.TTS(lang_code="a", voice="af_heart")
 
@@ -22,9 +22,9 @@ finally:
 ## Installation
 
 ```bash
-uv add "vision-agents[kokoro]"
+uv add "stream-agents[kokoro]"
 # or directly
-uv add vision-agents-plugins-kokoro
+uv add stream-agents-plugins-kokoro
 ```
 
 This installs the required `kokoro`, `misaki`, and `numpy` dependencies. You also need `espeak-ng` at runtime for phonemization. On macOS you can install it with Homebrew:

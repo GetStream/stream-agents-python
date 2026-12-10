@@ -1,6 +1,6 @@
 # Fast Whisper STT Plugin
 
-Fast Whisper STT plugin for Vision Agents, providing real-time audio transcription using [faster-whisper](https://github.com/guillaumekln/faster-whisper).
+Fast Whisper STT plugin for Stream Agents, providing real-time audio transcription using [faster-whisper](https://github.com/guillaumekln/faster-whisper).
 
 ## Features
 
@@ -13,7 +13,7 @@ Fast Whisper STT plugin for Vision Agents, providing real-time audio transcripti
 ## Installation
 
 ```bash
-uv add vision-agents[fast-whisper]
+uv add stream-agents[fast-whisper]
 # or directly
-uv add vision-agents-plugins-fast-whisper
+uv add stream-agents-plugins-fast-whisper
 ```

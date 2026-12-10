@@ -1,7 +1,7 @@
 """
 Fish Audio TTS and STT Example
 
-This example demonstrates Fish Audio TTS and STT integration with Vision Agents.
+This example demonstrates Fish Audio TTS and STT integration with Stream Agents.
 
 This example creates an agent that uses:
 - Fish Audio for text-to-speech (TTS)
@@ -18,9 +18,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import fish, gemini, getstream, smart_turn
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import fish, gemini, getstream, smart_turn
 
 logger = logging.getLogger(__name__)
 

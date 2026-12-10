@@ -1,7 +1,7 @@
 """
 Pocket TTS Example
 
-This example demonstrates Pocket TTS integration with Vision Agents.
+This example demonstrates Pocket TTS integration with Stream Agents.
 
 This example creates an agent that uses:
 - Pocket TTS for text-to-speech (runs locally on CPU)
@@ -19,9 +19,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, gemini, getstream, pocket
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, gemini, getstream, pocket
 
 logger = logging.getLogger(__name__)
 

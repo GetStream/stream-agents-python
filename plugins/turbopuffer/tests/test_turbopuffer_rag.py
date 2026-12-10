@@ -5,8 +5,8 @@ import uuid
 import pytest
 from dotenv import load_dotenv
 
-from vision_agents.core.rag import Document
-from vision_agents.plugins.turbopuffer import TurboPufferRAG
+from stream_agents.core.rag import Document
+from stream_agents.plugins.turbopuffer import TurboPufferRAG
 
 load_dotenv()
 

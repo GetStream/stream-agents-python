@@ -9,16 +9,16 @@ import pytest
 from aiohttp import WSMsgType, web
 from aiohttp.test_utils import TestServer
 from getstream.video.rtc.track_util import AudioFormat, PcmData
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.stt import Transcript
-from vision_agents.core.stt.events import (
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.stt import Transcript
+from stream_agents.core.stt.events import (
     STTConnectedEvent,
     STTDisconnectedEvent,
     STTErrorEvent,
 )
-from vision_agents.plugins import stream
-from vision_agents.plugins.stream import RouterError
-from vision_agents.plugins.stream import stt as stt_module
+from stream_agents.plugins import stream
+from stream_agents.plugins.stream import RouterError
+from stream_agents.plugins.stream import stt as stt_module
 
 SETTLE = 2.0
 
@@ -438,14 +438,14 @@ class TestSTT:
             url=router.url,
             customer_id="acme",
             options={"interim": True, "keyterms": ["old"]},
-            keyterms=["Stream", "Vision Agents"],
+            keyterms=["Stream", "Stream Agents"],
         )
         await transcriber.start()
         await transcriber.close()
 
         assert router.opened[0].start["stt"] == {
             "interim": True,
-            "keyterms": ["Stream", "Vision Agents"],
+            "keyterms": ["Stream", "Stream Agents"],
         }
 
     async def test_a_start_the_router_refuses_is_raised_by_start_with_its_message(

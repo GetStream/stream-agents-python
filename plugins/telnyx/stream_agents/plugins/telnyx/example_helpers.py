@@ -307,7 +307,7 @@ def prepare_telnyx_example_setup(
             if not resolved_app_id:
                 outbound_voice_profile_id = client.get_first_outbound_voice_profile_id()
                 response = client.create_call_control_app(
-                    application_name=f"vision-agents-example-{int(time.time())}",
+                    application_name=f"stream-agents-example-{int(time.time())}",
                     webhook_event_url=webhook_url(resolved_ngrok_url),
                     outbound_voice_profile_id=outbound_voice_profile_id,
                 )

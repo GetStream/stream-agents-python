@@ -1,7 +1,7 @@
 """
 Kokoro TTS Example
 
-This example demonstrates Kokoro TTS integration with Vision Agents.
+This example demonstrates Kokoro TTS integration with Stream Agents.
 
 Kokoro is an open-source, offline TTS model that runs locally without requiring API keys.
 
@@ -19,9 +19,9 @@ Requirements:
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, kokoro, openai, deepgram
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, kokoro, openai, deepgram
 
 logger = logging.getLogger(__name__)
 

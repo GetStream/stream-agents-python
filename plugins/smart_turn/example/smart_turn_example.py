@@ -1,9 +1,9 @@
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import elevenlabs, gemini, getstream, smart_turn
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import elevenlabs, gemini, getstream, smart_turn
 
 logger = logging.getLogger(__name__)
 

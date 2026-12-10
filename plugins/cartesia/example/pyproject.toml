@@ -4,15 +4,15 @@ version = "0.0.0"
 requires-python = ">=3.10"
 
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "python-dotenv>=1.0",
-    "vision-agents-plugins-cartesia",
-    "vision-agents-plugins-getstream",
-    "vision-agents-plugins-openai",
+    "stream-agents-plugins-cartesia",
+    "stream-agents-plugins-getstream",
+    "stream-agents-plugins-openai",
 ]
 
 [tool.uv.sources]
-"vision-agents" = { path = "../../../core", editable = true }
-"vision-agents-plugins-cartesia" = { path = "..", editable = true }
-"vision-agents-plugins-getstream" = { path = "../../getstream", editable = true }
-"vision-agents-plugins-openai" = { path = "../../openai", editable = true }
+"stream-agents" = { path = "../../../core", editable = true }
+"stream-agents-plugins-cartesia" = { path = "..", editable = true }
+"stream-agents-plugins-getstream" = { path = "../../getstream", editable = true }
+"stream-agents-plugins-openai" = { path = "../../openai", editable = true }

@@ -6,12 +6,12 @@ requires-python = ">=3.12"
 # put only what this example needs
 dependencies = [
   "python-dotenv>=1.0",
-  "vision-agents",
-  "vision-agents-plugins-aws",
-  "vision-agents-plugins-getstream",
+  "stream-agents",
+  "stream-agents-plugins-aws",
+  "stream-agents-plugins-getstream",
 ]
 
 [tool.uv.sources]
-"vision-agents-plugins-getstream" = {path = "../../getstream", editable=true}
-"vision-agents-plugins-aws" = {path = "..", editable=true}
-"vision-agents" = {path = "../../../core", editable=true}
+"stream-agents-plugins-getstream" = {path = "../../getstream", editable=true}
+"stream-agents-plugins-aws" = {path = "..", editable=true}
+"stream-agents" = {path = "../../../core", editable=true}

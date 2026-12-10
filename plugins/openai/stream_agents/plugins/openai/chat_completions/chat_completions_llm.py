@@ -5,9 +5,9 @@ from typing import Any, AsyncIterator, Optional, cast
 
 from openai import AsyncOpenAI, AsyncStream
 from openai.types.chat.chat_completion_chunk import ChatCompletionChunk
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.llm.llm import LLM, LLMResponseDelta, LLMResponseFinal
-from vision_agents.core.llm.llm_types import NormalizedToolCallItem, ToolSchema
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.llm.llm import LLM, LLMResponseDelta, LLMResponseFinal
+from stream_agents.core.llm.llm_types import NormalizedToolCallItem, ToolSchema
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ class ChatCompletionsLLM(LLM):
 
     Examples:
 
-        from vision_agents.plugins import openai
+        from stream_agents.plugins import openai
         llm = openai.ChatCompletionsLLM(model="deepseek-ai/DeepSeek-V3.1")
 
     """

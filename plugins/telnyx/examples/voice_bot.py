@@ -21,10 +21,10 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Runner
-from vision_agents.core.agents import Agent, AgentLauncher
-from vision_agents.core.edge.types import User
-from vision_agents.plugins import getstream, smart_turn, telnyx
+from stream_agents.core import Runner
+from stream_agents.core.agents import Agent, AgentLauncher
+from stream_agents.core.edge.types import User
+from stream_agents.plugins import getstream, smart_turn, telnyx
 
 logger = logging.getLogger(__name__)
 

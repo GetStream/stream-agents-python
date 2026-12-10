@@ -1,4 +1,4 @@
-# Anam Avatar Plugin for Vision Agents
+# Anam Avatar Plugin for Stream Agents
 
 Add real-time interactive avatar video to your AI agents using [Anam's avatar API](https://anam.ai/).
 
@@ -13,9 +13,9 @@ Add real-time interactive avatar video to your AI agents using [Anam's avatar AP
 ## Installation
 
 ```bash
-uv add "vision-agents[anam]"
+uv add "stream-agents[anam]"
 # or directly
-uv add vision-agents-plugins-anam
+uv add stream-agents-plugins-anam
 ```
 
 ## Quick Start
@@ -25,8 +25,8 @@ import asyncio
 from uuid import uuid4
 from dotenv import load_dotenv
 
-from vision_agents.core import User, Agent
-from vision_agents.plugins import anam, deepgram, elevenlabs, getstream, gemini
+from stream_agents.core import User, Agent
+from stream_agents.plugins import anam, deepgram, elevenlabs, getstream, gemini
 
 load_dotenv()
 

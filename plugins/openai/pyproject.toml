@@ -3,14 +3,14 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-openai"
+name = "stream-agents-plugins-openai"
 dynamic = ["version"]
-description = "OpenAI plugin for vision agents"
+description = "OpenAI plugin for stream agents"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "openai[realtime]>=2.26.0,<3",
 ]
 
@@ -24,10 +24,10 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
+stream-agents = { workspace = true }
 
 [dependency-groups]
 dev = [

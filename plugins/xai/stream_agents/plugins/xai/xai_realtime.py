@@ -21,10 +21,10 @@ from urllib.parse import urlencode
 import aiohttp
 import websockets
 from getstream.video.rtc.track_util import PcmData
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.llm import realtime
-from vision_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal
-from vision_agents.core.llm.llm_types import ToolSchema
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.llm import realtime
+from stream_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal
+from stream_agents.core.llm.llm_types import ToolSchema
 from websockets.asyncio.client import ClientConnection
 from xai_sdk import AsyncClient
 
@@ -72,7 +72,7 @@ class XAIRealtime(realtime.Realtime):
 
     Examples:
 
-        from vision_agents.plugins import xai
+        from stream_agents.plugins import xai
 
         # Basic usage (web_search and x_search enabled by default)
         llm = xai.Realtime()

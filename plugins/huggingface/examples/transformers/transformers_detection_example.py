@@ -1,7 +1,7 @@
 """
 Transformers Local Detection Example
 
-Demonstrates running RT-DETRv2 object detection locally with Vision Agents.
+Demonstrates running RT-DETRv2 object detection locally with Stream Agents.
 The model runs directly on your hardware (Apache 2.0 licensed).
 
 Creates an agent that uses:
@@ -19,9 +19,9 @@ First run will download the RT-DETRv2 model (~300MB).
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, huggingface, openai
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, huggingface, openai
 
 logger = logging.getLogger(__name__)
 

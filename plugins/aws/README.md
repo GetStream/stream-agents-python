@@ -1,13 +1,13 @@
-# AWS Plugin for Vision Agents
+# AWS Plugin for Stream Agents
 
-AWS integration for Vision Agents framework with support for standard LLM (Bedrock), realtime with Nova Sonic, text-to-speech (Polly), and streaming speech-to-text (Transcribe).
+AWS integration for Stream Agents framework with support for standard LLM (Bedrock), realtime with Nova Sonic, text-to-speech (Polly), and streaming speech-to-text (Transcribe).
 
 ## Installation
 
 ```bash
-uv add "vision-agents[aws]"
+uv add "stream-agents[aws]"
 # or directly
-uv add vision-agents-plugins-aws
+uv add stream-agents-plugins-aws
 ```
 
 ## Usage
@@ -17,8 +17,8 @@ uv add vision-agents-plugins-aws
 The AWS plugin supports various Bedrock models including Qwen, Claude, and others. Claude models also support vision/image inputs.
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import aws, getstream, cartesia, deepgram, smart_turn
+from stream_agents.core import Agent, User
+from stream_agents.plugins import aws, getstream, cartesia, deepgram, smart_turn
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -59,8 +59,8 @@ response = await llm.converse(
 AWS Nova 2 Sonic provides realtime speech-to-speech capabilities with automatic reconnection logic. The default model is `amazon.nova-2-sonic-v1:0`.
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import aws, getstream
+from stream_agents.core import Agent, User
+from stream_agents.plugins import aws, getstream
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -83,7 +83,7 @@ See `example/aws_realtime_nova_example.py` for a complete example.
 AWS Polly synthesises speech from text and streams the resulting audio. Supports both standard and neural engines, plain-text or SSML input, and Polly lexicons for pronunciation overrides.
 
 ```python
-from vision_agents.plugins import aws
+from stream_agents.plugins import aws
 
 tts = aws.TTS(
     region_name="us-east-1",
@@ -109,7 +109,7 @@ Credentials follow the standard boto3 chain (env vars, `~/.aws/credentials`, SSO
 AWS Transcribe streaming STT converts audio to text in realtime. The connection auto-reconnects with exponential backoff on idle timeouts, audio-length limits, and transient errors.
 
 ```python
-from vision_agents.plugins import aws
+from stream_agents.plugins import aws
 
 stt = aws.STT(
     language_code="en-US",
@@ -138,7 +138,7 @@ See `example/aws_pipeline_example.py` for a complete STT - LLM - TTS pipeline us
 The standard LLM implementation **fully supports** function calling. Register functions using the `@llm.register_function` decorator:
 
 ```python
-from vision_agents.plugins import aws
+from stream_agents.plugins import aws
 
 llm = aws.LLM(
     model="qwen.qwen3-32b-v1:0",
@@ -164,7 +164,7 @@ async def get_weather(city: str) -> dict:
 The Realtime implementation **fully supports** function calling with AWS Nova 2 Sonic. Register functions using the `@llm.register_function` decorator:
 
 ```python
-from vision_agents.plugins import aws
+from stream_agents.plugins import aws
 
 llm = aws.Realtime(
     model="amazon.nova-2-sonic-v1:0",

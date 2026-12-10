@@ -1,7 +1,7 @@
-# Vision Agents Python SDK
+# Stream Agents Python SDK
 
 ```bash
-uv add vision-agents
+uv add stream-agents
 ```
 
 The examples below are cut down to the part worth reading. Complete, runnable versions of
@@ -160,9 +160,9 @@ cheaper and more accurate. Every keyword overrides one field of the config, and 
 provider behind the target can express is refused rather than dropped: a transcript that was
 quietly not diarized is worse than being told.
 
-# Open Vision Agents by Stream
+# Open Stream Agents by Stream
 
-Build Vision Agents quickly with any model or video provider.
+Build Stream Agents quickly with any model or video provider.
 
 -  **Video AI**: Built for real-time video AI. Combine Yolo, Roboflow and others with gemini/openai realtime
 -  **Low Latency**: Join quickly (500ms) and low audio/video latency (30ms)
@@ -170,6 +170,6 @@ Build Vision Agents quickly with any model or video provider.
 -  **Native APIs**: Native SDK methods from OpenAI (create response), Gemini (generate) and Claude (create message). So you're never behind on the latest features
 -  **SDKs**: SDKs for React, Android, iOS, Flutter, React, React Native and Unity.
 
-Created by Stream, uses [Stream's edge network](https://getstream.io/video/?utm_source=github.com&utm_medium=referral&utm_campaign=vision_agents) for ultra-low latency.
+Created by Stream, uses [Stream's edge network](https://getstream.io/video/?utm_source=github.com&utm_medium=referral&utm_campaign=stream_agents) for ultra-low latency.
 
 See [Github](https://github.com/GetStream/stream-agents-python).

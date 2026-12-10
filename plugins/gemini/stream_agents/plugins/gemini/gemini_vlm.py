@@ -19,11 +19,11 @@ from google.genai.types import (
     ThinkingConfig,
     ThinkingLevel,
 )
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.instructions import Instructions
-from vision_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal, VideoLLM
-from vision_agents.core.utils.video_forwarder import VideoForwarder
-from vision_agents.core.utils.video_utils import frame_to_jpeg_bytes
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.instructions import Instructions
+from stream_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal, VideoLLM
+from stream_agents.core.utils.video_forwarder import VideoForwarder
+from stream_agents.core.utils.video_utils import frame_to_jpeg_bytes
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,7 @@ class GeminiVLM(VideoLLM):
     that support multimodal inputs.
 
     Examples:
-        from vision_agents.plugins import gemini
+        from stream_agents.plugins import gemini
 
         vlm = gemini.VLM(model="gemini-3-flash-preview")
         response = await vlm.simple_response("Describe what you see.")

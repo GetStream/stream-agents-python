@@ -27,7 +27,7 @@ standalone uv script with inline metadata: `uv run <script>` does not resolve th
 ## The spec
 
 `api/openapi.yaml` is a copy of `acceleration/api/openapi.yaml` in GetStream/Agents. Never edit
-it by hand, and never edit `plugins/stream/vision_agents/plugins/stream/_generated/`. Copy the
+it by hand, and never edit `plugins/stream/stream_agents/plugins/stream/_generated/`. Copy the
 router's file, regenerate, and commit both.
 
 ## Testing
@@ -64,7 +64,7 @@ router's file, regenerate, and commit both.
 
 ## Plugins
 
-- In every `plugins/*/pyproject.toml`, the wheel target is `packages = ["vision_agents"]`.
+- In every `plugins/*/pyproject.toml`, the wheel target is `packages = ["stream_agents"]`.
   Listing `"."` pulls `tests/`, `README.md` and `example/` into the published wheel.
 - Each plugin keeps `readme = "README.md"` in `[project]` and a `README.md` beside its
   `pyproject.toml`, so PyPI renders a description page.

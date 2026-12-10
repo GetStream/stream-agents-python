@@ -21,11 +21,11 @@ import av
 import numpy as np
 import pytest
 from PIL import Image
-from vision_agents.plugins.moondream import (
+from stream_agents.plugins.moondream import (
     CloudDetectionProcessor,
     MoondreamVideoTrack,
 )
-from vision_agents.plugins.moondream.moondream_utils import annotate_detections
+from stream_agents.plugins.moondream.moondream_utils import annotate_detections
 
 
 @pytest.fixture

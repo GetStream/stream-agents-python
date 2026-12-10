@@ -14,16 +14,16 @@ import asyncio
 import logging
 from typing import TYPE_CHECKING, Any
 
-from vision_agents.plugins.tencent.bindings import (
+from stream_agents.plugins.tencent.bindings import (
     STREAM_TYPE_VIDEO_HIGH,
     AudioEncodeParams,
     TRTCCloudDelegate,
     VideoEncodeParams,
 )
-from vision_agents.plugins.tencent.tracks import CHANNELS, SAMPLE_RATE
+from stream_agents.plugins.tencent.tracks import CHANNELS, SAMPLE_RATE
 
 if TYPE_CHECKING:
-    from vision_agents.plugins.tencent.tencent_edge import (
+    from stream_agents.plugins.tencent.tencent_edge import (
         TencentConnection,
         TencentEdge,
     )

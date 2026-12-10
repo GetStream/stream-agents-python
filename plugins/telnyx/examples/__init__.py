@@ -1,1 +1,1 @@
-"""Minimal Telnyx phone examples for Vision Agents."""
+"""Minimal Telnyx phone examples for Stream Agents."""

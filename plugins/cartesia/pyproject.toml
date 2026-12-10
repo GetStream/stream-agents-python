@@ -3,15 +3,15 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-cartesia"
+name = "stream-agents-plugins-cartesia"
 dynamic = ["version"]
-description = "Cartesia STT and TTS integration for Vision Agents"
+description = "Cartesia STT and TTS integration for Stream Agents"
 readme = "README.md"
 keywords = ["cartesia", "STT", "TTS", "speech-to-text", "text-to-speech", "AI", "voice agents", "agents"]
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "cartesia>=3.0.2,<3.1",
     "websockets>=15.0.1,<16",
 ]
@@ -26,13 +26,13 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
+stream-agents = { workspace = true }
 
 [dependency-groups]
 dev = [

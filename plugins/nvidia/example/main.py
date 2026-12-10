@@ -17,9 +17,9 @@ Requirements:
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, elevenlabs, getstream, nvidia
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, elevenlabs, getstream, nvidia
 
 logger = logging.getLogger(__name__)
 

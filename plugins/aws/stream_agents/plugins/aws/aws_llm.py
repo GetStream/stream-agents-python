@@ -7,9 +7,9 @@ from typing import Any, AsyncIterator
 
 import boto3
 from botocore.exceptions import ClientError
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.llm.llm import LLM, LLMResponseDelta, LLMResponseFinal
-from vision_agents.core.llm.llm_types import NormalizedToolCallItem, ToolSchema
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.llm.llm import LLM, LLMResponseDelta, LLMResponseFinal
+from stream_agents.core.llm.llm_types import NormalizedToolCallItem, ToolSchema
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ async def _iter_stream(
 
 class BedrockLLM(LLM):
     """
-    AWS Bedrock LLM integration for Vision Agents.
+    AWS Bedrock LLM integration for Stream Agents.
 
     Converse docs can be found here:
     https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-runtime/client/converse.html
@@ -47,7 +47,7 @@ class BedrockLLM(LLM):
 
     Examples:
 
-        from vision_agents.plugins import aws
+        from stream_agents.plugins import aws
         llm = aws.LLM(
             model="anthropic.claude-3-5-sonnet-20241022-v2:0",
             region_name="us-east-1"

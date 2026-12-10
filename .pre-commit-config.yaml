@@ -25,7 +25,7 @@ repos:
 - repo: local
   hooks:
     - id: mypy-main
-      name: mypy (vision_agents)
+      name: mypy (stream_agents)
       entry: uv run --frozen dev.py mypy
       language: system
       pass_filenames: false

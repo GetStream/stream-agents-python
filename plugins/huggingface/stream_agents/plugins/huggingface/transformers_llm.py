@@ -4,7 +4,7 @@ TransformersLLM - Local text LLM inference via HuggingFace Transformers.
 Runs models directly on your hardware (GPU/CPU/MPS) instead of calling APIs.
 
 Example:
-    from vision_agents.plugins.huggingface import TransformersLLM
+    from stream_agents.plugins.huggingface import TransformersLLM
 
     llm = TransformersLLM(model="meta-llama/Llama-3.2-3B-Instruct")
 
@@ -37,9 +37,9 @@ from transformers import (
     StoppingCriteriaList,
     TextStreamer,
 )
-from vision_agents.core.llm.llm import LLM, LLMResponseDelta, LLMResponseFinal
-from vision_agents.core.llm.llm_types import NormalizedToolCallItem, ToolSchema
-from vision_agents.core.warmup import Warmable
+from stream_agents.core.llm.llm import LLM, LLMResponseDelta, LLMResponseFinal
+from stream_agents.core.llm.llm_types import NormalizedToolCallItem, ToolSchema
+from stream_agents.core.warmup import Warmable
 
 from . import events
 from ._tool_call_loop import convert_tools_to_chat_completions_format

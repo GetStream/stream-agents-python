@@ -1,6 +1,6 @@
-# NVIDIA Plugin for Vision Agents
+# NVIDIA Plugin for Stream Agents
 
-NVIDIA VLM integration for Vision Agents. Supports vision language models through NVIDIA's Chat Completions API with NVCF asset management.
+NVIDIA VLM integration for Stream Agents. Supports vision language models through NVIDIA's Chat Completions API with NVCF asset management.
 
 ## Features
 
@@ -12,9 +12,9 @@ NVIDIA VLM integration for Vision Agents. Supports vision language models throug
 ## Installation
 
 ```bash
-uv add "vision-agents[nvidia]"
+uv add "stream-agents[nvidia]"
 # or directly
-uv add vision-agents-plugins-nvidia
+uv add stream-agents-plugins-nvidia
 ```
 
 ## Configuration
@@ -30,7 +30,7 @@ export NVIDIA_API_KEY=your_nvidia_api_key
 ### Basic VLM Usage
 
 ```python
-from vision_agents.plugins import nvidia
+from stream_agents.plugins import nvidia
 
 vlm = nvidia.VLM(
     model="meta/llama-3.2-11b-vision-instruct",
@@ -46,7 +46,7 @@ print(response.text)
 ### With Custom Configuration
 
 ```python
-from vision_agents.plugins import nvidia
+from stream_agents.plugins import nvidia
 
 vlm = nvidia.VLM(
     model="meta/llama-3.2-11b-vision-instruct",
@@ -78,5 +78,5 @@ vlm = nvidia.VLM(
 
 ## Dependencies
 
-- `vision-agents`: Core Vision Agents framework
+- `stream-agents`: Core Stream Agents framework
 - `aiohttp>=3.9.0`: Async HTTP client for API requests

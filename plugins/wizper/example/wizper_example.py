@@ -1,7 +1,7 @@
 """
 Wizper STT Example
 
-This example demonstrates Wizper STT integration with Vision Agents.
+This example demonstrates Wizper STT integration with Stream Agents.
 
 Wizper is a speech-to-text service provided by FAL.ai with translation capabilities.
 
@@ -19,9 +19,9 @@ Requirements:
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, openai, wizper
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, openai, wizper
 
 logger = logging.getLogger(__name__)
 

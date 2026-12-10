@@ -1,6 +1,6 @@
 """Inworld AI VLM router via the OpenAI-compatible chat completions endpoint.
 
-Mirrors :class:`vision_agents.plugins.inworld.LLM` but for vision-capable
+Mirrors :class:`stream_agents.plugins.inworld.LLM` but for vision-capable
 upstream models. Sends buffered video frames as ``image_url`` content parts
 through Inworld's ``/v1/chat/completions`` proxy. Use this when the upstream
 provider you're routing to supports vision (e.g. ``openai/gpt-4o``,
@@ -11,7 +11,7 @@ import os
 from typing import Any, Optional
 
 from openai import AsyncOpenAI
-from vision_agents.plugins.openai import ChatCompletionsVLM
+from stream_agents.plugins.openai import ChatCompletionsVLM
 
 from .llm import (
     INWORLD_BASE_URL,
@@ -31,7 +31,7 @@ class VLM(ChatCompletionsVLM):
 
     Examples:
 
-        from vision_agents.plugins import inworld
+        from stream_agents.plugins import inworld
 
         vlm = inworld.VLM(
             model="openai/gpt-4o",
@@ -70,7 +70,7 @@ class VLM(ChatCompletionsVLM):
         See :class:`LLM` for documentation of the routing kwargs. Frame
         kwargs (``fps``, ``frame_buffer_seconds``, ``frame_width``,
         ``frame_height``, ``max_workers``) match
-        :class:`vision_agents.plugins.openai.ChatCompletionsVLM`.
+        :class:`stream_agents.plugins.openai.ChatCompletionsVLM`.
         """
         _validate_ttft_timeout(ttft_timeout)
 

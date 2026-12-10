@@ -2,7 +2,7 @@
 xAI Realtime Voice Agent Example
 
 This example demonstrates how to build a real-time voice conversation AI
-using xAI's Grok Voice Agent API with Vision Agents.
+using xAI's Grok Voice Agent API with Stream Agents.
 
 The agent uses xAI's realtime WebSocket API for:
 - Low-latency voice conversations
@@ -18,9 +18,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, xai
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, xai
 
 logger = logging.getLogger(__name__)
 

@@ -14,16 +14,16 @@ This package provides xAI (Grok) integration for the Stream Agents ecosystem, en
 ## Installation
 
 ```bash
-uv add "vision-agents[xai]"
+uv add "stream-agents[xai]"
 # or directly
-uv add vision-agents-plugins-xai
+uv add stream-agents-plugins-xai
 ```
 
 ## Quick Start
 
 ```python
 import asyncio
-from vision_agents.plugins import xai
+from stream_agents.plugins import xai
 
 async def main():
     # Initialize with your xAI API key
@@ -46,7 +46,7 @@ if __name__ == "__main__":
 ### Conversation with Memory
 
 ```python
-from vision_agents.plugins import xai
+from stream_agents.plugins import xai
 
 llm = xai.LLM(model="grok-4", api_key="your_api_key")
 
@@ -153,7 +153,7 @@ The API returns both synthesized speech and transcriptions of the user's input;
 it is not a standalone speech-to-text integration.
 
 ```python
-from vision_agents.plugins import xai
+from stream_agents.plugins import xai
 
 realtime = xai.Realtime(
     model="grok-voice-think-fast-2.0",
@@ -180,7 +180,7 @@ The plugin also ships an `xai.TTS` class powered by [xAI's Grok Voice API](https
 ### Usage
 
 ```python
-from vision_agents.plugins import xai
+from stream_agents.plugins import xai
 
 # Default voice (eve) — energetic, upbeat
 tts = xai.TTS()
@@ -246,14 +246,14 @@ Add expressiveness to synthesized speech with inline and wrapping tags:
 MP3 decoding requires `pydub`. Install it via the `mp3` extra:
 
 ```bash
-uv add "vision-agents-plugins-xai[mp3]"
+uv add "stream-agents-plugins-xai[mp3]"
 ```
 
 ## Requirements
 
 - Python 3.10+
 - `xai-sdk`
-- `vision-agents-core`
+- `stream-agents-core`
 - Optional: `pydub` (for MP3 decoding via the `mp3` extra)
 
 ## License

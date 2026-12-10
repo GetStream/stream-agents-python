@@ -1,4 +1,4 @@
-from vision_agents.plugins.gemini.utils import convert_tools_to_provider_format
+from stream_agents.plugins.gemini.utils import convert_tools_to_provider_format
 
 
 class TestConvertToolsToProviderFormat:

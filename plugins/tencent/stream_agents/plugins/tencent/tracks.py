@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any, Optional, cast
 import av
 from aiortc.mediastreams import MediaStreamError
 from getstream.video.rtc.track_util import FrameResampler, PcmData
-from vision_agents.plugins.tencent.bindings import (
+from stream_agents.plugins.tencent.bindings import (
     AUDIO_CODEC_TYPE_PCM,
     STREAM_TYPE_VIDEO_HIGH,
     VIDEO_ROTATION_0,
@@ -21,7 +21,7 @@ from vision_agents.plugins.tencent.bindings import (
     PixelFrame,
     VIDEO_PIXEL_FORMAT_YUV420p,
 )
-from vision_agents.plugins.tencent.video_utils import (
+from stream_agents.plugins.tencent.video_utils import (
     av_frame_to_yuv420p,
     yuv420p_to_av_frame,
 )

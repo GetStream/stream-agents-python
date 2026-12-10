@@ -8,9 +8,9 @@ import numpy as np
 import pytest
 from dotenv import load_dotenv
 from getstream.video.rtc.track_util import PcmData
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.stt import Transcript
-from vision_agents.plugins.telnyx import STT
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.stt import Transcript
+from stream_agents.plugins.telnyx import STT
 
 load_dotenv()
 

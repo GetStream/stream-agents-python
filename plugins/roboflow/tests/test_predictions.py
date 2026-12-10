@@ -1,4 +1,4 @@
-from vision_agents.plugins.roboflow.predictions import (
+from stream_agents.plugins.roboflow.predictions import (
     detection_state,
     detections_from_predictions,
 )

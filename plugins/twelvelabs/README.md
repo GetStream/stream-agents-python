@@ -1,7 +1,7 @@
 # TwelveLabs Plugin
 
 This plugin brings [TwelveLabs](https://twelvelabs.io) **Pegasus** video
-understanding to Vision Agents as a first-class `VideoLLM`.
+understanding to Stream Agents as a first-class `VideoLLM`.
 
 Unlike frame-by-frame VLMs, Pegasus analyzes a short **video clip**, so it can
 reason about motion and events over time ("what just happened?") rather than a
@@ -13,9 +13,9 @@ service.
 ## Installation
 
 ```bash
-uv add "vision-agents[twelvelabs]"
+uv add "stream-agents[twelvelabs]"
 # or directly
-uv add vision-agents-plugins-twelvelabs
+uv add stream-agents-plugins-twelvelabs
 ```
 
 You can grab a free API key at https://twelvelabs.io — there's a generous free
@@ -27,10 +27,10 @@ tier.
 import asyncio
 import os
 from dotenv import load_dotenv
-from vision_agents.core import User, Agent, Runner
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, elevenlabs, twelvelabs
-from vision_agents.plugins.getstream import CallSessionParticipantJoinedEvent
+from stream_agents.core import User, Agent, Runner
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, elevenlabs, twelvelabs
+from stream_agents.plugins.getstream import CallSessionParticipantJoinedEvent
 
 load_dotenv()
 
@@ -104,5 +104,5 @@ uv run pytest plugins/twelvelabs/tests -m integration
 ## Links
 
 - [TwelveLabs Documentation](https://docs.twelvelabs.io/)
-- [Vision Agents Documentation](https://visionagents.ai/)
+- [Stream Agents Documentation](https://visionagents.ai/)
 - [GitHub Repository](https://github.com/GetStream/stream-agents-python)

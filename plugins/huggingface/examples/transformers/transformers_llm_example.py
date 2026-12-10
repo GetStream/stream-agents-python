@@ -1,7 +1,7 @@
 """
 Transformers Local LLM Example
 
-Demonstrates running a local HuggingFace model with Vision Agents.
+Demonstrates running a local HuggingFace model with Stream Agents.
 The model runs directly on your hardware (MPS/CUDA/CPU) instead of via API.
 
 Creates an agent that uses:
@@ -21,9 +21,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, huggingface
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, huggingface
 
 logger = logging.getLogger(__name__)
 

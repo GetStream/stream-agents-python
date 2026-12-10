@@ -1,13 +1,13 @@
 # Fish Audio Plugin
 
-A high-quality Text-to-Speech (TTS) and Speech-to-Text (STT) plugin for Vision Agents that uses the Fish Audio API.
+A high-quality Text-to-Speech (TTS) and Speech-to-Text (STT) plugin for Stream Agents that uses the Fish Audio API.
 
 ## Installation
 
 ```bash
-uv add "vision-agents[fish]"
+uv add "stream-agents[fish]"
 # or directly
-uv add vision-agents-plugins-fish
+uv add stream-agents-plugins-fish
 ```
 
 ## Usage
@@ -15,7 +15,7 @@ uv add vision-agents-plugins-fish
 ### Text-to-Speech (TTS)
 
 ```python
-from vision_agents.plugins.fish import TTS
+from stream_agents.plugins.fish import TTS
 from getstream.video.rtc.audio_track import AudioStreamTrack
 
 # Initialize with API key from environment variable
@@ -41,7 +41,7 @@ async for chunk in tts.send_iter("Hello, this is a test of the Fish Audio text-t
 ### Speech-to-Text (STT)
 
 ```python
-from vision_agents.plugins.fish import STT
+from stream_agents.plugins.fish import STT
 from getstream.video.rtc.track_util import PcmData
 
 # Initialize with API key from environment variable
@@ -83,7 +83,7 @@ await stt.process_audio(pcm_data)
 Fish Audio supports using reference audio for voice cloning:
 
 ```python
-from vision_agents.plugins.fish import TTS
+from stream_agents.plugins.fish import TTS
 
 # Using a reference voice ID
 tts = TTS(reference_id="your_reference_voice_id")

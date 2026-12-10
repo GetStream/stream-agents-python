@@ -3,15 +3,15 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-huggingface"
+name = "stream-agents-plugins-huggingface"
 dynamic = ["version"]
-description = "HuggingFace Inference integration for Vision Agents"
+description = "HuggingFace Inference integration for Stream Agents"
 readme = "README.md"
 keywords = ["huggingface", "LLM", "AI", "voice agents", "agents", "inference"]
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "huggingface_hub<1.0",
 ]
 
@@ -24,7 +24,7 @@ transformers = [
     "opencv-python>=4.8.0,<5",
 ]
 transformers-quantized = [
-    "vision-agents-plugins-huggingface[transformers]",
+    "stream-agents-plugins-huggingface[transformers]",
     "bitsandbytes>=0.41.0",
 ]
 
@@ -38,13 +38,13 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
+stream-agents = { workspace = true }
 
 [dependency-groups]
 dev = [

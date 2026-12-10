@@ -1,7 +1,7 @@
 # Decart Virtual Try-On Example
 
 This example shows you how to build a real-time virtual try-on ("costume") agent using
-[Vision Agents](https://visionagents.ai/) and [Decart](https://decart.ai/). The agent listens for voice requests like
+[Stream Agents](https://visionagents.ai/) and [Decart](https://decart.ai/). The agent listens for voice requests like
 "put me in a superhero costume" and uses the Lucy real-time model to restyle the user's video so they appear to be
 wearing it, using a reference image.
 
@@ -22,7 +22,7 @@ In this example, the AI wardrobe assistant will:
     - [Decart](https://decart.ai/) (for video restyling)
     - [ElevenLabs](https://elevenlabs.io/) (for text-to-speech)
     - [Deepgram](https://deepgram.com/) (for speech-to-text)
-    - [Stream](https://getstream.io/?utm_source=github.com&utm_medium=referral&utm_campaign=vision_agents) (for video/audio infrastructure)
+    - [Stream](https://getstream.io/?utm_source=github.com&utm_medium=referral&utm_campaign=stream_agents) (for video/audio infrastructure)
 
 ## Installation
 
@@ -159,5 +159,5 @@ Update the `voice_id` in `elevenlabs.TTS` to use a different ElevenLabs voice.
 
 ## Learn More
 
-- [Vision Agents Documentation](https://visionagents.ai)
+- [Stream Agents Documentation](https://visionagents.ai)
 - [Decart Documentation](https://docs.decart.ai)

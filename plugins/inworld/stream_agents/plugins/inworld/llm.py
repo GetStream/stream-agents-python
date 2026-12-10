@@ -13,7 +13,7 @@ import re
 from typing import Any, Optional
 
 from openai import AsyncOpenAI
-from vision_agents.plugins.openai import ChatCompletionsLLM
+from stream_agents.plugins.openai import ChatCompletionsLLM
 
 INWORLD_BASE_URL = "https://api.inworld.ai/v1"
 PLUGIN_NAME = "inworld"
@@ -101,7 +101,7 @@ class LLM(ChatCompletionsLLM):
 
     Examples:
 
-        from vision_agents.plugins import inworld
+        from stream_agents.plugins import inworld
 
         llm = inworld.LLM(model="auto", sort_by=["latency"])
 

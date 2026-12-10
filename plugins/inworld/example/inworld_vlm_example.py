@@ -31,9 +31,9 @@ Set the following before running:
 """
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, inworld
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, inworld
 
 load_dotenv()
 

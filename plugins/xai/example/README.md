@@ -17,7 +17,7 @@ The TTS example additionally requires `DEEPGRAM_API_KEY` for STT.
 
 ## Realtime voice agent
 
-This example demonstrates how to build a real-time voice conversation AI using xAI's Grok Voice Agent API with Vision Agents.
+This example demonstrates how to build a real-time voice conversation AI using xAI's Grok Voice Agent API with Stream Agents.
 
 ## Features
 
@@ -33,7 +33,7 @@ This example demonstrates how to build a real-time voice conversation AI using x
 - Python 3.10 or higher
 - API keys for:
   - [xAI](https://x.ai/) - for Grok voice API
-  - [Stream](https://getstream.io/?utm_source=github.com&utm_medium=referral&utm_campaign=vision_agents) - for audio infrastructure
+  - [Stream](https://getstream.io/?utm_source=github.com&utm_medium=referral&utm_campaign=stream_agents) - for audio infrastructure
 
 ## Installation
 
@@ -112,4 +112,4 @@ llm=xai.Realtime(
 ## Learn More
 
 - [xAI Speech-to-Speech API Documentation](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech)
-- [Vision Agents Documentation](https://visionagents.ai/)
+- [Stream Agents Documentation](https://visionagents.ai/)

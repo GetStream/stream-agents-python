@@ -2,7 +2,7 @@
 LocalTransport: audio/video track implementations.
 
 Provides LocalOutputAudioTrack for speaker playback and LocalVideoTrack
-for camera capture, enabling vision agents to run locally without cloud
+for camera capture, enabling stream agents to run locally without cloud
 edge infrastructure.
 """
 

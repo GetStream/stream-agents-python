@@ -1,6 +1,6 @@
 # Deepgram TTS Example
 
-This example demonstrates how to use Deepgram's Flux text-to-speech with Vision Agents.
+This example demonstrates how to use Deepgram's Flux text-to-speech with Stream Agents.
 
 ## Setup
 

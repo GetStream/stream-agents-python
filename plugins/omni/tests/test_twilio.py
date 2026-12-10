@@ -1,6 +1,6 @@
 import pytest
 
-from vision_agents.plugins.omni import (
+from stream_agents.plugins.omni import (
     AttachmentKind,
     Channel,
     OmniAttachment,

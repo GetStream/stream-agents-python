@@ -1,19 +1,19 @@
-# OpenAI Plugin for Vision Agents
+# OpenAI Plugin for Stream Agents
 
-OpenAI LLM integration for Vision Agents framework with support for both standard and realtime interactions.
+OpenAI LLM integration for Stream Agents framework with support for both standard and realtime interactions.
 
 It enables features such as:
 
 - Real-time transcription and language processing using OpenAI models
-- Easy integration with other Vision Agents plugins and services
+- Easy integration with other Stream Agents plugins and services
 - Function calling capabilities for dynamic interactions
 
 ## Installation
 
 ```bash
-uv add "vision-agents[openai]"
+uv add "stream-agents[openai]"
 # or directly
-uv add vision-agents-plugins-openai
+uv add stream-agents-plugins-openai
 ```
 
 ## Usage
@@ -27,9 +27,9 @@ The `openai.LLM()` class uses OpenAI's [Responses API](https://platform.openai.c
 To work with models via legacy [Chat Completions API](https://platform.openai.com/docs/api-reference/chat), see the [Chat Completions models](#chat-completions-models) section.
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, cartesia, smart_turn, openai
+from stream_agents.core import User, Agent
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, cartesia, smart_turn, openai
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -48,8 +48,8 @@ Realtime audio and video communication is also supported via `Realtime` class.
 In this mode, the model handles audio and video processing directly without the need for TTS and STT services.
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.plugins import getstream, openai
+from stream_agents.core import User, Agent
+from stream_agents.plugins import getstream, openai
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -69,8 +69,8 @@ They are compatible with popular inference backends such as vLLM, TGI, and Ollam
 For example, you can use them to interact with Qwen 3 VL visual model hosted on [Baseten](https://www.baseten.co/):
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.plugins import deepgram, getstream, elevenlabs, vogent, openai
+from stream_agents.core import User, Agent
+from stream_agents.plugins import deepgram, getstream, elevenlabs, vogent, openai
 
 # Instantiate the visual model wrapper
 llm = openai.ChatCompletionsVLM(model="qwen3vl")
@@ -102,7 +102,7 @@ This enables dynamic interactions like:
 - Custom business logic
 
 ```python
-from vision_agents.plugins import openai
+from stream_agents.plugins import openai
 
 llm = openai.LLM("gpt-4.1")
 # Or use openai.Realtime() for realtime model

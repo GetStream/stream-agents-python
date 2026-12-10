@@ -11,7 +11,7 @@ This example demonstrates how to build a voice bot that joins a Stream video cal
 
 ## Prerequisites
 
-1. **Stream Account**: Get your API credentials from [Stream Dashboard](https://getstream.io/try-for-free/?utm_source=github.com&utm_medium=referral&utm_campaign=vision_agents)
+1. **Stream Account**: Get your API credentials from [Stream Dashboard](https://getstream.io/try-for-free/?utm_source=github.com&utm_medium=referral&utm_campaign=stream_agents)
 2. **Cartesia Account**: Get your API key from [Cartesia](https://cartesia.ai/?utm_medium=partner&utm_source=getstream)
 3. **OpenAI Account**: Set an `OPENAI_API_KEY` for the example LLM.
 4. **Python 3.10+**: Required for running the example

@@ -5,7 +5,7 @@ import time
 
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from vision_agents.plugins.telnyx.example_helpers import (
+from stream_agents.plugins.telnyx.example_helpers import (
     TelnyxConfig,
     TelnyxSetupError,
     TelnyxWebhookVerificationError,

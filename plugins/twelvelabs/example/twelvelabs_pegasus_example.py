@@ -15,10 +15,10 @@ import logging
 import os
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, elevenlabs, getstream, twelvelabs
-from vision_agents.plugins.getstream import CallSessionParticipantJoinedEvent
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, elevenlabs, getstream, twelvelabs
+from stream_agents.plugins.getstream import CallSessionParticipantJoinedEvent
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

@@ -1,13 +1,13 @@
 # Deepgram Plugin
 
-Speech-to-Text (STT) and Text-to-Speech (TTS) plugins for Vision Agents using the Deepgram API.
+Speech-to-Text (STT) and Text-to-Speech (TTS) plugins for Stream Agents using the Deepgram API.
 
 ## Installation
 
 ```bash
-uv add "vision-agents[deepgram]"
+uv add "stream-agents[deepgram]"
 # or directly
-uv add vision-agents-plugins-deepgram
+uv add stream-agents-plugins-deepgram
 ```
 
 ## Speech-to-Text (STT)
@@ -15,7 +15,7 @@ uv add vision-agents-plugins-deepgram
 High-quality speech recognition using Deepgram's Flux model with built-in turn detection.
 
 ```python
-from vision_agents.plugins import deepgram
+from stream_agents.plugins import deepgram
 
 stt = deepgram.STT(
     model="flux-general-en",  # Default model
@@ -33,7 +33,7 @@ stt = deepgram.STT(
 Low-latency text-to-speech using Deepgram's Flux TTS via WebSocket streaming (`/v2/speak`).
 
 ```python
-from vision_agents.plugins import deepgram
+from stream_agents.plugins import deepgram
 
 tts = deepgram.TTS(
     model="flux-haley-en",  # Default voice

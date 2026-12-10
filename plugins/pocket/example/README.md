@@ -1,6 +1,6 @@
 # Pocket TTS Example
 
-A Vision Agents example using Pocket TTS for local text-to-speech.
+A Stream Agents example using Pocket TTS for local text-to-speech.
 
 ## Features
 

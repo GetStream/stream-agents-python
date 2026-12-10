@@ -9,9 +9,9 @@ The Speechify plugin for the Stream Python AI SDK allows you to add TTS function
 Install the Stream Speechify plugin with
 
 ```bash
-uv add "vision-agents[speechify]"
+uv add "stream-agents[speechify]"
 # or directly
-uv add vision-agents-plugins-speechify
+uv add stream-agents-plugins-speechify
 ```
 
 ## Examples
@@ -25,7 +25,7 @@ Read on for some key details and check out our [Speechify example](https://githu
 The Speechify plugin for Stream exposes a `TTS` class:
 
 ```python
-from vision_agents.plugins import speechify
+from stream_agents.plugins import speechify
 
 tts = speechify.TTS()
 ```

@@ -10,7 +10,7 @@ from typing import AsyncIterator, Iterator, Literal
 import websockets
 import websockets.exceptions
 from getstream.video.rtc.track_util import AudioFormat, PcmData
-from vision_agents.core import tts
+from stream_agents.core import tts
 
 logger = logging.getLogger(__name__)
 
@@ -18,11 +18,11 @@ INWORLD_WS_URL = "wss://api.inworld.ai/tts/v1/voice:streamBidirectional"
 KEEPALIVE_INTERVAL_SECONDS = 60
 
 try:
-    _pkg_version = version("vision-agents-plugins-inworld")
+    _pkg_version = version("stream-agents-plugins-inworld")
 except PackageNotFoundError:
     _pkg_version = "unknown"
 
-USER_AGENT = f"vision-agents-plugins-inworld/{_pkg_version}"
+USER_AGENT = f"stream-agents-plugins-inworld/{_pkg_version}"
 
 
 class InworldTTS(tts.TTS):

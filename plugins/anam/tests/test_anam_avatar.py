@@ -1,7 +1,7 @@
 import pytest
-from vision_agents.core.agents.inference import AudioOutputStream
-from vision_agents.core.utils.video_track import QueuedVideoTrack
-from vision_agents.plugins.anam.anam_avatar import AnamAvatar
+from stream_agents.core.agents.inference import AudioOutputStream
+from stream_agents.core.utils.video_track import QueuedVideoTrack
+from stream_agents.plugins.anam.anam_avatar import AnamAvatar
 
 
 def _make_avatar(**overrides) -> AnamAvatar:

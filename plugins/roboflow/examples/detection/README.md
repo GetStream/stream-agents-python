@@ -1,6 +1,6 @@
 # Roboflow Object Detection Example
 
-This example demonstrates how to use the Roboflow plugin for real-time object detection with Vision Agents.
+This example demonstrates how to use the Roboflow plugin for real-time object detection with Stream Agents.
 
 ## Setup
 
@@ -83,4 +83,4 @@ async def on_detection(event: roboflow.DetectionCompletedEvent):
 - [Roboflow Documentation](https://docs.roboflow.com/)
 - [RF-DETR GitHub](https://github.com/roboflow/rf-detr)
 - [Roboflow Universe](https://universe.roboflow.com/)
-- [Vision Agents Documentation](https://visionagents.ai/)
+- [Stream Agents Documentation](https://visionagents.ai/)

@@ -1,6 +1,6 @@
 # Ultralytics Plugin
 
-This plugin provides YOLO-based pose detection capabilities for vision-agents using the Ultralytics YOLO library.
+This plugin provides YOLO-based pose detection capabilities for stream-agents using the Ultralytics YOLO library.
 
 ## Features
 
@@ -13,15 +13,15 @@ This plugin provides YOLO-based pose detection capabilities for vision-agents us
 ## Installation
 
 ```bash
-uv add "vision-agents[ultralytics]"
+uv add "stream-agents[ultralytics]"
 # or directly
-uv add vision-agents-plugins-ultralytics
+uv add stream-agents-plugins-ultralytics
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import ultralytics
+from stream_agents.plugins import ultralytics
 
 # Create a YOLO pose processor
 processor = ultralytics.YOLOPoseProcessor(

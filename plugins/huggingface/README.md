@@ -1,21 +1,21 @@
-# HuggingFace Plugin for Vision Agents
+# HuggingFace Plugin for Stream Agents
 
-HuggingFace integration for Vision Agents. Supports cloud-based inference via HuggingFace's Inference Providers API and local on-device inference via Transformers.
+HuggingFace integration for Stream Agents. Supports cloud-based inference via HuggingFace's Inference Providers API and local on-device inference via Transformers.
 
 ## Installation
 
 ```bash
 # Cloud inference (HuggingFace Inference API)
-uv add "vision-agents[huggingface]"
+uv add "stream-agents[huggingface]"
 
 # or directly
-uv add vision-agents-plugins-huggingface
+uv add stream-agents-plugins-huggingface
 
 # Local inference (Transformers - LLM, VLM, object detection)
-uv add "vision-agents-plugins-huggingface[transformers]"
+uv add "stream-agents-plugins-huggingface[transformers]"
 
 # Local inference with quantization (4-bit / 8-bit)
-uv add "vision-agents-plugins-huggingface[transformers-quantized]"
+uv add "stream-agents-plugins-huggingface[transformers-quantized]"
 ```
 
 ## Cloud Inference (API-based)
@@ -29,7 +29,7 @@ export HF_TOKEN=your_huggingface_token
 ### Text-only LLM
 
 ```python
-from vision_agents.plugins import huggingface
+from stream_agents.plugins import huggingface
 
 llm = huggingface.LLM(
     model="meta-llama/Meta-Llama-3-8B-Instruct",
@@ -43,7 +43,7 @@ print(response.text)
 ### Vision Language Model (VLM)
 
 ```python
-from vision_agents.plugins import huggingface
+from stream_agents.plugins import huggingface
 
 vlm = huggingface.VLM(
     model="Qwen/Qwen2-VL-7B-Instruct",
@@ -62,7 +62,7 @@ Runs models directly on your hardware (GPU/CPU/MPS). Requires the `[transformers
 ### Local LLM
 
 ```python
-from vision_agents.plugins import huggingface
+from stream_agents.plugins import huggingface
 
 llm = huggingface.TransformersLLM(
     model="meta-llama/Llama-3.2-3B-Instruct",
@@ -100,7 +100,7 @@ llm = huggingface.TransformersLLM(
 ### Local VLM
 
 ```python
-from vision_agents.plugins import huggingface
+from stream_agents.plugins import huggingface
 
 vlm = huggingface.TransformersVLM(
     model="Qwen/Qwen2-VL-2B-Instruct",
@@ -123,8 +123,8 @@ vlm = huggingface.TransformersVLM(
 Runs detection models like RT-DETRv2 on video frames and emits `DetectionCompletedEvent` with bounding boxes.
 
 ```python
-from vision_agents.core import Agent
-from vision_agents.plugins import huggingface
+from stream_agents.core import Agent
+from stream_agents.plugins import huggingface
 
 processor = huggingface.TransformersDetectionProcessor(
     model="PekingU/rtdetr_v2_r101vd",

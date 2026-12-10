@@ -2,7 +2,7 @@ import os
 
 import pytest
 from dotenv import load_dotenv
-from vision_agents.plugins import aws
+from stream_agents.plugins import aws
 
 load_dotenv()
 

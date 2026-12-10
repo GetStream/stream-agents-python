@@ -5,8 +5,8 @@ import wave
 import numpy as np
 import pytest
 from dotenv import load_dotenv
-from vision_agents.plugins import xai
-from vision_agents.plugins.xai.tts import VOICE_DESCRIPTIONS, XAITTS
+from stream_agents.plugins import xai
+from stream_agents.plugins.xai.tts import VOICE_DESCRIPTIONS, XAITTS
 
 load_dotenv()
 

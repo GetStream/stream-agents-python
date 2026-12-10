@@ -4,17 +4,17 @@ version = "0.0.0"
 requires-python = ">=3.10"
 
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "python-dotenv>=1.0",
-    "vision-agents-plugins-speechify",
-    "vision-agents-plugins-deepgram",
-    "vision-agents-plugins-getstream",
-    "vision-agents-plugins-gemini",
+    "stream-agents-plugins-speechify",
+    "stream-agents-plugins-deepgram",
+    "stream-agents-plugins-getstream",
+    "stream-agents-plugins-gemini",
 ]
 
 [tool.uv.sources]
-"vision-agents" = { path = "../../../core", editable = true }
-"vision-agents-plugins-speechify" = { path = "..", editable = true }
-"vision-agents-plugins-deepgram" = { path = "../../deepgram", editable = true }
-"vision-agents-plugins-getstream" = { path = "../../getstream", editable = true }
-"vision-agents-plugins-gemini" = { path = "../../gemini", editable = true }
+"stream-agents" = { path = "../../../core", editable = true }
+"stream-agents-plugins-speechify" = { path = "..", editable = true }
+"stream-agents-plugins-deepgram" = { path = "../../deepgram", editable = true }
+"stream-agents-plugins-getstream" = { path = "../../getstream", editable = true }
+"stream-agents-plugins-gemini" = { path = "../../gemini", editable = true }

@@ -3,14 +3,14 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-vogent"
+name = "stream-agents-plugins-vogent"
 dynamic = ["version"]
-description = "Vogent turn keeping plugin for Vision Agents"
+description = "Vogent turn keeping plugin for Stream Agents"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "vogent-turn>=0.1.1,<1",
     "faster-whisper>=1.2.1,<2",
     "httpx>=0.28.1,<1",
@@ -29,18 +29,18 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
-vision-agents-plugins-deepgram = { workspace = true }
+stream-agents = { workspace = true }
+stream-agents-plugins-deepgram = { workspace = true }
 
 [dependency-groups]
 dev = [
     "pytest>=8.4.1",
     "pytest-asyncio>=1.0.0",
-    "vision-agents-plugins-deepgram",
+    "stream-agents-plugins-deepgram",
 ]

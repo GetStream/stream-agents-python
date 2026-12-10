@@ -3,8 +3,8 @@ import os
 
 import dotenv
 import pytest
-from vision_agents.core.llm.realtime import RealtimeAudioOutput
-from vision_agents.plugins.qwen import Realtime
+from stream_agents.core.llm.realtime import RealtimeAudioOutput
+from stream_agents.plugins.qwen import Realtime
 
 dotenv.load_dotenv()
 

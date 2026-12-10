@@ -16,7 +16,7 @@ import os
 from typing import Optional
 
 from openai import AsyncOpenAI
-from vision_agents.plugins.openai import ChatCompletionsLLM
+from stream_agents.plugins.openai import ChatCompletionsLLM
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ class TelnyxLLM(ChatCompletionsLLM):
 
     Examples:
 
-        from vision_agents.plugins import telnyx
+        from stream_agents.plugins import telnyx
         llm = telnyx.LLM(model="openai/gpt-4o")
     """
 

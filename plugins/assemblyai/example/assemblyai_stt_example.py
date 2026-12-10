@@ -1,7 +1,7 @@
 """
 AssemblyAI STT Example
 
-This example demonstrates AssemblyAI streaming STT integration with Vision Agents.
+This example demonstrates AssemblyAI streaming STT integration with Stream Agents.
 
 Uses:
 - AssemblyAI Universal-3 Pro for speech-to-text (STT) via async WebSocket
@@ -19,9 +19,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import assemblyai, cartesia, gemini, getstream
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import assemblyai, cartesia, gemini, getstream
 
 logger = logging.getLogger(__name__)
 

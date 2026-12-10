@@ -1,7 +1,7 @@
 # Qwen3-VL hosted on Baseten
 
 Qwen3-VL is the latest open-source Video Language Model (VLM) from Alibaba.
-This plugin allows developers to easily run the model hosted on [Baseten](https://www.baseten.co/) with Vision Agents.
+This plugin allows developers to easily run the model hosted on [Baseten](https://www.baseten.co/) with Stream Agents.
 The model accepts text and video and responds with text vocalised with the TTS service of your choice.
 
 ## Features
@@ -14,14 +14,14 @@ The model accepts text and video and responds with text vocalised with the TTS s
 ## Installation
 
 ```bash
-uv add "vision-agents[openai]"
+uv add "stream-agents[openai]"
 ```
 
 ## Quick Start
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import openai, getstream, deepgram, elevenlabs, vogent
+from stream_agents.core import Agent, User
+from stream_agents.plugins import openai, getstream, deepgram, elevenlabs, vogent
 
 async def create_agent(**kwargs) -> Agent:
     # Initialize the Baseten VLM
@@ -103,7 +103,7 @@ The plugin emits the following events:
 
 - Python 3.10+
 - `openai>=2.5.0`
-- `vision-agents` (core framework)
+- `stream-agents` (core framework)
 - Baseten API key and base URL
 
 ## Notes

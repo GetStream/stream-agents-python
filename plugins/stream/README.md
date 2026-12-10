@@ -5,7 +5,7 @@ joins the call, hears the caller, answers and speaks; Python configures it and r
 functions the model asks for.
 
 ```bash
-uv add vision-agents-plugins-stream
+uv add stream-agents-plugins-stream
 ```
 
 It talks to Stream's hosted router with your app's credential:
@@ -28,8 +28,8 @@ Unset, the hosted router in the nearest healthy region is used. To pin one regio
 ## The whole pipeline, remotely
 
 ```python
-from vision_agents.core import Agent
-from vision_agents.plugins import getstream, stream
+from stream_agents.core import Agent
+from stream_agents.plugins import getstream, stream
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -93,7 +93,7 @@ A function can say how the backend treats its calls, and take the call it is run
 its first argument, annotated `ToolCallContext`. The model is not told about that argument:
 
 ```python
-from vision_agents.core.llm import ToolCallContext
+from stream_agents.core.llm import ToolCallContext
 
 
 @agent.llm.register_function(
@@ -152,7 +152,7 @@ run code it writes, and needs `DAYTONA_API_KEY` on the backend. Only a voice age
 them on the backend; joining a call never does, so sync before the agent takes calls:
 
 ```python
-from vision_agents.core import Agent
+from stream_agents.core import Agent
 
 agent = Agent(config="customer_support")
 await agent.sync()
@@ -180,7 +180,7 @@ sandbox: daytona
 connectors:
   - github
 keyterms:
-  - Vision Agents
+  - Stream Agents
 floor_control:                    # leave it out to keep the stored choice; {} is no choice, the router's default; {model: flow-controller} keeps the flow controller
   model: stream/chorus-asr
   max_wait_ms: 800                # optional: how long a caller may wait once they stop
@@ -225,9 +225,9 @@ the same skills handed to the same slower model, and the same knowledge base loo
 mid-answer.
 
 ```python
-from vision_agents.core import Agent
-from vision_agents.core.harness import Skill
-from vision_agents.plugins import stream
+from stream_agents.core import Agent
+from stream_agents.core.harness import Skill
+from stream_agents.plugins import stream
 
 config = await stream.define_agent(
     name="docs-agent",
@@ -328,7 +328,7 @@ run = await api.simulations.runs.get(run.id)
 A running session can be given more tools and have them taken back, for that session alone:
 
 ```python
-from vision_agents.core.llm import FunctionRegistry
+from stream_agents.core.llm import FunctionRegistry
 
 more = FunctionRegistry()
 
@@ -363,7 +363,7 @@ Work for a subject with nothing left is refused with `RouterError` `402
 spend_limit_reached`, or `429 user_limit_reached` for one end user's limit. Server side only.
 
 ```python
-from vision_agents.plugins import stream
+from stream_agents.plugins import stream
 
 api = stream.Client()  # STREAM_API_KEY and STREAM_API_SECRET from the environment
 limits = api.spend_limits
@@ -482,7 +482,7 @@ hosts them with `dispatch.host(client)` before `dispatch.run()`.
 
 The worker logs the tools it runs as it starts, a tool that raises, and every minute that saw
 calls, how many it has handled, their average and p99 time, and how many failed. The lines go
-to the `vision_agents.plugins.stream.tools` logger, which prints to stderr at INFO when the app
+to the `stream_agents.plugins.stream.tools` logger, which prints to stderr at INFO when the app
 has not configured logging and otherwise follows the app's configuration.
 `stream.Client(log=False)` keeps it quiet, and `log` also takes a `logging.Logger` of the app's
 own to send the lines elsewhere.
@@ -551,7 +551,7 @@ config, which also says which model answers (`target`), and every keyword on a c
 one field of it:
 
 ```python
-from vision_agents.plugins.stream import Client, define_router
+from stream_agents.plugins.stream import Client, define_router
 
 await define_router(
     "healthcare",
@@ -614,7 +614,7 @@ continue. `stream.define_agent` also accepts `video_source` and `video_max_frame
 Explicit attachments go to the same skill in an accelerated agent:
 
 ```python
-from vision_agents.core.llm import ImageContent
+from stream_agents.core.llm import ImageContent
 
 await agent.responses.create(
     "Compare these pictures.",

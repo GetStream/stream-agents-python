@@ -4,7 +4,7 @@
 #
 #   quickstart-smoke.sh X.Y.Z [find-links dir]
 #
-# Why: release.yml's install check used to install only `vision-agents`, so it stayed green
+# Why: release.yml's install check used to install only `stream-agents`, so it stayed green
 # while PyPI had no `stream` extra and the quickstart failed for every Python user (AI-4911).
 # The worker below has the quickstart's shape (content/docs/agents/quickstart.md in
 # GetStream/getstream.io): the same import, client, decorator and tool signature. It skips the
@@ -34,7 +34,7 @@ uv init --bare --no-workspace --quiet
 # --refresh: PyPI's simple pages are cached for 10 minutes, so a retry without it would read
 # the same stale page. The plugin is pinned too: the `stream` extra is unpinned, so while its
 # upload lags uv would settle for an older plugin and the install would not be retried.
-add=(uv add --quiet --refresh "vision-agents[stream]==$version" "vision-agents-plugins-stream==$version")
+add=(uv add --quiet --refresh "stream-agents[stream]==$version" "stream-agents-plugins-stream==$version")
 if [ -n "$links" ]; then
   add+=(--find-links "$links")
 fi
@@ -50,7 +50,7 @@ for attempt in $(seq "$attempts"); do
     break
   fi
   if [ "$attempt" = "$attempts" ]; then
-    printf "\n::error::vision-agents[stream]==%s does not install into an empty project\n" "$version"
+    printf "\n::error::stream-agents[stream]==%s does not install into an empty project\n" "$version"
     exit 1
   fi
   sleep 30
@@ -62,7 +62,7 @@ import inspect
 import sys
 from importlib.metadata import version
 
-from vision_agents.plugins import stream
+from stream_agents.plugins import stream
 
 client = stream.Client()
 
@@ -79,7 +79,7 @@ async def weather_lookup(location: str) -> str:
 
 # The `stream` extra is unpinned, so an older plugin could satisfy it after a partial upload.
 expected = sys.argv[1]
-for package in ("vision-agents", "vision-agents-plugins-stream"):
+for package in ("stream-agents", "stream-agents-plugins-stream"):
     assert version(package) == expected, f"{package} is {version(package)}, not {expected}"
 assert client.tools.list_functions() == ["weather_lookup"], client.tools.list_functions()
 assert inspect.iscoroutinefunction(client.run_dispatch), "Client.run_dispatch is missing"

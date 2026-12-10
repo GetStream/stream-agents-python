@@ -4,7 +4,7 @@ import av
 import pytest
 from PIL import Image
 
-from vision_agents.plugins.decart.decart_video_track import DecartVideoTrack
+from stream_agents.plugins.decart.decart_video_track import DecartVideoTrack
 
 
 @pytest.fixture

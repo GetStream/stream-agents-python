@@ -1,6 +1,6 @@
 # Smart Turn Detection Plugin
 
-An AI-powered turn detection plugin for Vision Agents that uses the [Smart Turn model](https://github.com/pipecat-ai/smart-turn) to detect when a speaker has completed their turn in a conversation.
+An AI-powered turn detection plugin for Stream Agents that uses the [Smart Turn model](https://github.com/pipecat-ai/smart-turn) to detect when a speaker has completed their turn in a conversation.
 
 ## Overview
 
@@ -11,15 +11,15 @@ For more information about the Smart Turn model, visit the [official repository]
 ## Installation
 
 ```bash
-uv add "vision-agents[smart_turn]"
+uv add "stream-agents[smart_turn]"
 # or directly
-uv add vision-agents-plugins-smart-turn
+uv add stream-agents-plugins-smart-turn
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins.smart_turn import TurnDetection
+from stream_agents.plugins.smart_turn import TurnDetection
 
 # Initialize with FAL API key from environment variable
 turn_detector = TurnDetection()

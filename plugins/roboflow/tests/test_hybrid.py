@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 from conftest import skip_blockbuster
-from vision_agents.core import Agent, User
-from vision_agents.core.llm.events import LLMResponseFinalEvent
-from vision_agents.plugins import roboflow
-from vision_agents.plugins import stream as acceleration
-from vision_agents.plugins.roboflow.roboflow_streaming_processor import ManualSource
+from stream_agents.core import Agent, User
+from stream_agents.core.llm.events import LLMResponseFinalEvent
+from stream_agents.plugins import roboflow
+from stream_agents.plugins import stream as acceleration
+from stream_agents.plugins.roboflow.roboflow_streaming_processor import ManualSource
 
 AGENT_DIR = Path(__file__).parent / "roboflow_hybrid"
 

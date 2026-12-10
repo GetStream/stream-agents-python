@@ -1,6 +1,6 @@
 # AssemblyAI Plugin
 
-Streaming Speech-to-Text (STT) plugin for Vision Agents using AssemblyAI's Universal-3 Pro model.
+Streaming Speech-to-Text (STT) plugin for Stream Agents using AssemblyAI's Universal-3 Pro model.
 
 ## Features
 
@@ -15,15 +15,15 @@ Streaming Speech-to-Text (STT) plugin for Vision Agents using AssemblyAI's Unive
 ## Installation
 
 ```bash
-uv add "vision-agents[assemblyai]"
+uv add "stream-agents[assemblyai]"
 # or directly
-uv add vision-agents-plugins-assemblyai
+uv add stream-agents-plugins-assemblyai
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import assemblyai
+from stream_agents.plugins import assemblyai
 
 stt = assemblyai.STT(
     speech_model="u3-rt-pro",  # Default model
@@ -46,7 +46,7 @@ stt = assemblyai.STT(
 
 ```python
 stt = assemblyai.STT(
-    keyterms_prompt=["AssemblyAI", "Vision Agents"],
+    keyterms_prompt=["AssemblyAI", "Stream Agents"],
 )
 ```
 
@@ -83,7 +83,7 @@ Set `ASSEMBLYAI_API_KEY` in your environment or pass `api_key` to the constructo
 ## Dependencies
 
 - `aiohttp>=3.9.0`
-- `vision-agents`
+- `stream-agents`
 
 ## Docs
 

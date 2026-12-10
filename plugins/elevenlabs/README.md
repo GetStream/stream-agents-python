@@ -5,9 +5,9 @@ A high-quality Text-to-Speech (TTS) plugin for GetStream that uses the ElevenLab
 ## Installation
 
 ```bash
-uv add "vision-agents[elevenlabs]"
+uv add "stream-agents[elevenlabs]"
 # or directly
-uv add vision-agents-plugins-elevenlabs
+uv add stream-agents-plugins-elevenlabs
 ```
 
 ## Usage

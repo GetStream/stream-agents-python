@@ -3,13 +3,13 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
-from vision_agents.plugins.huggingface._hf_tool_calling import (
+from stream_agents.plugins.huggingface._hf_tool_calling import (
     accumulate_tool_call_chunk,
     convert_tools_to_hf_format,
     extract_tool_calls_from_hf_response,
     finalize_pending_tool_calls,
 )
-from vision_agents.plugins.huggingface._tool_call_loop import (
+from stream_agents.plugins.huggingface._tool_call_loop import (
     run_tool_call_loop,
 )
 
@@ -163,7 +163,7 @@ class TestRunToolCallLoop:
         )
         llm._sanitize_tool_output = MagicMock(side_effect=lambda v: str(v))
 
-        from vision_agents.core.llm.llm import LLMResponseEvent
+        from stream_agents.core.llm.llm import LLMResponseEvent
 
         round1_response = LLMResponseEvent(original=None, text="round1")
         round2_response = LLMResponseEvent(original=None, text="final answer")
@@ -222,7 +222,7 @@ class TestRunToolCallLoop:
         )
         llm._sanitize_tool_output = MagicMock(side_effect=lambda v: str(v))
 
-        from vision_agents.core.llm.llm import LLMResponseEvent
+        from stream_agents.core.llm.llm import LLMResponseEvent
 
         final = LLMResponseEvent(original=None, text="done")
 

@@ -5,16 +5,16 @@ requires-python = ">=3.11,<3.14"
 
 dependencies = [
   "python-dotenv>=1.0",
-  "vision-agents-plugins-fish",
-  "vision-agents-plugins-getstream",
-  "vision-agents-plugins-gemini",
-  "vision-agents-plugins-smart-turn",
-  "vision-agents",
+  "stream-agents-plugins-fish",
+  "stream-agents-plugins-getstream",
+  "stream-agents-plugins-gemini",
+  "stream-agents-plugins-smart-turn",
+  "stream-agents",
 ]
 
 [tool.uv.sources]
-"vision-agents-plugins-fish" = {path = "..", editable=true}
-"vision-agents-plugins-getstream" = {path = "../../getstream", editable=true}
-"vision-agents-plugins-gemini" = {path = "../../gemini", editable=true}
-"vision-agents-plugins-smart-turn" = {path = "../../smart_turn", editable=true}
-"vision-agents" = {path = "../../../core", editable=true}
+"stream-agents-plugins-fish" = {path = "..", editable=true}
+"stream-agents-plugins-getstream" = {path = "../../getstream", editable=true}
+"stream-agents-plugins-gemini" = {path = "../../gemini", editable=true}
+"stream-agents-plugins-smart-turn" = {path = "../../smart_turn", editable=true}
+"stream-agents" = {path = "../../../core", editable=true}

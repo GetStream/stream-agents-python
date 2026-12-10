@@ -19,8 +19,8 @@ from typing import Any, AsyncIterator, Optional
 
 from openai import AsyncOpenAI, AsyncStream
 from openai.types.chat.chat_completion_chunk import ChatCompletionChunk
-from vision_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal
-from vision_agents.plugins.openai import ChatCompletionsLLM
+from stream_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal
+from stream_agents.plugins.openai import ChatCompletionsLLM
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +96,7 @@ class SarvamLLM(ChatCompletionsLLM):
 
     Examples:
 
-        from vision_agents.plugins import sarvam
+        from stream_agents.plugins import sarvam
         llm = sarvam.LLM(model="sarvam-105b")
     """
 

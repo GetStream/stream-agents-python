@@ -9,8 +9,8 @@ from aiortc import MediaStreamTrack
 from decart import DecartSDKError
 import websockets
 
-from vision_agents.plugins.decart import RestylingProcessor
-from vision_agents.plugins.decart.decart_video_track import DecartVideoTrack
+from stream_agents.plugins.decart import RestylingProcessor
+from stream_agents.plugins.decart.decart_video_track import DecartVideoTrack
 
 
 @pytest.fixture
@@ -33,7 +33,7 @@ def sample_frame():
 def mock_decart_client():
     """Mock DecartClient with async close method."""
     with patch(
-        "vision_agents.plugins.decart.decart_restyling_processor.DecartClient"
+        "stream_agents.plugins.decart.decart_restyling_processor.DecartClient"
     ) as mock_client:
         mock_instance = MagicMock()
         mock_instance.close = AsyncMock()
@@ -60,7 +60,7 @@ class TestRestylingProcessor:
     ):
         """Test that process_video triggers connection to Decart."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -79,7 +79,7 @@ class TestRestylingProcessor:
     ):
         """Test that process_video prevents duplicate connections."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -97,7 +97,7 @@ class TestRestylingProcessor:
     async def test_update_prompt_when_connected(self, mock_decart_client):
         """Test update_prompt updates prompt when connected."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
             mock_client = AsyncMock()
@@ -118,7 +118,7 @@ class TestRestylingProcessor:
     async def test_update_prompt_noop_when_disconnected(self, mock_decart_client):
         """Test update_prompt is no-op when disconnected."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(
                 api_key="test_key", initial_prompt="original"
@@ -134,7 +134,7 @@ class TestRestylingProcessor:
     async def test_update_prompt_uses_default_enhance(self, mock_decart_client):
         """Test update_prompt uses default enhance value when not specified."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key", enhance=True)
             mock_client = AsyncMock()
@@ -152,7 +152,7 @@ class TestRestylingProcessor:
     async def test_init_accepts_initial_image(self, mock_decart_client):
         """Constructor stores initial_image unchanged."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(
                 api_key="test_key", initial_image=b"fakebytes"
@@ -166,7 +166,7 @@ class TestRestylingProcessor:
     ):
         """initial_image is plumbed into ModelState on connect."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -186,7 +186,7 @@ class TestRestylingProcessor:
     async def test_update_state_atomic_prompt_and_image(self, mock_decart_client):
         """update_state sends a single atomic SetInput with prompt + image."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
             mock_client = AsyncMock()
@@ -209,7 +209,7 @@ class TestRestylingProcessor:
     async def test_update_state_image_only(self, mock_decart_client):
         """update_state with only image leaves initial_prompt untouched."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(
                 api_key="test_key", initial_prompt="original"
@@ -230,7 +230,7 @@ class TestRestylingProcessor:
     async def test_update_state_requires_at_least_one(self, mock_decart_client):
         """Passing neither prompt nor image raises ValueError."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
             processor._realtime_client = AsyncMock()
@@ -243,7 +243,7 @@ class TestRestylingProcessor:
     async def test_update_state_noop_when_disconnected(self, mock_decart_client):
         """update_state is a no-op when not connected."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(
                 api_key="test_key", initial_prompt="original"
@@ -260,7 +260,7 @@ class TestRestylingProcessor:
     async def test_set_mirror_updates_local_state(self, mock_decart_client):
         """Test set_mirror updates local mirror state."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key", mirror=True)
 
@@ -279,7 +279,7 @@ class TestConnectionManagement:
     async def test_connection_lifecycle(self, mock_video_track, mock_decart_client):
         """Test connection lifecycle (connecting -> connected)."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -302,7 +302,7 @@ class TestConnectionManagement:
     ):
         """Test reconnection on connection errors."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -324,7 +324,7 @@ class TestConnectionManagement:
     ):
         """Test reconnection on websocket connection errors."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -346,7 +346,7 @@ class TestConnectionManagement:
     ):
         """Test no reconnection on non-connection errors."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
             processor._current_track = mock_video_track
@@ -362,7 +362,7 @@ class TestConnectionManagement:
     async def test_connection_change_updates_state(self, mock_decart_client):
         """Test that connection change events update state."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
 
@@ -380,7 +380,7 @@ class TestConnectionManagement:
     async def test_disconnect_cleans_up(self, mock_video_track, mock_decart_client):
         """Test that disconnect cleans up properly."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.disconnect = AsyncMock()
@@ -403,7 +403,7 @@ class TestConnectionManagement:
     ):
         """Test that processing loop reconnects when connection is lost."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ) as mock_realtime:
             mock_client_instance = AsyncMock()
             mock_client_instance.connect = AsyncMock(return_value=mock_client_instance)
@@ -436,7 +436,7 @@ class TestFrameHandling:
     ):
         """Test that frames received from Decart are forwarded to video track."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
 
@@ -472,7 +472,7 @@ class TestFrameHandling:
     ):
         """Test that frame receiving task is cancelled on close."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
 
@@ -500,7 +500,7 @@ class TestFrameHandling:
     ):
         """Test that on_remote_stream starts frame receiving task."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
 
@@ -528,7 +528,7 @@ class TestFrameHandling:
     ):
         """Test that on_remote_stream cancels previous frame receiving task."""
         with patch(
-            "vision_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
+            "stream_agents.plugins.decart.decart_restyling_processor.RealtimeClient"
         ):
             processor = RestylingProcessor(api_key="test_key")
 

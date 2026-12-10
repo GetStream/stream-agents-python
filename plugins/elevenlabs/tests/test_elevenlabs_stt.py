@@ -3,10 +3,10 @@ import asyncio
 import pytest
 from dotenv import load_dotenv
 
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.stt import Transcript
-from vision_agents.core.turn_detection import TurnEnded, TurnStarted
-from vision_agents.plugins import elevenlabs
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.stt import Transcript
+from stream_agents.core.turn_detection import TurnEnded, TurnStarted
+from stream_agents.plugins import elevenlabs
 
 load_dotenv()
 

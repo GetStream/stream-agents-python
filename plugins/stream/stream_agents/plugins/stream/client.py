@@ -5,7 +5,7 @@ import warnings
 from dataclasses import dataclass, replace
 from typing import Any, Optional, Sequence, Union
 
-from vision_agents.core.llm.function_registry import FunctionRegistry
+from stream_agents.core.llm.function_registry import FunctionRegistry
 
 from ._backend import TOKEN_VALIDITY_SECONDS, Backend, acting_for
 from ._generated.api.default import (
@@ -113,7 +113,7 @@ class Client:
                 against, such as ``project:onboarding``. At most 10 with the team.
             log: Whether this client logs what its workers do, such as the tools
                 ``run_dispatch`` runs and how their calls went: on unless ``False``, to the
-                ``vision_agents.plugins.stream.tools`` logger unless given one of the app's
+                ``stream_agents.plugins.stream.tools`` logger unless given one of the app's
                 own. That logger prints to stderr at INFO when logging is not configured.
 
         Raises:

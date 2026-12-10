@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import pytest
 from getstream.models import Attachment, MessageRequest
 
-from vision_agents.plugins.omni import (
+from stream_agents.plugins.omni import (
     OMNI_KEY,
     AttachmentKind,
     Channel,

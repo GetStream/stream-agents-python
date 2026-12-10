@@ -13,10 +13,10 @@ import logging
 import os
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.core.mcp import MCPBaseServer, MCPServerRemote
-from vision_agents.plugins import (
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.core.mcp import MCPBaseServer, MCPServerRemote
+from stream_agents.plugins import (
     deepgram,
     elevenlabs,
     getstream,

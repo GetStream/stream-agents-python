@@ -13,16 +13,16 @@ This plugin provides LLM capabilities using OpenRouter's API, which offers acces
 ## Installation
 
 ```bash
-uv add "vision-agents[openrouter]"
+uv add "stream-agents[openrouter]"
 # or directly
-uv add vision-agents-plugins-openrouter
+uv add stream-agents-plugins-openrouter
 ```
 
 ## Usage
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.plugins import openrouter, getstream, elevenlabs, deepgram, smart_turn
+from stream_agents.core import User, Agent
+from stream_agents.plugins import openrouter, getstream, elevenlabs, deepgram, smart_turn
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -48,5 +48,5 @@ agent = Agent(
 
 ## Dependencies
 
-- vision-agents
-- vision-agents-plugins-openai
+- stream-agents
+- stream-agents-plugins-openai

@@ -1,5 +1,5 @@
 import pytest
-from vision_agents.plugins import pocket
+from stream_agents.plugins import pocket
 
 from conftest import skip_if_huggingface_model_unavailable
 

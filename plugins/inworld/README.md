@@ -1,6 +1,6 @@
 # Inworld AI Plugin
 
-Inworld AI integration for Vision Agents. Provides:
+Inworld AI integration for Stream Agents. Provides:
 
 - **LLM / VLM** — text and vision chat completions through the Inworld
   Realtime Router, which proxies upstream across OpenAI / Anthropic / Google
@@ -11,9 +11,9 @@ Inworld AI integration for Vision Agents. Provides:
 ## Installation
 
 ```bash
-uv add "vision-agents[inworld]"
+uv add "stream-agents[inworld]"
 # or directly
-uv add vision-agents-plugins-inworld
+uv add stream-agents-plugins-inworld
 ```
 
 Get your API key from the [Inworld Portal](https://studio.inworld.ai/) and set
@@ -29,7 +29,7 @@ Get your API key from the [Inworld Portal](https://studio.inworld.ai/) and set
 - `"auto"` — let Inworld pick (combine with `sort_by`)
 
 ```python
-from vision_agents.plugins import inworld
+from stream_agents.plugins import inworld
 
 # Lowest-latency routing with a small fallback chain
 llm = inworld.LLM(
@@ -105,7 +105,7 @@ high-quality instant voice cloning over the previous `inworld-tts-1.5-*`
 generation.
 
 ```python
-from vision_agents.plugins import inworld
+from stream_agents.plugins import inworld
 
 # Defaults to model_id="inworld-tts-2", voice_id="Sarah"
 tts = inworld.TTS()
@@ -170,8 +170,8 @@ Requires a WebRTC-capable edge transport — pair with `getstream.Edge()` as
 shown below.
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import getstream, inworld, smart_turn
+from stream_agents.core import Agent, User
+from stream_agents.plugins import getstream, inworld, smart_turn
 
 agent = Agent(
     edge=getstream.Edge(),

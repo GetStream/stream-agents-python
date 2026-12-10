@@ -1,6 +1,6 @@
-# Anthropic Plugin for Vision Agents
+# Anthropic Plugin for Stream Agents
 
-Anthropic Claude LLM integration for Vision Agents framework with support for streaming, function calling, and conversation memory.
+Anthropic Claude LLM integration for Stream Agents framework with support for streaming, function calling, and conversation memory.
 
 It enables features such as:
 
@@ -11,9 +11,9 @@ It enables features such as:
 ## Installation
 
 ```bash
-uv add "vision-agents[anthropic]"
+uv add "stream-agents[anthropic]"
 # or directly
-uv add vision-agents-plugins-anthropic
+uv add stream-agents-plugins-anthropic
 ```
 
 ## Usage
@@ -25,9 +25,9 @@ This example shows how to use Claude with TTS and STT services for audio communi
 The `anthropic.LLM()` class uses Anthropic's [Messages API](https://docs.anthropic.com/en/api/messages) under the hood.
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, cartesia, smart_turn, anthropic
+from stream_agents.core import User, Agent
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, cartesia, smart_turn, anthropic
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -52,7 +52,7 @@ This enables dynamic interactions like:
 - Custom business logic
 
 ```python
-from vision_agents.plugins import anthropic
+from stream_agents.plugins import anthropic
 
 llm = anthropic.LLM("claude-sonnet-4-6")
 

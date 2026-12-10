@@ -1,7 +1,7 @@
 import os
 
 import pytest
-from vision_agents.plugins import cartesia
+from stream_agents.plugins import cartesia
 
 
 def _require_cartesia_api_key() -> str:

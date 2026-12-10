@@ -95,8 +95,8 @@ def lint():
 @cli.command()
 def mypy():
     """Run mypy type checks on main package."""
-    click.echo("Running mypy on vision_agents...")
-    run("uv run mypy --install-types --non-interactive -p vision_agents")
+    click.echo("Running mypy on stream_agents...")
+    run("uv run mypy --install-types --non-interactive -p stream_agents")
 
 
 @cli.command()
@@ -127,8 +127,8 @@ def _requirement_name(req: str) -> str:
     """Canonical bare package name from a PEP 508 requirement string.
 
     Strips version specifiers, extras, and environment markers, then
-    applies PEP 503 normalisation so ``Vision_Agents_Plugins_Tencent``
-    compares equal to ``vision-agents-plugins-tencent`` regardless of
+    applies PEP 503 normalisation so ``Stream_Agents_Plugins_Tencent``
+    compares equal to ``stream-agents-plugins-tencent`` regardless of
     case or `_` vs `-`.
     """
     return canonicalize_name(Requirement(req).name)
@@ -181,7 +181,7 @@ def validate_extra_dependencies():
             f"The following plugins do not have an optional dependency section "
             f'in "{CORE_PACKAGE_NAME}" package: \n{", ".join(plugins_without_optional)}". \n\n'
             f'To fix it, add a section for each plugin to [project.optional-dependencies] inside "{CORE_PACKAGE_NAME}/pyproject.toml" like this: \n\n'
-            f'plugin_name = ["vision-agents-plugins-plugin-name"]'
+            f'plugin_name = ["stream-agents-plugins-plugin-name"]'
         )
     return None
 

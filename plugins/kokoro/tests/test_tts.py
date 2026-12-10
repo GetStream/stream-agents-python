@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from vision_agents.plugins import kokoro
+from stream_agents.plugins import kokoro
 
 from conftest import skip_if_huggingface_model_unavailable
 

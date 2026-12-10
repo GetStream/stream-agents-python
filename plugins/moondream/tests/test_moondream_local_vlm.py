@@ -15,8 +15,8 @@ from typing import AsyncIterator, Iterator
 import av
 import pytest
 from PIL import Image
-from vision_agents.core.llm.llm import LLMResponseFinal
-from vision_agents.plugins.moondream import LocalVLM
+from stream_agents.core.llm.llm import LLMResponseFinal
+from stream_agents.plugins.moondream import LocalVLM
 
 
 @pytest.fixture(scope="session")

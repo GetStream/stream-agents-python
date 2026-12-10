@@ -6,7 +6,7 @@ Hybrid search uses Qdrant's native Reciprocal Rank Fusion (RRF).
 See: https://qdrant.tech/documentation/concepts/hybrid-queries/
 
 Usage:
-    from vision_agents.plugins import qdrant
+    from stream_agents.plugins import qdrant
 
     # Initialize with a Qdrant collection
     rag = qdrant.QdrantRAG(collection="my-knowledge")
@@ -35,7 +35,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from qdrant_client import AsyncQdrantClient
 from qdrant_client import models
 
-from vision_agents.core.rag import RAG, Document
+from stream_agents.core.rag import RAG, Document
 
 logger = logging.getLogger(__name__)
 

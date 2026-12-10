@@ -4,7 +4,7 @@ TransformersVLM - Local vision-language model inference via HuggingFace Transfor
 Runs VLMs directly on your hardware for image + text understanding.
 
 Example:
-    from vision_agents.plugins.huggingface import TransformersVLM
+    from stream_agents.plugins.huggingface import TransformersVLM
 
     vlm = TransformersVLM(model="llava-hf/llava-1.5-7b-hf")
 
@@ -34,10 +34,10 @@ from transformers import (
     PreTrainedModel,
     StoppingCriteriaList,
 )
-from vision_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal, VideoLLM
-from vision_agents.core.llm.llm_types import ToolSchema
-from vision_agents.core.utils.video_forwarder import VideoForwarder
-from vision_agents.core.warmup import Warmable
+from stream_agents.core.llm.llm import LLMResponseDelta, LLMResponseFinal, VideoLLM
+from stream_agents.core.llm.llm_types import ToolSchema
+from stream_agents.core.utils.video_forwarder import VideoForwarder
+from stream_agents.core.warmup import Warmable
 
 from . import events
 from ._tool_call_loop import convert_tools_to_chat_completions_format

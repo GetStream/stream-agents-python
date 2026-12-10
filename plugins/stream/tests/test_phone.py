@@ -4,8 +4,8 @@ from typing import Any, AsyncIterator, Optional
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
-from vision_agents.core.telephony import OutboundCall
-from vision_agents.plugins import stream
+from stream_agents.core.telephony import OutboundCall
+from stream_agents.plugins import stream
 
 
 class Router:
@@ -389,7 +389,7 @@ class TestPhone:
             await phone.search(country="US", administrative_area="TX")
 
     def test_public_types_are_the_generated_ones(self):
-        from vision_agents.plugins.stream._generated.models import (
+        from stream_agents.plugins.stream._generated.models import (
             AttachedNumber,
             NumberSearchResult,
             PhoneCapability,

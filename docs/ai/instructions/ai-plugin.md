@@ -22,7 +22,7 @@ Every plugin should follow this structure, an example for the plugin named eleve
 - py.typed
 - tests
 - example
-- vision_agents/plugins/
+- stream_agents/plugins/
   - elevenlabs/
     - __init__.py
     - tts.py
@@ -30,14 +30,14 @@ Every plugin should follow this structure, an example for the plugin named eleve
     - tests/
 ```
 
-And the logic for the plugin should live in `/plugins/elevenlabs/vision_agents/plugins/...`
+And the logic for the plugin should live in `/plugins/elevenlabs/stream_agents/plugins/...`
 
 ## Naming
 
 When a plugin is imported it's used like:
 
 ```python
-from vision_agents.plugins import elevenlabs, anthropic
+from stream_agents.plugins import elevenlabs, anthropic
 
 tts = elevenlabs.TTS()
 llm = anthropic.LLM()
@@ -72,7 +72,7 @@ members = [
 Use `PcmData` and other utils available from the `getstream.video.rtc.track_util` module. Do not write code that directly manipulates PCM, use the audio utilities instead.
 
 ## Plugin README.MD Format
-The README.md of the plugin should contain a standardise format which includes an intro briefly describing the functionality of the plugin and what it allows developers to build when paired with Vision Agents. See example below: 
+The README.md of the plugin should contain a standardise format which includes an intro briefly describing the functionality of the plugin and what it allows developers to build when paired with Stream Agents. See example below: 
 ```md 
 # Plugin Name 
  "Name of plugin"
@@ -83,13 +83,13 @@ The README.md of the plugin should contain a standardise format which includes a
 ## Installation 
 Installation instructions in the format of a command using uv add. As an example:
 ```
-    uv add vision-agents[PLUGIN-NAME]
+    uv add stream-agents[PLUGIN-NAME]
 ```
 
 ## Usage
 Basic code snippet showing the usage in code. Example: 
 ```python
-from vision_agents.plugins import ultralytics # Plugin import 
+from stream_agents.plugins import ultralytics # Plugin import 
 
 # Create a YOLO pose processor
 processor = ultralytics.YOLOPoseProcessor(

@@ -1,7 +1,7 @@
 """
 Deepgram TTS Example
 
-This example demonstrates Deepgram TTS integration with Vision Agents.
+This example demonstrates Deepgram TTS integration with Stream Agents.
 
 This example creates an agent that uses:
 - Deepgram for text-to-speech (TTS)
@@ -19,9 +19,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, gemini, getstream
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, gemini, getstream
 
 logger = logging.getLogger(__name__)
 

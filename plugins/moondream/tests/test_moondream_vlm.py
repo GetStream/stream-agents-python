@@ -19,8 +19,8 @@ import pytest
 import av
 from PIL import Image
 
-from vision_agents.core.llm.llm import LLMResponseFinal
-from vision_agents.plugins.moondream import CloudVLM
+from stream_agents.core.llm.llm import LLMResponseFinal
+from stream_agents.plugins.moondream import CloudVLM
 
 
 @pytest.fixture(scope="session")

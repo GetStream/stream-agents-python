@@ -1,7 +1,7 @@
 """
 Mistral Voxtral STT Example
 
-This example demonstrates Mistral Voxtral STT integration with Vision Agents.
+This example demonstrates Mistral Voxtral STT integration with Stream Agents.
 
 This example creates an agent that uses:
 - Mistral Voxtral for speech-to-text (STT)
@@ -21,9 +21,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, gemini, getstream, mistral
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, gemini, getstream, mistral
 
 logger = logging.getLogger(__name__)
 

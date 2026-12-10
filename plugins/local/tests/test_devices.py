@@ -4,21 +4,21 @@ import builtins
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from vision_agents.plugins.local.devices import (
+from stream_agents.plugins.local.devices import (
     AudioInputDevice,
     AudioOutputDevice,
     list_audio_input_devices,
     list_audio_output_devices,
     list_cameras,
 )
-from vision_agents.plugins.local.tracks import _get_camera_input_format
+from stream_agents.plugins.local.tracks import _get_camera_input_format
 
 
 class TestListAudioDevices:
     """Tests for audio device enumeration."""
 
     def test_list_audio_input_devices(self) -> None:
-        with patch("vision_agents.plugins.local.devices.sd") as mock_sd:
+        with patch("stream_agents.plugins.local.devices.sd") as mock_sd:
             mock_sd.query_devices.return_value = [
                 {
                     "name": "Mic",
@@ -43,7 +43,7 @@ class TestListAudioDevices:
         assert devices[0].channels == 2
 
     def test_list_audio_output_devices(self) -> None:
-        with patch("vision_agents.plugins.local.devices.sd") as mock_sd:
+        with patch("stream_agents.plugins.local.devices.sd") as mock_sd:
             mock_sd.query_devices.return_value = [
                 {
                     "name": "Mic",
@@ -73,9 +73,9 @@ class TestCameraEnumeration:
 
     def test_list_cameras_darwin(self) -> None:
         with (
-            patch("vision_agents.plugins.local.devices.subprocess.run") as run_stub,
+            patch("stream_agents.plugins.local.devices.subprocess.run") as run_stub,
             patch(
-                "vision_agents.plugins.local.devices.platform.system",
+                "stream_agents.plugins.local.devices.platform.system",
                 return_value="Darwin",
             ),
         ):
@@ -103,10 +103,10 @@ class TestCameraEnumeration:
         (sysfs_dir / "name").write_text("USB Camera\n")
 
         monkeypatch.setattr(
-            "vision_agents.plugins.local.devices.platform.system", lambda: "Linux"
+            "stream_agents.plugins.local.devices.platform.system", lambda: "Linux"
         )
         monkeypatch.setattr(
-            "vision_agents.plugins.local.devices.glob.glob",
+            "stream_agents.plugins.local.devices.glob.glob",
             lambda _pattern: ["/dev/video0"],
         )
 
@@ -131,11 +131,11 @@ class TestCameraEnumeration:
     def test_list_cameras_empty_on_failure(self) -> None:
         with (
             patch(
-                "vision_agents.plugins.local.devices.platform.system",
+                "stream_agents.plugins.local.devices.platform.system",
                 return_value="Darwin",
             ),
             patch(
-                "vision_agents.plugins.local.devices.subprocess.run",
+                "stream_agents.plugins.local.devices.subprocess.run",
                 side_effect=FileNotFoundError,
             ),
         ):
@@ -145,21 +145,21 @@ class TestCameraEnumeration:
 
     def test_get_camera_input_format_darwin(self) -> None:
         with patch(
-            "vision_agents.plugins.local.tracks.platform.system",
+            "stream_agents.plugins.local.tracks.platform.system",
             return_value="Darwin",
         ):
             assert _get_camera_input_format() == "avfoundation"
 
     def test_get_camera_input_format_linux(self) -> None:
         with patch(
-            "vision_agents.plugins.local.tracks.platform.system",
+            "stream_agents.plugins.local.tracks.platform.system",
             return_value="Linux",
         ):
             assert _get_camera_input_format() == "v4l2"
 
     def test_get_camera_input_format_windows(self) -> None:
         with patch(
-            "vision_agents.plugins.local.tracks.platform.system",
+            "stream_agents.plugins.local.tracks.platform.system",
             return_value="Windows",
         ):
             assert _get_camera_input_format() == "dshow"

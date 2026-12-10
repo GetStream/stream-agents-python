@@ -7,12 +7,12 @@ from unittest.mock import Mock, patch
 
 import pytest
 from pydantic import BaseModel, Field
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.llm import FunctionRegistry, ToolCallContext, function_registry
-from vision_agents.core.llm.llm import LLM, LLMResponseEvent
-from vision_agents.plugins.anthropic import LLM as ClaudeLLM
-from vision_agents.plugins.gemini import LLM as GeminiLLM
-from vision_agents.plugins.openai import LLM as OpenAILLM
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.llm import FunctionRegistry, ToolCallContext, function_registry
+from stream_agents.core.llm.llm import LLM, LLMResponseEvent
+from stream_agents.plugins.anthropic import LLM as ClaudeLLM
+from stream_agents.plugins.gemini import LLM as GeminiLLM
+from stream_agents.plugins.openai import LLM as OpenAILLM
 
 
 class TestFunctionRegistry:
@@ -327,7 +327,7 @@ class TestLLMFunctionCalling:
 class TestOpenAIFunctionCalling:
     """Test OpenAI function calling functionality."""
 
-    @patch("vision_agents.plugins.openai.openai_llm.AsyncOpenAI")
+    @patch("stream_agents.plugins.openai.openai_llm.AsyncOpenAI")
     async def test_openai_function_calling_response(self, mock_openai):
         """Test OpenAI function calling response."""
         # Mock the OpenAI client and response
@@ -362,7 +362,7 @@ class TestOpenAIFunctionCalling:
         result = await llm.call_function("get_weather", {"location": "New York"})
         assert result == "Weather in New York: Sunny, 72°F"
 
-    @patch("vision_agents.plugins.openai.openai_llm.AsyncOpenAI")
+    @patch("stream_agents.plugins.openai.openai_llm.AsyncOpenAI")
     async def test_openai_conversational_response(self, mock_openai):
         """Test OpenAI conversational response generation."""
         mock_client = Mock()
@@ -396,7 +396,7 @@ class TestOpenAIFunctionCalling:
 class TestClaudeFunctionCalling:
     """Test Claude function calling functionality."""
 
-    @patch("vision_agents.plugins.anthropic.anthropic_llm.AsyncAnthropic")
+    @patch("stream_agents.plugins.anthropic.anthropic_llm.AsyncAnthropic")
     async def test_claude_function_calling_response(self, mock_anthropic):
         """Test Claude function calling response."""
         # Mock the Anthropic client and response
@@ -432,7 +432,7 @@ class TestClaudeFunctionCalling:
         result = await llm.call_function("get_weather", {"location": "New York"})
         assert result == "Weather in New York: Sunny, 72°F"
 
-    @patch("vision_agents.plugins.anthropic.anthropic_llm.AsyncAnthropic")
+    @patch("stream_agents.plugins.anthropic.anthropic_llm.AsyncAnthropic")
     async def test_claude_conversational_response(self, mock_anthropic):
         """Test Claude conversational response generation."""
         mock_client = Mock()
@@ -467,7 +467,7 @@ class TestClaudeFunctionCalling:
 class TestGeminiFunctionCalling:
     """Test Gemini function calling functionality."""
 
-    @patch("vision_agents.plugins.gemini.gemini_llm.Client")
+    @patch("stream_agents.plugins.gemini.gemini_llm.Client")
     async def test_gemini_function_calling_response(self, mock_client_class):
         """Test Gemini function calling response."""
         # Mock the Gemini client structure
@@ -523,7 +523,7 @@ class TestGeminiFunctionCalling:
         result = await llm.call_function("get_weather", {"location": "New York"})
         assert result == "Weather in New York: Sunny, 72°F"
 
-    @patch("vision_agents.plugins.gemini.gemini_llm.Client")
+    @patch("stream_agents.plugins.gemini.gemini_llm.Client")
     async def test_gemini_conversational_response(self, mock_client_class):
         """Test Gemini conversational response generation."""
         # Mock the Gemini client structure
@@ -691,7 +691,7 @@ class TestConcurrentToolExecution:
 
     async def test_tool_lifecycle_events(self, llm: DummyLLM):
         """Test that tool lifecycle events are emitted."""
-        from vision_agents.core.llm.events import ToolEndEvent, ToolStartEvent
+        from stream_agents.core.llm.events import ToolEndEvent, ToolStartEvent
 
         @llm.register_function(description="Test function")
         async def test_func(x: int) -> int:

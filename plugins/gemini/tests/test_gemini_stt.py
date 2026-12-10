@@ -2,18 +2,18 @@ import asyncio
 import os
 
 import pytest
-import vision_agents.plugins.gemini.stt as gemini_stt_module
+import stream_agents.plugins.gemini.stt as gemini_stt_module
 from google.genai.types import (
     LiveServerContent,
     LiveServerMessage,
     Transcription,
     WordInfo,
 )
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.stt import Transcript
-from vision_agents.core.turn_detection import TurnEnded, TurnStarted
-from vision_agents.plugins import gemini
-from vision_agents.plugins.gemini.stt import DEFAULT_MODEL, FILE_TRANSCRIBE_MODEL
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.stt import Transcript
+from stream_agents.core.turn_detection import TurnEnded, TurnStarted
+from stream_agents.plugins import gemini
+from stream_agents.plugins.gemini.stt import DEFAULT_MODEL, FILE_TRANSCRIBE_MODEL
 
 
 class TestGeminiSTT:
@@ -29,7 +29,7 @@ class TestGeminiSTT:
         stt = gemini.STT(
             api_key="fake",
             language_codes=["en-US"],
-            custom_vocabulary=["Vision Agents"],
+            custom_vocabulary=["Stream Agents"],
         )
 
         assert stt.model == DEFAULT_MODEL
@@ -38,7 +38,7 @@ class TestGeminiSTT:
         assert stt.turn_detection
         assert stt._config["input_audio_transcription"] == {
             "language_codes": ["en-US"],
-            "custom_vocabulary": ["Vision Agents"],
+            "custom_vocabulary": ["Stream Agents"],
         }
 
     def test_automatic_language_detection(self):

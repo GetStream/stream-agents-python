@@ -1,9 +1,9 @@
 import asyncio
 
 import pytest
-from vision_agents.core.edge.types import Participant
-from vision_agents.core.stt import Transcript
-from vision_agents.plugins import assemblyai
+from stream_agents.core.edge.types import Participant
+from stream_agents.core.stt import Transcript
+from stream_agents.plugins import assemblyai
 
 
 class TestAssemblyAISTT:

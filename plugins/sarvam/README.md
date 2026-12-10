@@ -16,14 +16,14 @@ AI models built for Indian languages.
 ## Installation
 
 ```bash
-uv add vision-agents-plugins-sarvam
+uv add stream-agents-plugins-sarvam
 ```
 
 ## Usage
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import getstream, sarvam, smart_turn
+from stream_agents.core import Agent, User
+from stream_agents.plugins import getstream, sarvam, smart_turn
 
 agent = Agent(
     edge=getstream.Edge(),

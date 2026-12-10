@@ -1,6 +1,6 @@
 # Fish Audio TTS Examples
 
-This directory contains examples demonstrating how to use the Fish Audio TTS plugin with Vision Agents.
+This directory contains examples demonstrating how to use the Fish Audio TTS plugin with Stream Agents.
 
 ## Examples
 
@@ -67,5 +67,5 @@ tts = fish.TTS(base_url="https://your-custom-endpoint.com")
 ## Additional Resources
 
 - [Fish Audio Documentation](https://docs.fish.audio)
-- [Vision Agents Documentation](https://visionagents.ai)
+- [Stream Agents Documentation](https://visionagents.ai)
 

@@ -2,7 +2,7 @@
 
 import pytest
 
-from vision_agents.plugins.local.display import VideoDisplay
+from stream_agents.plugins.local.display import VideoDisplay
 
 
 class TestVideoDisplay:

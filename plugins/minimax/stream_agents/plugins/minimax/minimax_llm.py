@@ -9,7 +9,7 @@ import os
 from typing import Any
 
 from openai import AsyncOpenAI
-from vision_agents.plugins.openai import ChatCompletionsLLM
+from stream_agents.plugins.openai import ChatCompletionsLLM
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ class MiniMaxLLM(ChatCompletionsLLM):
 
     Examples:
 
-        from vision_agents.plugins import minimax
+        from stream_agents.plugins import minimax
         llm = minimax.LLM()
     """
 

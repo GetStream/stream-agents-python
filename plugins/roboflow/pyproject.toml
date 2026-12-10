@@ -3,14 +3,14 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-roboflow"
+name = "stream-agents-plugins-roboflow"
 dynamic = ["version"]
-description = "Roboflow object detection plugin for Vision Agents"
+description = "Roboflow object detection plugin for Stream Agents"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "numpy>=2.0.0",
     "rfdetr>=1.4.3",
     "inference-sdk>=0.17.0",
@@ -27,10 +27,10 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
+stream-agents = { workspace = true }
 
 [dependency-groups]
 dev = [

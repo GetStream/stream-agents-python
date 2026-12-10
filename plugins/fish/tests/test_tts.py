@@ -1,6 +1,6 @@
 import pytest
 from dotenv import load_dotenv
-from vision_agents.plugins import fish
+from stream_agents.plugins import fish
 
 # Load environment variables
 load_dotenv()

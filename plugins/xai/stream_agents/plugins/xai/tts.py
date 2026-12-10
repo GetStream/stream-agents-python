@@ -9,7 +9,7 @@ import aiohttp
 import numpy as np
 
 from getstream.video.rtc.track_util import AudioFormat, PcmData
-from vision_agents.core import tts
+from stream_agents.core import tts
 
 try:
     from pydub import AudioSegment
@@ -35,7 +35,7 @@ SampleRate = Literal[8000, 16000, 22050, 24000, 44100, 48000]
 
 
 class XAITTS(tts.TTS):
-    """xAI (Grok) Text-to-Speech integration for Vision Agents.
+    """xAI (Grok) Text-to-Speech integration for Stream Agents.
 
     Uses the xAI TTS REST API to convert text into spoken audio. Supports
     five expressive voices, inline speech tags for fine-grained delivery
@@ -259,7 +259,7 @@ class XAITTS(tts.TTS):
         if not _PYDUB_AVAILABLE:
             raise ImportError(
                 "pydub is required to decode MP3 audio. "
-                "Install it with: uv add 'vision-agents-plugins-xai[mp3]'"
+                "Install it with: uv add 'stream-agents-plugins-xai[mp3]'"
             )
 
         segment = AudioSegment.from_mp3(io.BytesIO(audio_bytes))

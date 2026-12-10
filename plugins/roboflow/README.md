@@ -1,20 +1,20 @@
 # Roboflow Plugin
 
-Object detection using Roboflow's hosted inference API for vision-agents.
+Object detection using Roboflow's hosted inference API for stream-agents.
 
 ## Installation
 
 ```bash
-uv add "vision-agents[roboflow]"
+uv add "stream-agents[roboflow]"
 # or directly
-uv add vision-agents-plugins-roboflow
+uv add stream-agents-plugins-roboflow
 ```
 
 ## Quick Start
 
 ```python
-from vision_agents.plugins import roboflow
-from vision_agents.core import Agent
+from stream_agents.plugins import roboflow
+from stream_agents.core import Agent
 
 # A Roboflow processor for cloud inference and
 # pre-trained models from Roboflow Universe https://universe.roboflow.com/.
@@ -123,10 +123,10 @@ See the [Serverless Video Streaming docs](https://docs.roboflow.com/deploy/serve
 Streaming needs `inference-sdk[webrtc]>=1.3.5`, which depends on NumPy 2, Pillow 12
 and PyAV 14.2. The workspace pins NumPy 1 and other plugins need older Pillow or newer
 PyAV, so the plugin does not declare it. Install it in a project of its own, outside the
-workspace, next to `vision-agents-plugins-roboflow`:
+workspace, next to `stream-agents-plugins-roboflow`:
 
 ```bash
-uv add vision-agents-plugins-roboflow 'inference-sdk[webrtc]>=1.3.5'
+uv add stream-agents-plugins-roboflow 'inference-sdk[webrtc]>=1.3.5'
 ```
 
 ## Testing
@@ -141,7 +141,7 @@ pytest plugins/roboflow/tests/test_roboflow.py -v
 
 ## Dependencies
 
-- `vision-agents` - Core framework
+- `stream-agents` - Core framework
 - `numpy>=2.0.0` - Array operations
 - `rfdetr>=1.4.3` - RF-DETR models for local object detection
 - `inference-sdk>=0.26.1` - Roboflow SDK for cloud inference
@@ -151,5 +151,5 @@ pytest plugins/roboflow/tests/test_roboflow.py -v
 - [Roboflow Documentation](https://docs.roboflow.com/)
 - [RF-DETR Github](https://github.com/roboflow/rf-detr)
 - [Roboflow Inference Documentation](https://inference.roboflow.com/)
-- [Vision Agents Documentation](https://visionagents.ai/)
+- [Stream Agents Documentation](https://visionagents.ai/)
 - [GitHub Repository](https://github.com/GetStream/stream-agents-python)

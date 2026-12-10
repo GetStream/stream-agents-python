@@ -30,7 +30,7 @@ from urllib.parse import urlencode
 import aiohttp
 import av
 from getstream.video.rtc.track_util import PcmData
-from vision_agents.core import tts
+from stream_agents.core import tts
 
 logger = logging.getLogger(__name__)
 
@@ -94,7 +94,7 @@ class TTS(tts.TTS):
 
     Examples:
 
-        from vision_agents.plugins import telnyx
+        from stream_agents.plugins import telnyx
         tts = telnyx.TTS(voice="AWS.Polly.Danielle-Neural")
     """
 

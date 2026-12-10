@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 import pytest
-from vision_agents.plugins.stream.folder import (
+from stream_agents.plugins.stream.folder import (
     ChannelSettings,
     ConnectorSettings,
     FloorControlSettings,
@@ -323,7 +323,7 @@ class TestFolder:
             "subagent: llm-thinking\n"
             "sandbox: daytona\n"
             "greeting:\n  text: Hello.\n  mode: variation\n"
-            "keyterms:\n  - Vision Agents\n  - ''\n"
+            "keyterms:\n  - Stream Agents\n  - ''\n"
             "tags:\n  team: support\n",
         )
 
@@ -334,7 +334,7 @@ class TestFolder:
         assert settings.subagent == "llm-thinking"
         assert settings.sandbox == "daytona"
         assert settings.greeting == GreetingSettings(text="Hello.", mode="variation")
-        assert settings.keyterms == ["Vision Agents"]
+        assert settings.keyterms == ["Stream Agents"]
         assert settings.tags == {"team": "support"}
 
     @pytest.mark.parametrize(
@@ -1080,7 +1080,7 @@ class TestFolder:
 
     def test_a_list_setting_given_as_one_word_is_refused(self, tmp_path: Path):
         root = tmp_path / "jean"
-        write(root, "agent.yaml", "name: jean\nkeyterms: Vision Agents\n")
+        write(root, "agent.yaml", "name: jean\nkeyterms: Stream Agents\n")
 
         with pytest.raises(ValueError, match="keyterms"):
             load(root)

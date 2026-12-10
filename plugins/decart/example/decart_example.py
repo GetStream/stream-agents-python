@@ -2,9 +2,9 @@ import logging
 from typing import Optional
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import decart, deepgram, elevenlabs, getstream, openai
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import decart, deepgram, elevenlabs, getstream, openai
 
 logger = logging.getLogger(__name__)
 

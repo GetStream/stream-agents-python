@@ -1,4 +1,4 @@
-"""Telnyx plugin for Vision Agents."""
+"""Telnyx plugin for Stream Agents."""
 
 from .audio import (
     TELNYX_DEFAULT_SAMPLE_RATE,

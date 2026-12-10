@@ -1,6 +1,6 @@
 # Telnyx Plugin
 
-Telnyx plugin for Vision Agents enabling inbound and outbound phone calls with
+Telnyx plugin for Stream Agents enabling inbound and outbound phone calls with
 real-time bidirectional media streaming.
 
 ## Features
@@ -19,9 +19,9 @@ real-time bidirectional media streaming.
 ## Installation
 
 ```bash
-uv add "vision-agents[telnyx]"
+uv add "stream-agents[telnyx]"
 # or directly
-uv add vision-agents-plugins-telnyx
+uv add stream-agents-plugins-telnyx
 ```
 
 ## Usage
@@ -30,8 +30,8 @@ Run a voice agent end to end on Telnyx. Telnyx STT does not emit VAD signals, so
 pair it with a turn detector such as `smart_turn`.
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import getstream, smart_turn, telnyx
+from stream_agents.core import Agent, User
+from stream_agents.plugins import getstream, smart_turn, telnyx
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -49,7 +49,7 @@ Your FastAPI server registers the call from a Telnyx webhook, answers with a
 tokenized media URL, then bridges the media WebSocket into the Stream call:
 
 ```python
-from vision_agents.plugins import telnyx
+from stream_agents.plugins import telnyx
 
 registry = telnyx.CallRegistry()
 
@@ -76,7 +76,7 @@ Telnyx Inference is OpenAI-compatible, so the LLM is a thin wrapper over
 tool calling work the same as any other Chat Completions provider.
 
 ```python
-from vision_agents.plugins import telnyx
+from stream_agents.plugins import telnyx
 
 llm = telnyx.LLM(model="openai/gpt-4o")
 ```
@@ -89,7 +89,7 @@ validated locally. The default is `meta-llama/Llama-3.3-70B-Instruct`.
 ## STT
 
 ```python
-from vision_agents.plugins import telnyx
+from stream_agents.plugins import telnyx
 
 # 8000 matches the PCMU telephony audio that TelnyxMediaStream decodes,
 # so nothing is upsampled on the way to the transcriber.
@@ -117,7 +117,7 @@ stt = telnyx.STT(transcription_engine="Speechmatics", interim_results=True)
 ## TTS
 
 ```python
-from vision_agents.plugins import telnyx
+from stream_agents.plugins import telnyx
 
 tts = telnyx.TTS(voice="AWS.Polly.Danielle-Neural")
 ```
@@ -255,7 +255,7 @@ await telnyx.attach_phone_to_call(stream_call, stream, user_id="phone-user")
 ## Audio Utilities
 
 ```python
-from vision_agents.plugins.telnyx import (
+from stream_agents.plugins.telnyx import (
     TELNYX_DEFAULT_SAMPLE_RATE,
     TELNYX_L16_SAMPLE_RATE,
     l16_to_pcm,
@@ -327,8 +327,8 @@ payload = pcm_to_pcmu(pcm)
 
 ## Dependencies
 
-- vision-agents
-- vision-agents-plugins-openai
+- stream-agents
+- stream-agents-plugins-openai
 - cryptography
 - fastapi
 - aiohttp

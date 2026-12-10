@@ -4,12 +4,12 @@ import asyncio
 
 import numpy as np
 from aiortc import VideoStreamTrack
-from vision_agents.core.agents.conversation import InMemoryConversation
-from vision_agents.core.edge.events import AudioReceivedEvent
-from vision_agents.core.edge.types import Participant, User
-from vision_agents.core.utils.utils import cancel_and_wait
-from vision_agents.plugins.local.devices import CameraDevice
-from vision_agents.plugins.local.edge import LocalCall, LocalConnection, LocalEdge
+from stream_agents.core.agents.conversation import InMemoryConversation
+from stream_agents.core.edge.events import AudioReceivedEvent
+from stream_agents.core.edge.types import Participant, User
+from stream_agents.core.utils.utils import cancel_and_wait
+from stream_agents.plugins.local.devices import CameraDevice
+from stream_agents.plugins.local.edge import LocalCall, LocalConnection, LocalEdge
 
 from .fakes import _FakeAgent, _FakeAudioInput, _FakeAudioOutput, _make_transport
 

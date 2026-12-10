@@ -1,6 +1,6 @@
-# Qwen Realtime Plugin for Vision Agents
+# Qwen Realtime Plugin for Stream Agents
 
-Qwen3 Realtime LLM integration for Vision Agents framework with native audio output and built-in speech recognition using WebSocket-based realtime communication.
+Qwen3 Realtime LLM integration for Stream Agents framework with native audio output and built-in speech recognition using WebSocket-based realtime communication.
 
 ## Features
 
@@ -14,16 +14,16 @@ Qwen3 Realtime LLM integration for Vision Agents framework with native audio out
 ## Installation
 
 ```bash
-uv add "vision-agents[qwen]"
+uv add "stream-agents[qwen]"
 # or directly
-uv add vision-agents-plugins-qwen
+uv add stream-agents-plugins-qwen
 ```
 
 ## Usage
 
 ```python
-from vision_agents.core import User, Agent
-from vision_agents.plugins import getstream, qwen
+from stream_agents.core import User, Agent
+from stream_agents.plugins import getstream, qwen
 
 agent = Agent(
     edge=getstream.Edge(),
@@ -65,7 +65,7 @@ See `plugins/qwen/example/qwen_realtime_example.py` for a complete working examp
 
 ## Dependencies
 
-- vision-agents
+- stream-agents
 - websockets
 - aiortc
 - av

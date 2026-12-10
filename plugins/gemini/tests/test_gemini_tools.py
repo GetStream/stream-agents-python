@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 from google.genai import types
 
-from vision_agents.plugins.gemini import tools
+from stream_agents.plugins.gemini import tools
 
 
 class TestGoogleSearch:

@@ -1,4 +1,4 @@
-"""TwelveLabs plugin for vision-agents.
+"""TwelveLabs plugin for stream-agents.
 
 Provides the TwelveLabs Pegasus video-understanding model as a first-class
 VideoLLM, letting an agent reason about short video clips from a live track.

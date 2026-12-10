@@ -1,6 +1,6 @@
 # Twilio Plugin
 
-Twilio plugin for Vision Agents enabling voice call integration with real-time audio streaming.
+Twilio plugin for Stream Agents enabling voice call integration with real-time audio streaming.
 
 ## Features
 
@@ -12,15 +12,15 @@ Twilio plugin for Vision Agents enabling voice call integration with real-time a
 ## Installation
 
 ```bash
-uv add "vision-agents[twilio]"
+uv add "stream-agents[twilio]"
 # or directly
-uv add vision-agents-plugins-twilio
+uv add stream-agents-plugins-twilio
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import twilio
+from stream_agents.plugins import twilio
 
 # Create a call registry to track active calls
 registry = twilio.CallRegistry()
@@ -94,7 +94,7 @@ await stream.run()
 ## Audio Utilities
 
 ```python
-from vision_agents.plugins.twilio import mulaw_to_pcm, pcm_to_mulaw, TWILIO_SAMPLE_RATE
+from stream_agents.plugins.twilio import mulaw_to_pcm, pcm_to_mulaw, TWILIO_SAMPLE_RATE
 
 # Convert Twilio mulaw to PCM
 pcm = mulaw_to_pcm(mulaw_bytes)
@@ -116,6 +116,6 @@ mulaw = pcm_to_mulaw(pcm_data)
 
 ## Dependencies
 
-- vision-agents
+- stream-agents
 - twilio
 - numpy

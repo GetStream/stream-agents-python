@@ -1,9 +1,9 @@
-Wizper for vision agents
+Wizper for stream agents
 
 ## Installation
 
 ```bash
-uv add "vision-agents[wizper]"
+uv add "stream-agents[wizper]"
 # or directly
-uv add vision-agents-plugins-wizper
+uv add stream-agents-plugins-wizper
 ```

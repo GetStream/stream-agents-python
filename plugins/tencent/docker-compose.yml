@@ -25,9 +25,9 @@ services:
       - -c
       - |
         uv sync --no-dev \
-          --package vision-agents-plugins-tencent \
-          --package vision-agents-plugins-openai \
-          --package vision-agents-plugins-elevenlabs && \
-        uv run --no-sync --package vision-agents-plugins-tencent \
+          --package stream-agents-plugins-tencent \
+          --package stream-agents-plugins-openai \
+          --package stream-agents-plugins-elevenlabs && \
+        uv run --no-sync --package stream-agents-plugins-tencent \
           python plugins/tencent/example/tencent_edge_example.py run \
           --call-id "${TENCENT_TEST_ROOM_ID:?set TENCENT_TEST_ROOM_ID to the RoomID from the Tencent demo, see plugins/tencent/README.md}"

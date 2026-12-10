@@ -1,22 +1,22 @@
 [project]
 name = "moondream-example"
 version = "0.1.0"
-description = "Example using Moondream Detect and VLM with Vision Agents"
+description = "Example using Moondream Detect and VLM with Stream Agents"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "vision-agents",
-    "vision-agents-plugins-moondream",
-    "vision-agents-plugins-getstream",
-    "vision-agents-plugins-deepgram",
-    "vision-agents-plugins-elevenlabs",
-    "vision-agents-plugins-vogent",
+    "stream-agents",
+    "stream-agents-plugins-moondream",
+    "stream-agents-plugins-getstream",
+    "stream-agents-plugins-deepgram",
+    "stream-agents-plugins-elevenlabs",
+    "stream-agents-plugins-vogent",
     "python-dotenv",
 ]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
-vision-agents-plugins-moondream = { workspace = true }
-vision-agents-plugins-getstream = { workspace = true }
-vision-agents-plugins-deepgram = { workspace = true }
-vision-agents-plugins-elevenlabs = { workspace = true }
-vision-agents-plugins-vogent = { workspace = true }
+stream-agents = { workspace = true }
+stream-agents-plugins-moondream = { workspace = true }
+stream-agents-plugins-getstream = { workspace = true }
+stream-agents-plugins-deepgram = { workspace = true }
+stream-agents-plugins-elevenlabs = { workspace = true }
+stream-agents-plugins-vogent = { workspace = true }

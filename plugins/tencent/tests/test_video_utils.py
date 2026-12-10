@@ -4,7 +4,7 @@ import av
 import numpy as np
 import pytest
 
-from vision_agents.plugins.tencent.video_utils import (
+from stream_agents.plugins.tencent.video_utils import (
     av_frame_to_yuv420p,
     yuv420p_to_av_frame,
 )

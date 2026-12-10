@@ -14,14 +14,14 @@ import os
 import sys
 
 from dotenv import load_dotenv
-from vision_agents.core.llm.realtime import (
+from stream_agents.core.llm.realtime import (
     RealtimeAgentSpeechEnded,
     RealtimeAgentSpeechStarted,
     RealtimeAgentTranscript,
     RealtimeAudioOutput,
     RealtimeAudioOutputDone,
 )
-from vision_agents.plugins.gemini import (
+from stream_agents.plugins.gemini import (
     DEFAULT_MODEL,
     LIVE_EXTENDED_THINKING_MODEL,
     Realtime,

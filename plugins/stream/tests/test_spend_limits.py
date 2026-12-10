@@ -3,8 +3,8 @@ from decimal import Decimal
 from typing import AsyncIterator
 
 import pytest
-from vision_agents.plugins import stream
-from vision_agents.plugins.stream.spend_limits import micros
+from stream_agents.plugins import stream
+from stream_agents.plugins.stream.spend_limits import micros
 
 from .spend_router import SpendRouter, served
 

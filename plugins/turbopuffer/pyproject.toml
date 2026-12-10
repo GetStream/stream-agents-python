@@ -3,15 +3,15 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-turbopuffer"
+name = "stream-agents-plugins-turbopuffer"
 dynamic = ["version"]
-description = "TurboPuffer RAG integration for Vision Agents with hybrid search"
+description = "TurboPuffer RAG integration for Stream Agents with hybrid search"
 readme = "README.md"
 keywords = ["turbopuffer", "RAG", "vector-search", "hybrid-search", "AI", "voice agents", "agents"]
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
+    "stream-agents",
     "turbopuffer>=1.17.0,<1.22",
     "langchain-google-genai>=4.2.1",
     "langchain-text-splitters>=1.1.1",
@@ -27,10 +27,10 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 
 [dependency-groups]

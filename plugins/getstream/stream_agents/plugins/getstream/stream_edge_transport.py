@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING, Optional, cast
 from urllib.parse import urlencode
 
 import aiortc
-from vision_agents.core.agents.agents import tracer
-from vision_agents.core.edge import Call, EdgeTransport, events
-from vision_agents.core.edge.types import Connection, Participant, TrackType, User
-from vision_agents.core.utils import get_vision_agents_version
-from vision_agents.plugins.getstream.stream_conversation import StreamConversation
+from stream_agents.core.agents.agents import tracer
+from stream_agents.core.edge import Call, EdgeTransport, events
+from stream_agents.core.edge.types import Connection, Participant, TrackType, User
+from stream_agents.core.utils import get_stream_agents_version
+from stream_agents.plugins.getstream.stream_conversation import StreamConversation
 
 import getstream.models
 from getstream import AsyncStream
@@ -40,7 +40,7 @@ from . import sfu_events
 from ._track_resolver import TrackResolver
 
 if TYPE_CHECKING:
-    from vision_agents.core.agents.agents import Agent
+    from stream_agents.core.agents.agents import Agent
 
 logger = logging.getLogger(__name__)
 
@@ -165,8 +165,8 @@ class StreamEdge(EdgeTransport[StreamCall]):
     def __init__(self, **kwargs):
         # Initialize Stream client
         super().__init__()
-        version = get_vision_agents_version()
-        self.client = AsyncStream(user_agent=f"stream-vision-agents-{version}")
+        version = get_stream_agents_version()
+        self.client = AsyncStream(user_agent=f"stream-stream-agents-{version}")
         # self.events is inherited from EdgeTransport (with required events already registered)
         self.events.register_events_from_module(sfu_events)
         self.events.register_events_from_module(getstream.models, "call.")

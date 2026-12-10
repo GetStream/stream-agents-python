@@ -1,6 +1,6 @@
-# Vision Agents Plugin: Tencent TRTC Edge
+# Stream Agents Plugin: Tencent TRTC Edge
 
-Tencent TRTC (Real-Time Communication) edge transport for Vision Agents. Lets an agent join a Tencent TRTC room and exchange audio/video with participants using the [Tencent LiteAV SDK](https://cloud.tencent.com/document/product/647) Python bindings.
+Tencent TRTC (Real-Time Communication) edge transport for Stream Agents. Lets an agent join a Tencent TRTC room and exchange audio/video with participants using the [Tencent LiteAV SDK](https://cloud.tencent.com/document/product/647) Python bindings.
 
 ## Quickstart
 
@@ -31,8 +31,8 @@ Talk to an agent in 5 minutes. You'll need Docker, an `.env` with `TENCENT_SDK_A
 ## Usage in your own code
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import tencent
+from stream_agents.core import Agent, User
+from stream_agents.plugins import tencent
 
 agent_user = User(id="agent-1", name="Agent")
 edge = tencent.Edge(
@@ -55,7 +55,7 @@ await agent.finish()
 ## Install
 
 ```bash
-uv add vision-agents-plugins-tencent
+uv add stream-agents-plugins-tencent
 ```
 
 On Linux this pulls `liteav` from PyPI. On macOS the `liteav` dependency is skipped via a platform marker, so the package installs but `tencent.Edge()` raises at runtime — use the Docker setup from the Quickstart.

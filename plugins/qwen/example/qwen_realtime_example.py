@@ -1,12 +1,12 @@
-# This is a basic example using Qwen Realtime with Vision Agents
+# This is a basic example using Qwen Realtime with Stream Agents
 # To run this example, you must have DASHSCOPE_API_KEY set in your env.
 # Do note that the model is hosted in Singapore so depending on your location, the latency may vary.
 # This model also does not support text input so once you join the call, simply start speaking to the agent.
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, qwen
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, qwen
 
 load_dotenv()
 

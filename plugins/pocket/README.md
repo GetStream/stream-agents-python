@@ -1,6 +1,6 @@
 # Pocket TTS Plugin
 
-A lightweight Text-to-Speech (TTS) plugin for [Vision Agents](https://github.com/GetStream/stream-agents-python) powered by Kyutai's [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) model. Runs efficiently on CPU with low latency (~200ms) and supports voice cloning.
+A lightweight Text-to-Speech (TTS) plugin for [Stream Agents](https://github.com/GetStream/stream-agents-python) powered by Kyutai's [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) model. Runs efficiently on CPU with low latency (~200ms) and supports voice cloning.
 
 ## Features
 
@@ -13,15 +13,15 @@ A lightweight Text-to-Speech (TTS) plugin for [Vision Agents](https://github.com
 ## Installation
 
 ```bash
-uv add "vision-agents[pocket]"
+uv add "stream-agents[pocket]"
 # or directly
-uv add vision-agents-plugins-pocket
+uv add stream-agents-plugins-pocket
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import pocket
+from stream_agents.plugins import pocket
 
 # Create TTS with default voice
 tts = pocket.TTS()

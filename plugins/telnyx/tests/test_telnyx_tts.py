@@ -7,8 +7,8 @@ import aiohttp
 import av
 import pytest
 from dotenv import load_dotenv
-from vision_agents.plugins.telnyx import TTS
-from vision_agents.plugins.telnyx.tts import _Id3Stripper
+from stream_agents.plugins.telnyx import TTS
+from stream_agents.plugins.telnyx.tts import _Id3Stripper
 
 load_dotenv()
 

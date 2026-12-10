@@ -3,11 +3,11 @@
 import tomllib
 from pathlib import Path
 
-from vision_agents.cli.agent.models import ResolvedEntrypoint
-from vision_agents.cli.errors import CliError
+from stream_agents.cli.agent.models import ResolvedEntrypoint
+from stream_agents.cli.errors import CliError
 
 CONFIG_FILENAME = "pyproject.toml"
-CONFIG_KEY = "tool.vision-agents.agent.entrypoint"
+CONFIG_KEY = "tool.stream-agents.agent.entrypoint"
 
 
 def parse_entrypoint(spec: object) -> tuple[str, str]:
@@ -51,12 +51,12 @@ def find_config(start: Path) -> Path:
         if candidate.is_file():
             return candidate
     raise CliError(
-        "Could not find pyproject.toml; you may not be in a Vision Agents project."
+        "Could not find pyproject.toml; you may not be in a Stream Agents project."
     )
 
 
 def load_agent_config(config_path: Path) -> tuple[str, str]:
-    """Parse ``[tool.vision-agents.agent]`` from ``pyproject.toml``.
+    """Parse ``[tool.stream-agents.agent]`` from ``pyproject.toml``.
 
     Returns ``(module, attribute)``. Strict on required fields and types;
     unknown keys are ignored for forward compatibility.
@@ -70,11 +70,11 @@ def load_agent_config(config_path: Path) -> tuple[str, str]:
         raise CliError(f"failed to parse {config_path}: {err}") from err
 
     tool = data.get("tool")
-    va = tool.get("vision-agents") if isinstance(tool, dict) else None
+    va = tool.get("stream-agents") if isinstance(tool, dict) else None
     section = va.get("agent") if isinstance(va, dict) else None
     if not isinstance(section, dict):
         raise CliError(
-            f"{config_path} is missing required [tool.vision-agents.agent] section"
+            f"{config_path} is missing required [tool.stream-agents.agent] section"
         )
 
     try:

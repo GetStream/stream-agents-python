@@ -2,7 +2,7 @@
 
 import numpy as np
 from getstream.video.rtc.track_util import AudioFormat, PcmData
-from vision_agents.plugins.tencent.tracks import (
+from stream_agents.plugins.tencent.tracks import (
     BYTES_PER_20MS,
     CHANNELS,
     SAMPLE_RATE,

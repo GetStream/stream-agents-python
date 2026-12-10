@@ -1,7 +1,7 @@
 """
 Roboflow Object Detection Example
 
-This example demonstrates Roboflow object detection with Vision Agents.
+This example demonstrates Roboflow object detection with Stream Agents.
 
 The agent uses:
 - Roboflow for real-time object detection (local RF-DETR model)
@@ -14,9 +14,9 @@ Requirements:
 """
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, openai, roboflow
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import getstream, openai, roboflow
 
 load_dotenv()
 

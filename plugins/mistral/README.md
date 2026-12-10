@@ -1,6 +1,6 @@
 # Mistral Voxtral STT Plugin
 
-Mistral Voxtral realtime speech-to-text integration for Vision Agents.
+Mistral Voxtral realtime speech-to-text integration for Stream Agents.
 
 ## Features
 
@@ -13,17 +13,17 @@ Mistral Voxtral realtime speech-to-text integration for Vision Agents.
 ## Installation
 
 ```bash
-uv add "vision-agents[mistral]"
+uv add "stream-agents[mistral]"
 # or directly
-uv add vision-agents-plugins-mistral
+uv add stream-agents-plugins-mistral
 ```
 
 ## Usage
 
 ```python
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, gemini, getstream, mistral
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, gemini, getstream, mistral
 
 
 async def create_agent(**kwargs) -> Agent:
@@ -77,4 +77,4 @@ The plugin emits standard STT events:
 ## Dependencies
 
 - `mistralai[realtime]>=1.12.0`
-- `vision-agents`
+- `stream-agents`

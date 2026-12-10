@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-uv add "vision-agents[vogent]"
+uv add "stream-agents[vogent]"
 # or directly
-uv add vision-agents-plugins-vogent
+uv add stream-agents-plugins-vogent
 ```

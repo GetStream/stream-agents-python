@@ -1,19 +1,19 @@
 ## Gemini Plugin
 
-Google Gemini integrations for Vision Agents, including Live speech-to-speech, streaming speech-to-text, LLM, and VLM support.
+Google Gemini integrations for Stream Agents, including Live speech-to-speech, streaming speech-to-text, LLM, and VLM support.
 
 ## Installation
 
 ```bash
-uv add "vision-agents[gemini]"
+uv add "stream-agents[gemini]"
 # or directly
-uv add vision-agents-plugins-gemini
+uv add stream-agents-plugins-gemini
 ```
 
 ### Requirements
 
 - **Python**: 3.10+
-- **Dependencies**: `vision-agents`, `google-genai>=2.19.0`
+- **Dependencies**: `stream-agents`, `google-genai>=2.19.0`
 - **API key**: `GOOGLE_API_KEY` or `GEMINI_API_KEY` set in your environment
 
 ### Quick Start
@@ -22,9 +22,9 @@ Below is a minimal example that attaches the Gemini Live output audio track to a
 
 ```python
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import gemini, getstream
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import gemini, getstream
 
 load_dotenv()
 
@@ -63,7 +63,7 @@ llm=gemini.Realtime(fps=3)  # forward video at 3 frames per second
 The default Live model is `gemini-3.8-live` (latency-optimized audio). For background reasoning and async tools, use Extended Thinking:
 
 ```python
-from vision_agents.plugins.gemini import LIVE_EXTENDED_THINKING_MODEL, Realtime
+from stream_agents.plugins.gemini import LIVE_EXTENDED_THINKING_MODEL, Realtime
 
 llm = Realtime(model=LIVE_EXTENDED_THINKING_MODEL)
 ```
@@ -78,8 +78,8 @@ For full runnable examples, see `plugins/gemini/example/gemini_realtime_example.
 Use Gemini's Live transcription model in a standard STT, LLM, and TTS agent:
 
 ```python
-from vision_agents.core import Agent, User
-from vision_agents.plugins import elevenlabs, gemini, getstream
+from stream_agents.core import Agent, User
+from stream_agents.plugins import elevenlabs, gemini, getstream
 
 
 async def create_agent(**kwargs) -> Agent:
@@ -99,13 +99,13 @@ BCP-47 language codes and vocabulary that should be recognized accurately:
 ```python
 stt = gemini.STT(
     language_codes=["en-US"],
-    custom_vocabulary=["Vision Agents", "GetStream"],
+    custom_vocabulary=["Stream Agents", "GetStream"],
 )
 ```
 
 `gemini.STT` defaults to the Live model `gemini-3.5-transcribe-live`. It
 streams 16 kHz PCM audio to Gemini and emits standard partial, final, and turn
-events for the Vision Agents pipeline. Google also publishes
+events for the Stream Agents pipeline. Google also publishes
 `gemini-3.5-transcribe` for unary/file transcription; this plugin uses the
 Live model. For a full runnable example, see
 `plugins/gemini/example/gemini_stt_example.py`.
@@ -116,9 +116,9 @@ Use Gemini 3 vision models with the Agent API (video frames are forwarded
 automatically when the call has active video).
 
 ```python
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, elevenlabs, gemini, getstream
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, elevenlabs, gemini, getstream
 
 
 async def create_agent(**kwargs) -> Agent:

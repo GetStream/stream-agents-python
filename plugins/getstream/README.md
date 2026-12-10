@@ -5,15 +5,15 @@ A plugin for Stream Agents that provides GetStream integration.
 ## Installation
 
 ```bash
-uv add "vision-agents[getstream]"
+uv add "stream-agents[getstream]"
 # or directly
-uv add vision-agents-plugins-getstream
+uv add stream-agents-plugins-getstream
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import getstream
+from stream_agents.plugins import getstream
 
 # Use the plugin
 ```

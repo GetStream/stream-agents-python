@@ -12,7 +12,7 @@ Results are combined using Reciprocal Rank Fusion (RRF) for better retrieval qua
 See: https://turbopuffer.com/docs/hybrid
 
 Usage:
-    from vision_agents.plugins import turbopuffer
+    from stream_agents.plugins import turbopuffer
 
     # Initialize with knowledge directory
     rag = turbopuffer.TurboPufferRAG(namespace="my-knowledge")
@@ -46,7 +46,7 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from turbopuffer import AsyncTurbopuffer, NotFoundError
 
-from vision_agents.core.rag import RAG, Document
+from stream_agents.core.rag import RAG, Document
 
 logger = logging.getLogger(__name__)
 

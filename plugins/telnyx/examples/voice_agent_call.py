@@ -22,10 +22,10 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import JSONResponse
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
-from vision_agents.core import Agent, User
-from vision_agents.plugins import getstream, smart_turn, telnyx
-from vision_agents.plugins.getstream.stream_edge_transport import StreamEdge
-from vision_agents.plugins.telnyx.example_helpers import (
+from stream_agents.core import Agent, User
+from stream_agents.plugins import getstream, smart_turn, telnyx
+from stream_agents.plugins.getstream.stream_edge_transport import StreamEdge
+from stream_agents.plugins.telnyx.example_helpers import (
     TelnyxClient,
     TelnyxConfig,
     TelnyxSetupError,
@@ -65,7 +65,7 @@ async def create_agent() -> tuple[Agent, StreamEdge]:
         agent_user=User(id="ai-agent", name="AI Assistant"),
         instructions=(
             "Speak English. Keep replies short and natural. You are answering "
-            "an inbound Telnyx test call through Vision Agents. Start by saying "
+            "an inbound Telnyx test call through Stream Agents. Start by saying "
             "this is a quick inbound Telnyx bridge test and ask whether the "
             "audio is clear."
         ),

@@ -1,13 +1,13 @@
-"""Unit tests for `vision_agents.plugins.tencent.scene.resolve_room_scene`."""
+"""Unit tests for `stream_agents.plugins.tencent.scene.resolve_room_scene`."""
 
 import pytest
 
-from vision_agents.plugins.tencent.bindings import (
+from stream_agents.plugins.tencent.bindings import (
     TRTC_SCENE_CALL,
     TRTC_SCENE_RECORD,
     TRTC_SCENE_VIDEOCALL,
 )
-from vision_agents.plugins.tencent.scene import resolve_room_scene
+from stream_agents.plugins.tencent.scene import resolve_room_scene
 
 
 _VIDEOCALL_AVAILABLE = TRTC_SCENE_VIDEOCALL is not None

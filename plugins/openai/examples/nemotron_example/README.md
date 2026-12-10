@@ -2,7 +2,7 @@
 
 https://github.com/user-attachments/assets/d2ddfa95-aab2-4b7a-9be1-13e447ee0b34
 
-A voice-powered fraud detection agent built with [Vision Agents](https://github.com/GetStream/stream-agents-python) and NVIDIA's Nemotron Super 3 LLM hosted on Baseten.
+A voice-powered fraud detection agent built with [Stream Agents](https://github.com/GetStream/stream-agents-python) and NVIDIA's Nemotron Super 3 LLM hosted on Baseten.
 
 The agent joins a real-time voice call and helps customers investigate suspicious transactions, freeze compromised cards, cancel fraudulent charges, and issue replacements — all through natural conversation.
 

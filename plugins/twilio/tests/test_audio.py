@@ -3,7 +3,7 @@
 import numpy as np
 from getstream.video.rtc.track_util import PcmData, AudioFormat
 
-from vision_agents.plugins.twilio.audio import (
+from stream_agents.plugins.twilio.audio import (
     mulaw_to_pcm,
     pcm_to_mulaw,
     MULAW_DECODE_TABLE,

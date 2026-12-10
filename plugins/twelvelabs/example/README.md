@@ -68,4 +68,4 @@ parameter list.
 ## Learn More
 
 - [TwelveLabs Documentation](https://docs.twelvelabs.io/)
-- [Vision Agents Documentation](https://visionagents.ai/)
+- [Stream Agents Documentation](https://visionagents.ai/)

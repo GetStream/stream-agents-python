@@ -4,8 +4,8 @@ from typing import Any, AsyncIterator
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
-from vision_agents.core.harness import Daytona, Skill
-from vision_agents.plugins import stream
+from stream_agents.core.harness import Daytona, Skill
+from stream_agents.plugins import stream
 
 EXPLAIN = Skill(
     name="explain",
@@ -652,7 +652,7 @@ class TestSyncAgent:
             "search: search-fast\n"
             "greeting:\n  text: Hello.\n  mode: variation\n"
             "sandbox: daytona\n"
-            "keyterms:\n  - Vision Agents\n"
+            "keyterms:\n  - Stream Agents\n"
             "tags:\n  team: support\n"
         )
 
@@ -672,7 +672,7 @@ class TestSyncAgent:
         assert stored["search"] == "search-fast"
         assert stored["greeting"] == {"text": "Hello.", "mode": "variation"}
         assert stored["sandbox"] == "daytona"
-        assert stored["keyterms"] == ["Vision Agents"]
+        assert stored["keyterms"] == ["Stream Agents"]
         assert stored["tags"] == {"team": "support"}
 
     async def test_a_declaration_says_what_is_left_to_dispatch(

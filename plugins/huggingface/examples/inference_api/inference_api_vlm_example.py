@@ -1,7 +1,7 @@
 """
 HuggingFace Inference API VLM Example
 
-Demonstrates HuggingFace Inference Providers integration with Vision Agents
+Demonstrates HuggingFace Inference Providers integration with Stream Agents
 using a vision-language model that can see the user's video feed.
 
 Creates an agent that uses:
@@ -19,9 +19,9 @@ Requirements:
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, huggingface
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, huggingface
 
 logger = logging.getLogger(__name__)
 

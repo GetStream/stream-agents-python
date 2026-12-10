@@ -1,7 +1,7 @@
 import os
 
 import pytest
-from vision_agents.plugins import elevenlabs
+from stream_agents.plugins import elevenlabs
 
 
 @pytest.mark.skipif(

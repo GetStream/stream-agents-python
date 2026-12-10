@@ -3,7 +3,7 @@
 import numpy as np
 from getstream.video.rtc.track_util import AudioFormat, PcmData
 
-from vision_agents.plugins.telnyx.audio import (
+from stream_agents.plugins.telnyx.audio import (
     TELNYX_DEFAULT_SAMPLE_RATE,
     TELNYX_L16_SAMPLE_RATE,
     l16_to_pcm,

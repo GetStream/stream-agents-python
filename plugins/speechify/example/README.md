@@ -11,7 +11,7 @@ This example demonstrates how to build a voice bot that joins a Stream video cal
 
 ## Prerequisites
 
-1. **Stream Account**: Get your API credentials from [Stream Dashboard](https://getstream.io/try-for-free/?utm_source=github.com&utm_medium=referral&utm_campaign=vision_agents)
+1. **Stream Account**: Get your API credentials from [Stream Dashboard](https://getstream.io/try-for-free/?utm_source=github.com&utm_medium=referral&utm_campaign=stream_agents)
 2. **Speechify Account**: Get your API key from [Speechify](https://platform.speechify.ai/api-keys)
 3. **Deepgram Account**: Set a `DEEPGRAM_API_KEY` for STT.
 4. **Google AI Account**: Set a `GOOGLE_API_KEY` for the example LLM.

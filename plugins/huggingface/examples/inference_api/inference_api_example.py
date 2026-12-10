@@ -1,7 +1,7 @@
 """
 HuggingFace Inference API Example
 
-Demonstrates HuggingFace Inference Providers integration with Vision Agents.
+Demonstrates HuggingFace Inference Providers integration with Stream Agents.
 
 Creates an agent that uses:
 - HuggingFace for LLM (via Inference Providers API)
@@ -19,9 +19,9 @@ import asyncio
 import logging
 
 from dotenv import load_dotenv
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, huggingface
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, huggingface
 
 logger = logging.getLogger(__name__)
 

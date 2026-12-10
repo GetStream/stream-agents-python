@@ -3,9 +3,9 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vision-agents-plugins-sarvam"
+name = "stream-agents-plugins-sarvam"
 dynamic = ["version"]
-description = "Sarvam AI STT, TTS, and LLM integration for Vision Agents"
+description = "Sarvam AI STT, TTS, and LLM integration for Stream Agents"
 readme = "README.md"
 keywords = [
     "sarvam",
@@ -22,8 +22,8 @@ keywords = [
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "vision-agents",
-    "vision-agents-plugins-openai",
+    "stream-agents",
+    "stream-agents-plugins-openai",
     "aiohttp>=3.13.3",
 ]
 
@@ -37,14 +37,14 @@ source = "vcs"
 raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
 
 [tool.hatch.build.targets.wheel]
-packages = ["vision_agents"]
+packages = ["stream_agents"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/vision_agents"]
+include = ["/stream_agents"]
 
 [tool.uv.sources]
-vision-agents = { workspace = true }
-vision-agents-plugins-openai = { workspace = true }
+stream-agents = { workspace = true }
+stream-agents-plugins-openai = { workspace = true }
 
 [dependency-groups]
 dev = [

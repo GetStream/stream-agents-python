@@ -1,6 +1,6 @@
 # Moondream Plugin
 
-This plugin provides Moondream 3 vision capabilities for vision-agents, including:
+This plugin provides Moondream 3 vision capabilities for stream-agents, including:
 
 - **Object Detection**: Real-time zero-shot object detection on video streams
 - **Visual Question Answering (VQA)**: Answer questions about video frames
@@ -12,9 +12,9 @@ CUDA enabled devices.
 ## Installation
 
 ```bash
-uv add "vision-agents[moondream]"
+uv add "stream-agents[moondream]"
 # or directly
-uv add vision-agents-plugins-moondream
+uv add stream-agents-plugins-moondream
 ```
 
 ## Choosing the Right Component
@@ -60,8 +60,8 @@ The `CloudDetectionProcessor` uses Moondream's hosted API. By default it has a 2
 and requires an API key. The rate limit can be adjusted by contacting the Moondream team to request a higher limit.
 
 ```python
-from vision_agents.plugins import moondream
-from vision_agents.core import Agent
+from stream_agents.plugins import moondream
+from stream_agents.core import Agent
 
 # Create a cloud processor with detection
 processor = moondream.CloudDetectionProcessor(
@@ -91,8 +91,8 @@ best performance. Performance will vary depending on your specific hardware conf
 - Or run: `huggingface-cli login`
 
 ```python
-from vision_agents.plugins import moondream
-from vision_agents.core import Agent
+from stream_agents.plugins import moondream
+from stream_agents.core import Agent
 
 # Create a local processor (no API key needed)
 processor = moondream.LocalDetectionProcessor(
@@ -132,10 +132,10 @@ video frames and responds to questions asked via STT (Speech-to-Text).
 import asyncio
 import os
 from dotenv import load_dotenv
-from vision_agents.core import User, Agent, Runner
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import deepgram, getstream, elevenlabs, moondream
-from vision_agents.plugins.getstream import CallSessionParticipantJoinedEvent
+from stream_agents.core import User, Agent, Runner
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.plugins import deepgram, getstream, elevenlabs, moondream
+from stream_agents.plugins.getstream import CallSessionParticipantJoinedEvent
 
 load_dotenv()
 
@@ -186,8 +186,8 @@ The `LocalVLM` downloads the model from HuggingFace and runs on device. It suppo
 - Or run: `huggingface-cli login`
 
 ```python
-from vision_agents.plugins import moondream
-from vision_agents.core import Agent
+from stream_agents.plugins import moondream
+from stream_agents.core import Agent
 
 # Create a local VLM (no API key needed)
 llm = moondream.LocalVLM(
@@ -320,7 +320,7 @@ pytest plugins/moondream/tests/ -k "annotation" -v
 
 ### Required
 
-- `vision-agents` - Core framework
+- `stream-agents` - Core framework
 - `moondream` - Moondream SDK for cloud API (CloudDetectionProcessor and CloudVLM)
 - `numpy>=2.0.0` - Array operations
 - `pillow>=10.0.0` - Image processing
@@ -338,5 +338,5 @@ locally on CUDA devices.
 ## Links
 
 - [Moondream Documentation](https://docs.moondream.ai/)
-- [Vision Agents Documentation](https://visionagents.ai/)
+- [Stream Agents Documentation](https://visionagents.ai/)
 - [GitHub Repository](https://github.com/GetStream/stream-agents-python)

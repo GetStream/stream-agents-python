@@ -8,20 +8,20 @@ Hybrid search RAG (Retrieval Augmented Generation) implementation using TurboPuf
 - **Reciprocal Rank Fusion**: Merges results from multiple search strategies
 - **Gemini Embeddings**: Uses Google's Gemini embedding model for high-quality vectors
 - **Low-latency Queries**: Supports cache warming for fast query responses
-- **Implements RAG Interface**: Compatible with Vision Agents RAG base class
+- **Implements RAG Interface**: Compatible with Stream Agents RAG base class
 
 ## Installation
 
 ```bash
-uv add "vision-agents[turbopuffer]"
+uv add "stream-agents[turbopuffer]"
 # or directly
-uv add vision-agents-plugins-turbopuffer
+uv add stream-agents-plugins-turbopuffer
 ```
 
 ## Usage
 
 ```python
-from vision_agents.plugins import turbopuffer
+from stream_agents.plugins import turbopuffer
 
 # Initialize RAG
 rag = turbopuffer.TurboPufferRAG(namespace="my-knowledge")

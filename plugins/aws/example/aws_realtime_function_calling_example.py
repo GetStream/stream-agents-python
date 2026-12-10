@@ -11,10 +11,10 @@ from typing import Dict
 
 from dotenv import load_dotenv
 from typing_extensions import Any
-from vision_agents.core import Agent, Runner, User
-from vision_agents.core.agents import AgentLauncher
-from vision_agents.core.utils.examples import get_weather_by_location
-from vision_agents.plugins import aws, getstream
+from stream_agents.core import Agent, Runner, User
+from stream_agents.core.agents import AgentLauncher
+from stream_agents.core.utils.examples import get_weather_by_location
+from stream_agents.plugins import aws, getstream
 
 logger = logging.getLogger(__name__)
 

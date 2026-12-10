@@ -4,7 +4,7 @@ import os
 
 import pytest
 from dotenv import load_dotenv
-from vision_agents.plugins.sarvam import TTS
+from stream_agents.plugins.sarvam import TTS
 
 load_dotenv()
 

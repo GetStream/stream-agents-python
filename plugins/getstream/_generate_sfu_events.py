@@ -37,7 +37,7 @@ HEADER_LINES: Sequence[str] = (
     "from dataclasses_json import DataClassJsonMixin",
     "from google.protobuf.json_format import MessageToDict",
     "from getstream.video.rtc.pb.stream.video.sfu.event import events_pb2",
-    "from vision_agents.core.events.base import BaseEvent",
+    "from stream_agents.core.events.base import BaseEvent",
     "",
     "# Note: For enum fields typed as 'int', use the corresponding enum from:",
     "# getstream.video.rtc.pb.stream.video.sfu.models.models_pb2",
@@ -489,7 +489,7 @@ def verify_generated_classes() -> bool:
     # Import the generated module
     target_path = (
         pathlib.Path(__file__).parent
-        / "vision_agents"
+        / "stream_agents"
         / "plugins"
         / "getstream"
         / "sfu_events.py"
@@ -608,7 +608,7 @@ def main() -> None:
     # Generate sfu_events.py in the Python package directory
     target_path = (
         pathlib.Path(__file__).parent
-        / "vision_agents"
+        / "stream_agents"
         / "plugins"
         / "getstream"
         / "sfu_events.py"
