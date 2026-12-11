@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
 """Regenerate the HTTP client from the acceleration OpenAPI spec.
@@ -18,13 +18,18 @@ open-ended event stream. The dashboard consumes agent logs using EventSource. Op
 tagged ``Staff`` are Stream's own and are left out as well.
 
 Usage:
-    uv run core/generate_stream.py
+    uv run core/generate_stream.py                        # regenerate from committed api/openapi.yaml
+    uv run core/generate_stream.py --update               # fetch latest from GetStream/Agents main
+    uv run core/generate_stream.py --from <url-or-path>   # fetch from HTTP(S) URL or local file path
 """
 
+import argparse
 import re
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -34,6 +39,7 @@ SPEC = CORE.parent / "api" / "openapi.yaml"
 PACKAGE = CORE / "stream_agents" / "plugins" / "stream"
 GENERATED = PACKAGE / "_generated"
 STAFF_TAG = "Staff"
+DEFAULT_SPEC_URL = "https://raw.githubusercontent.com/GetStream/Agents/main/acceleration/api/openapi.yaml"
 # Templates that replace the generator's own: an enum read from an answer keeps a value this
 # client does not list yet, rather than raising, so a router that adds one breaks no reader.
 TEMPLATES = CORE / "templates"
@@ -44,7 +50,71 @@ package_name_override: _generated
 """
 
 
-def main() -> int:
+def load_spec_source(source: str) -> bytes:
+    """Read an OpenAPI spec from an HTTP(S) URL or a local file path."""
+    if source.startswith(("http://", "https://")):
+        req = urllib.request.Request(
+            source, headers={"User-Agent": "stream-agents-python-codegen"}
+        )
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return response.read()
+    path = Path(source).expanduser()
+    if not path.is_file():
+        raise FileNotFoundError(f"spec file not found: {path}")
+    return path.read_bytes()
+
+
+def update_spec(source: str) -> None:
+    """Validate and write a spec from ``source`` into ``api/openapi.yaml``."""
+    raw = load_spec_source(source)
+    parsed = yaml.safe_load(raw)
+    if not isinstance(parsed, dict) or "openapi" not in parsed or "paths" not in parsed:
+        raise ValueError(
+            f"source does not look like an OpenAPI YAML document: {source}"
+        )
+    SPEC.parent.mkdir(parents=True, exist_ok=True)
+    if not source.startswith(("http://", "https://")):
+        src_path = Path(source).expanduser().resolve()
+        if src_path == SPEC.resolve():
+            return
+    SPEC.write_bytes(raw)
+    print(f"updated {SPEC.relative_to(CORE.parent)} from {source}")
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Regenerate the stream plugin HTTP client from api/openapi.yaml."
+    )
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--update",
+        action="store_true",
+        help=f"Fetch the latest spec from {DEFAULT_SPEC_URL} before generating.",
+    )
+    group.add_argument(
+        "--from",
+        dest="source",
+        metavar="URL_OR_PATH",
+        help="Fetch the spec from an HTTP(S) URL or copy from a local file path before generating.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    source = DEFAULT_SPEC_URL if args.update else args.source
+    if source:
+        try:
+            update_spec(source)
+        except (
+            OSError,
+            urllib.error.URLError,
+            yaml.YAMLError,
+            ValueError,
+        ) as exc:
+            print(f"failed to load spec from {source}: {exc}", file=sys.stderr)
+            return 1
+
     if not SPEC.exists():
         print(f"no spec at {SPEC}", file=sys.stderr)
         return 1

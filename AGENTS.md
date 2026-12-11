@@ -1,78 +1,72 @@
 # AGENTS.md
 
-The Python SDK for Stream's agents backend (`core/`, including the Stream router client at
-`core/stream_agents/plugins/stream/`) and the provider plugins (`plugins/`). The router and its
-API live in [GetStream/Agents](https://github.com/GetStream/Agents).
+Python SDK for Stream's agents backend (`stream-agents` on PyPI) and provider plugins
+(`stream-agents-plugins-*`). The router and canonical API spec live in
+[GetStream/Agents](https://github.com/GetStream/Agents). For plugin authoring, see
+`docs/ai/instructions/ai-plugin.md`.
 
-To build a plugin, read [docs/ai/instructions/ai-plugin.md](docs/ai/instructions/ai-plugin.md)
-and the other guides in `docs/ai/instructions/`.
+## Layout
 
-## Commands
+| Path | What it is |
+| --- | --- |
+| `core/stream_agents/core/` | Agent runtime, `FunctionRegistry`, edge/audio/video primitives |
+| `core/stream_agents/plugins/stream/` | Bundled Stream router client (`stream.Client`, `Agent`, `Router`, `Phone`, `Dispatch`, `_ws.py`) |
+| `core/stream_agents/plugins/stream/_generated/` | OpenAPI-generated HTTP client and models. Never edit by hand |
+| `plugins/<name>/` | Provider plugins (`openai`, `gemini`, `deepgram`, ...), each its own workspace member |
+| `tests/` | Core and bundled `stream` (`tests/stream/`) unit and integration tests |
+| `api/openapi.yaml` | Copy of `acceleration/api/openapi.yaml` from `GetStream/Agents`. Never edit by hand |
+| `dev.py` | Repo CLI for checks, linting, mypy, version checks and codegen |
 
-Python commands all use `uv`. Never `python -m`. If you hit dependency issues, stop and ask.
+`stream_agents/` and `stream_agents/plugins/` are PEP 420 namespace packages (no `__init__.py`),
+so external `stream-agents-plugins-*` packages coexist with the bundled `stream` plugin.
+
+## Conventions
+
+- **Python >= 3.11.** Use modern typing (`str | None`, `list[str]`); never use `from __future__ import annotations`.
+- **Public API:** Generated models (`_generated/models`) may appear in public signatures; generated operations stay internal behind `Client`, `Agent`, `Router`, `Phone`, etc.
+- **Errors & retries:** Surface router refusals as `RouterError`. Only retry a `403 wrong_region` once against the regional URL; do not add unbounded or unowned HTTP retries.
+- **Style:** Google-style docstrings, top-level imports (stdlib / third-party / local / relative; `TYPE_CHECKING` for type-only), private `_` prefix, no `getattr`/`hasattr` hacks, avoid `Any` and `# type: ignore`.
+- **Lifecycle:** Async-first (`start`/`stop`, `__aenter__`/`__aexit__`), clean up in `finally`, bound every queue/retry/background task. Smallest possible diff.
+
+## Dependency management
+
+- Always use `uv` — never `python -m` or `pip`. Keep dependencies current without breaking the public API.
+- Root `pyproject.toml` defines the uv workspace; `core/pyproject.toml` holds core and bundled `stream` dependencies plus plugin extras.
+- Every `plugins/*/pyproject.toml` must declare `requires-python = ">=3.11"`, `packages = ["stream_agents"]`, and `readme = "README.md"` (with a `README.md` beside it).
+- After changing dependencies, run `uv lock`, `uv run --no-sync dev.py validate-extras`, and `uv run --no-sync dev.py check-python-versions 3.11` (CI checks 3.11–3.14).
+
+## Code generation
+
+`core/generate_stream.py` regenerates `core/stream_agents/plugins/stream/_generated/` from `api/openapi.yaml` using `openapi-python-client` and `core/templates/` (filtering out `Staff` and SSE operations; WebSockets live in `_ws.py`).
 
 ```bash
-uv run --no-sync dev.py check              # ruff + mypy + unit tests
-uv run --no-sync pytest -m "not integration"
-uv run --no-sync pytest -m "integration"   # needs .env secrets
-uv run --no-sync ruff check .
-uv run --no-sync ruff format .
-uv run --no-sync mypy
-uv run core/generate_stream.py             # after a new api/openapi.yaml
+uv run --no-sync dev.py generate                                # fetch latest from GetStream/Agents main and generate
+uv run --no-sync dev.py generate https://example.com/spec.yaml  # fetch from an HTTP(S) URL and generate
+uv run --no-sync dev.py generate ../Agents/acceleration/api/openapi.yaml  # copy from a local path and generate
+uv run core/generate_stream.py                                  # regenerate offline from committed api/openapi.yaml (CI)
 ```
 
-`--no-sync` avoids a uv panic in sandboxed environments. `core/generate_stream.py` is a
-standalone uv script with inline metadata: `uv run <script>` does not resolve the workspace.
+Commit both `api/openapi.yaml` and `core/stream_agents/plugins/stream/_generated/`. CI regenerates from the committed spec and fails on any diff.
 
-## The spec
+## Releasing
 
-`api/openapi.yaml` is a copy of `acceleration/api/openapi.yaml` in GetStream/Agents. Never edit
-it by hand, and never edit `core/stream_agents/plugins/stream/_generated/`. Copy the
-router's file, regenerate, and commit both.
+Versions come from git tags via `setuptools-scm`. Currently only `stream-agents` (`core/`) is published to PyPI.
 
-## Testing
+1. Land changes on `main` via PR (ensure `CI (Python)`, `Python compatibility check`, and `Release check` are green).
+2. Create a non-prerelease GitHub Release tagged `vX.Y.Z` on `main` (`gh release create vX.Y.Z --target main --generate-notes`).
+3. `.github/workflows/release.yml` builds `stream-agents`, verifies tag/wheel versions, publishes via PyPI OIDC Trusted Publishing (`pypi` environment), and runs `.github/scripts/quickstart-smoke.sh` against PyPI.
+4. Never move or delete a published version — cut a patch release (`vX.Y.(Z+1)`) instead.
 
-- Framework: pytest. Never mock.
-- `@pytest.mark.asyncio` is not needed (asyncio_mode = auto).
-- Integration tests use `@pytest.mark.integration`.
-- NEVER adjust `sys.path`.
-- Keep the unit tests for one class in one test class (tests for `Agent` go in `TestAgent`).
-- Test behavior, not calling a path. Assert on outputs and state; never observe method calls.
-- Use `pytest.fixture` for test setup, not helper methods.
-- Every new test catches a defect you can name. If a plausible broken implementation still
-  passes, fix the test or drop it.
-- A regression test fails before the fix; if you could not check that, say why.
-- Never weaken or delete a meaningful test to get green.
-- Wait for async state with a deadline, not a sleep.
+## Testing and development
 
-## Python rules
+```bash
+uv run --no-sync dev.py check              # ruff + validate-extras + mypy + mypy-plugins + unit tests
+uv run --no-sync pytest -m "not integration"
+uv run --no-sync pytest -m "integration"   # requires provider keys in .env
+uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
+uv run --no-sync dev.py mypy && uv run --no-sync dev.py mypy-plugins
+```
 
-- Never use `from __future__ import annotations`.
-- Prefer specific exceptions if they are known. If the type is not clear, `except Exception as e`
-  is fine.
-- Avoid `getattr`, `hasattr`, `delattr`, `setattr`; prefer normal attribute access.
-- Docstrings: Google style, short. No section comments like `# -- some section --`.
-- Use `logger.exception()` for an error with a traceback.
-- No local imports; import at the top of the module. Avoid `# type: ignore` and `Any`.
-- Imports: stdlib, third-party, local package, relative. `TYPE_CHECKING` for imports only
-  annotations need. Never import from a private module (`_foo`) outside its own package.
-- Private attributes and methods start with `_`. Type annotations everywhere, modern syntax.
-- Module-level `logger = logging.getLogger(__name__)`. In hot paths, guard debug logging with
-  `logger.isEnabledFor(logging.DEBUG)`.
-- Async-first lifecycle (`start`/`stop`, `__aenter__`/`__aexit__`); clean up in `finally`.
-- Method order: `__init__`, lifecycle, properties, public methods, private helpers, dunders.
-
-## Plugins
-
-- In every `plugins/*/pyproject.toml`, the wheel target is `packages = ["stream_agents"]`.
-  Listing `"."` pulls `tests/`, `README.md` and `example/` into the published wheel.
-- Each plugin keeps `readme = "README.md"` in `[project]` and a `README.md` beside its
-  `pyproject.toml`, so PyPI renders a description page.
-
-## Code style
-
-- Smallest possible diff. Prefer deleting code over adding it.
-- Match the style and abstraction level of surrounding code.
-- Fix root causes, not symptoms. No try/except, silent defaults or sleeps to hide bugs.
-- Background work, queues, retries and caches need an owner, a bound and a shutdown.
-- Never invent results or say a check passed that you did not run.
+- Use `--no-sync` in sandboxed environments; never adjust `sys.path`.
+- Framework: `pytest` with `asyncio_mode = auto` (no `@pytest.mark.asyncio` needed). Never mock — test behavior and state using local stand-ins (`tests/stream/`), fixtures, and deadline waits rather than sleeps.
+- Keep unit tests for one class in one test class (`TestAgent`); every new test should catch a named defect.
