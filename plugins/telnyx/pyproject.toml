@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Telnyx plugin for Stream Agents - phone calls with media streaming, plus LLM, STT and TTS"
 readme = "README.md"
 keywords = ["telnyx", "telephony", "phone", "LLM", "STT", "TTS", "speech-to-text", "text-to-speech", "AI", "voice agents", "agents"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
     "stream-agents",

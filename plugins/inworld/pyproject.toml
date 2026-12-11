@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Inworld AI integration for Stream Agents (LLM/VLM router, TTS, Realtime WebRTC)"
 readme = "README.md"
 keywords = ["inworld", "TTS", "text-to-speech", "realtime", "webrtc", "router", "LLM", "VLM", "AI", "voice agents", "agents"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
     "stream-agents",

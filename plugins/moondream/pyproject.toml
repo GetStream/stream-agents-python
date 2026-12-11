@@ -7,7 +7,7 @@ name = "stream-agents-plugins-moondream"
 dynamic = ["version"]
 description = "Moondream 3 vision processor plugin for Stream Agents"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
     "stream-agents",
