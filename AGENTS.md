@@ -39,14 +39,17 @@ so external `stream-agents-plugins-*` packages coexist with the bundled `stream`
 
 `core/generate_stream.py` regenerates `core/stream_agents/plugins/stream/_generated/` from `api/openapi.yaml` using `openapi-python-client` and `core/templates/` (filtering out `Staff` and SSE operations; WebSockets live in `_ws.py`).
 
+To take a new spec, run `scripts/update-spec <tag>` with a router tag (`accelerate-vX.Y.Z`). The script writes `api/openapi.yaml` and `.spec-version` (the tag and its commit), and regenerates the client. Commit all three.
+
 ```bash
+scripts/update-spec accelerate-vX.Y.Z                           # take the spec of a router tag and generate
 uv run --no-sync dev.py generate                                # fetch latest from GetStream/Agents main and generate
 uv run --no-sync dev.py generate https://example.com/spec.yaml  # fetch from an HTTP(S) URL and generate
 uv run --no-sync dev.py generate ../Agents/acceleration/api/openapi.yaml  # copy from a local path and generate
 uv run core/generate_stream.py                                  # regenerate offline from committed api/openapi.yaml (CI)
 ```
 
-Commit both `api/openapi.yaml` and `core/stream_agents/plugins/stream/_generated/`. CI regenerates from the committed spec and fails on any diff.
+The `dev.py generate` forms are for a test with a spec that has no tag. They do not change `.spec-version`, so do not commit a spec that they wrote. CI regenerates from the committed spec and fails on any diff.
 
 ## Releasing
 
