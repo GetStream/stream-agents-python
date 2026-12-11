@@ -259,6 +259,20 @@ def check_python_versions(python_version: str):
 
 
 @cli.command()
+@click.argument("source", required=False)
+def generate(source: Optional[str]):
+    """Update api/openapi.yaml and regenerate the stream HTTP client.
+
+    Defaults to the latest spec on GetStream/Agents main. Pass an HTTP(S) URL
+    or local file path to generate from another source.
+    """
+    if source:
+        run(f"uv run core/generate_stream.py --from {shlex.quote(source)}")
+    else:
+        run("uv run core/generate_stream.py --update")
+
+
+@cli.command()
 def check():
     """Run full check: ruff, mypy, and unit tests."""
     click.echo("Running full development check...")
