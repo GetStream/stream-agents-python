@@ -24,8 +24,14 @@ uv run pytest -m "integration"            # needs provider credentials in .env
 uv run core/generate_stream.py            # after a new api/openapi.yaml
 ```
 
-To take a new spec, copy the router's `acceleration/api/openapi.yaml` over `api/openapi.yaml`,
-regenerate, and commit both.
+To take a new spec, run the script with a router tag:
+
+```bash
+scripts/update-spec accelerate-vX.Y.Z
+```
+
+The script writes `api/openapi.yaml` and `.spec-version` (the tag and its commit), and
+regenerates the client. Commit all three.
 
 ## Releases
 
