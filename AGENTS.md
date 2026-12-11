@@ -49,7 +49,7 @@ uv run --no-sync dev.py generate ../Agents/acceleration/api/openapi.yaml  # copy
 uv run core/generate_stream.py                                  # regenerate offline from committed api/openapi.yaml (CI)
 ```
 
-Commit both `api/openapi.yaml` and `core/stream_agents/plugins/stream/_generated/`. CI regenerates from the committed spec and fails on any diff.
+The `dev.py generate` forms are for a test with a spec that has no tag. They do not change `.spec-version`, so do not commit a spec that they wrote. CI regenerates from the committed spec and fails on any diff.
 
 ## Releasing
 
