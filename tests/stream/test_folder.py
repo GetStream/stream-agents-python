@@ -712,7 +712,7 @@ class TestFolder:
 
     def test_the_mcp_plugins_example_loads_its_connectors(self):
         root = (
-            Path(__file__).resolve().parents[3]
+            Path(__file__).resolve().parents[2]
             / "examples"
             / "text_agents"
             / "mcp_plugins"

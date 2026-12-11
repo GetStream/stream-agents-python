@@ -21,7 +21,7 @@ on:
       - '.github/actions/python-uv-setup/**'
       - '.github/workflows/ci-python.yml'
       - '!**/*.md'
-      # The example plugins/stream/tests/test_folder.py loads, instructions.md included, so it
+      # The example tests/stream/test_folder.py loads, instructions.md included, so it
       # must stay after the *.md exclusion.
       - 'examples/**'
   pull_request:
@@ -42,7 +42,7 @@ on:
       - '.github/actions/python-uv-setup/**'
       - '.github/workflows/ci-python.yml'
       - '!**/*.md'
-      # The example plugins/stream/tests/test_folder.py loads, instructions.md included, so it
+      # The example tests/stream/test_folder.py loads, instructions.md included, so it
       # must stay after the *.md exclusion.
       - 'examples/**'
 

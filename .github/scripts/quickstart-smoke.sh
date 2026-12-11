@@ -32,9 +32,8 @@ cd "$dir"
 uv init --bare --no-workspace --quiet
 
 # --refresh: PyPI's simple pages are cached for 10 minutes, so a retry without it would read
-# the same stale page. The plugin is pinned too: the `stream` extra is unpinned, so while its
-# upload lags uv would settle for an older plugin and the install would not be retried.
-add=(uv add --quiet --refresh "stream-agents[stream]==$version" "stream-agents-plugins-stream==$version")
+# the same stale page.
+add=(uv add --quiet --refresh "stream-agents==$version")
 if [ -n "$links" ]; then
   add+=(--find-links "$links")
 fi
@@ -50,7 +49,7 @@ for attempt in $(seq "$attempts"); do
     break
   fi
   if [ "$attempt" = "$attempts" ]; then
-    printf "\n::error::stream-agents[stream]==%s does not install into an empty project\n" "$version"
+    printf "\n::error::stream-agents==%s does not install into an empty project\n" "$version"
     exit 1
   fi
   sleep 30
@@ -77,10 +76,8 @@ async def weather_lookup(location: str) -> str:
     return f"no forecast for {location}"
 
 
-# The `stream` extra is unpinned, so an older plugin could satisfy it after a partial upload.
 expected = sys.argv[1]
-for package in ("stream-agents", "stream-agents-plugins-stream"):
-    assert version(package) == expected, f"{package} is {version(package)}, not {expected}"
+assert version("stream-agents") == expected, f"stream-agents is {version('stream-agents')}, not {expected}"
 assert client.tools.list_functions() == ["weather_lookup"], client.tools.list_functions()
 assert inspect.iscoroutinefunction(client.run_dispatch), "Client.run_dispatch is missing"
 assert asyncio.run(weather_lookup("Amsterdam")) == "no forecast for Amsterdam"
