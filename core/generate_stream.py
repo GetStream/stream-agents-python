@@ -18,7 +18,7 @@ open-ended event stream. The dashboard consumes agent logs using EventSource. Op
 tagged ``Staff`` are Stream's own and are left out as well.
 
 Usage:
-    uv run plugins/stream/generate.py
+    uv run core/generate_stream.py
 """
 
 import re
@@ -29,14 +29,14 @@ from pathlib import Path
 
 import yaml
 
-PLUGIN = Path(__file__).parent
-SPEC = PLUGIN.parents[1] / "api" / "openapi.yaml"
-PACKAGE = PLUGIN / "stream_agents" / "plugins" / "stream"
+CORE = Path(__file__).parent
+SPEC = CORE.parent / "api" / "openapi.yaml"
+PACKAGE = CORE / "stream_agents" / "plugins" / "stream"
 GENERATED = PACKAGE / "_generated"
 STAFF_TAG = "Staff"
 # Templates that replace the generator's own: an enum read from an answer keeps a value this
 # client does not list yet, rather than raising, so a router that adds one breaks no reader.
-TEMPLATES = PLUGIN / "templates"
+TEMPLATES = CORE / "templates"
 
 CONFIG = """
 project_name_override: _generated
@@ -49,7 +49,7 @@ def main() -> int:
         print(f"no spec at {SPEC}", file=sys.stderr)
         return 1
 
-    work = PLUGIN / ".codegen"
+    work = CORE / ".codegen"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir()
 
@@ -104,7 +104,7 @@ def main() -> int:
     shutil.move(str(work / "out"), str(GENERATED))
     shutil.rmtree(work, ignore_errors=True)
 
-    print(f"regenerated {GENERATED.relative_to(PLUGIN.parents[1])}")
+    print(f"regenerated {GENERATED.relative_to(CORE.parent)}")
     return 0
 
 

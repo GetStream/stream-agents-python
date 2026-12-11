@@ -6,11 +6,9 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
   "python-dotenv>=1.0",
   "stream-agents-plugins-getstream",
-  "stream-agents-plugins-stream",
   "stream-agents",
 ]
 
 [tool.uv.sources]
 "stream-agents-plugins-getstream" = {path = "../../../plugins/getstream", editable=true}
-"stream-agents-plugins-stream" = {path = "../../../plugins/stream", editable=true}
 "stream-agents" = {path = "../../../core", editable=true}

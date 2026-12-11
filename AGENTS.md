@@ -1,8 +1,8 @@
 # AGENTS.md
 
-The Python SDK for Stream's agents backend (`core/`), the router client (`plugins/stream/`) and
-the provider plugins (`plugins/`). The router and its API live in
-[GetStream/Agents](https://github.com/GetStream/Agents).
+The Python SDK for Stream's agents backend (`core/`, including the Stream router client at
+`core/stream_agents/plugins/stream/`) and the provider plugins (`plugins/`). The router and its
+API live in [GetStream/Agents](https://github.com/GetStream/Agents).
 
 To build a plugin, read [docs/ai/instructions/ai-plugin.md](docs/ai/instructions/ai-plugin.md)
 and the other guides in `docs/ai/instructions/`.
@@ -18,16 +18,16 @@ uv run --no-sync pytest -m "integration"   # needs .env secrets
 uv run --no-sync ruff check .
 uv run --no-sync ruff format .
 uv run --no-sync mypy
-uv run plugins/stream/generate.py          # after a new api/openapi.yaml
+uv run core/generate_stream.py             # after a new api/openapi.yaml
 ```
 
-`--no-sync` avoids a uv panic in sandboxed environments. `plugins/stream/generate.py` is a
+`--no-sync` avoids a uv panic in sandboxed environments. `core/generate_stream.py` is a
 standalone uv script with inline metadata: `uv run <script>` does not resolve the workspace.
 
 ## The spec
 
 `api/openapi.yaml` is a copy of `acceleration/api/openapi.yaml` in GetStream/Agents. Never edit
-it by hand, and never edit `plugins/stream/stream_agents/plugins/stream/_generated/`. Copy the
+it by hand, and never edit `core/stream_agents/plugins/stream/_generated/`. Copy the
 router's file, regenerate, and commit both.
 
 ## Testing

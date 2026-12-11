@@ -43,7 +43,6 @@ stream-agents-plugins-sarvam = { workspace = true }
 stream-agents-plugins-tencent = { workspace = true }
 stream-agents-plugins-twelvelabs = { workspace = true }
 stream-agents-plugins-speechify = { workspace = true }
-stream-agents-plugins-stream = { workspace = true }
 stream-agents-plugins-omni = { workspace = true }
 
 [tool.uv]
@@ -100,7 +99,6 @@ members = [
     "plugins/tencent",
     "plugins/twelvelabs",
     "plugins/speechify",
-    "plugins/stream",
     "plugins/omni",
 ]
 exclude = [

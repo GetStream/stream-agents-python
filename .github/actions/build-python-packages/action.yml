@@ -29,7 +29,10 @@ runs:
       env:
         UV_BUILD_CONSTRAINT: ${{ github.workspace }}/.github/release-build-constraints.txt
       run: |
-        uv build --all
+        # Only build and publish `stream-agents` for now.
+        # Uncomment `--all` once PyPI trusted publishers are added for every plugin under the getstream org.
+        # uv build --all
+        uv build --package stream-agents
 
     - name: Check that every file has the release version
       id: check

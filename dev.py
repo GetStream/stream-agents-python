@@ -103,8 +103,16 @@ def mypy():
 def mypy_plugins():
     """Run mypy type checks on all plugins."""
     click.echo("Running mypy on plugins...")
+    plugin_roots = sorted(
+        str(p) for p in Path(PLUGINS_DIR).iterdir() if (p / "stream_agents").is_dir()
+    )
+    plugin_packages = " ".join(shlex.quote(f"{p}/stream_agents") for p in plugin_roots)
+    mypy_path = os.pathsep.join(["core", *plugin_roots])
     run(
-        "uv run mypy --install-types --non-interactive --exclude 'plugins/[^/]+/tests/' --exclude 'plugins/getstream/.*/sfu_events\\.py' --exclude 'plugins/getstream/_generate_sfu_events\\.py' plugins",
+        "uv run mypy --install-types --non-interactive "
+        "--exclude 'plugins/getstream/.*/sfu_events\\.py' "
+        "--exclude 'plugins/getstream/_generate_sfu_events\\.py' " + plugin_packages,
+        env={"MYPYPATH": mypy_path},
     )
 
 

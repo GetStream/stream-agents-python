@@ -2267,11 +2267,11 @@ def _accelerated_defaults(
 ) -> tuple[EdgeTransport, LLM | AudioLLM | VideoLLM, User, Optional[Telephony]]:
     """Fill in the acceleration plugins when an agent is built from a stored config."""
     try:
-        from stream_agents.plugins import getstream, stream
+        import stream_agents.plugins.getstream as getstream
+        from stream_agents.plugins import stream
     except ImportError as exc:
         raise ValueError(
-            "Agent(config=) needs stream-agents-plugins-stream and "
-            "stream-agents-plugins-getstream"
+            "Agent(config=) needs stream-agents-plugins-getstream"
         ) from exc
 
     if edge is None:
