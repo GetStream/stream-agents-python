@@ -19,30 +19,32 @@ T = TypeVar("T", bound="UpdateSessionRequest")
 
 @_attrs_define
 class UpdateSessionRequest:
-    """What to change about one session. A field left out is left as it is. Title, description, custom and pinned can
-    change on a session that ended, and are all an end user's device may change; everything else needs the session
-    running and a server-side caller.
+    """The fields to change in a session. If you do not set a field, its stored value does not change.
 
-        Attributes:
-            custom (UpdateSessionRequestCustom | Unset): Replaces the caller's labels whole. An empty object clears them.
-            description (str | Unset):
-            llm (str | Unset): The conversation model, a provider/model or a capability shortcut.
-            max_output_tokens (int | Unset):
-            sts (str | Unset): A speech-to-speech target, which makes the session native. Empty makes it a cascade again.
-            stt (str | Unset):
-            temperature (float | Unset):
-            thinking (UpdateSessionRequestThinking | Unset):
-            title (str | Unset):
-            tts (str | Unset):
-            verbosity (UpdateSessionRequestVerbosity | Unset):
-            voice (str | Unset): The voice to speak in: a provider's own voice id, or one of your voices by id or by the
-                name you gave it. Prefix it with custom: to mean only the latter: without the prefix a name that is not one of
-                yours is passed through to the provider's library, and with it a name that is not one of yours is refused. A
-                native session (sts) takes the vendor's own voice name instead, such as marin at OpenAI. Empty returns to the
-                provider's default.
-            pinned (bool | Unset): true pins the session and false unpins it. Pinning one that is already pinned keeps the
-                time it was first pinned. A pin changes nothing else about the session, its place in a last_message_at sort
-                included.
+    Attributes:
+        custom (UpdateSessionRequestCustom | Unset): Your own data about the session. It replaces all stored data. With
+            an empty object, the session has no custom data.
+        description (str | Unset):
+        llm (str | Unset): The LLM, as provider/model or a capability shortcut.
+        max_output_tokens (int | Unset):
+        sts (str | Unset): The speech-to-speech model. If you set it, the session is native and uses no stt, llm or tts,
+            even if the agent config sets them. With an empty string, the session uses stt, llm and tts again.
+        stt (str | Unset):
+        temperature (float | Unset):
+        thinking (UpdateSessionRequestThinking | Unset):
+        title (str | Unset):
+        tts (str | Unset):
+        verbosity (UpdateSessionRequestVerbosity | Unset):
+        voice (str | Unset): The voice of the agent: the voice ID of a provider, or the ID or name of one of your own
+            voices. Add the prefix "custom:" to use only your own voices. A speech-to-speech session uses the voice name of
+            the vendor, for example marin at OpenAI. With an empty string, the session uses the default voice of the
+            provider.
+        pinned (bool | Unset): The pin state of the session: true pins it, and false unpins it. A second pin does not
+            change the time of the first pin. A pin does not change the place of the session in a last_message_at sort. An
+            incognito session cannot be pinned.
+        max_duration_seconds (int | Unset): Maximum duration of a voice call on this session in seconds, measured from
+            when voice started. 0 means unlimited and cancels any active duration timer. Server-side only: a device sending
+            it is refused with a 403.
     """
 
     custom: UpdateSessionRequestCustom | Unset = UNSET
@@ -58,6 +60,7 @@ class UpdateSessionRequest:
     verbosity: UpdateSessionRequestVerbosity | Unset = UNSET
     voice: str | Unset = UNSET
     pinned: bool | Unset = UNSET
+    max_duration_seconds: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -93,6 +96,8 @@ class UpdateSessionRequest:
 
         pinned = self.pinned
 
+        max_duration_seconds = self.max_duration_seconds
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -122,6 +127,8 @@ class UpdateSessionRequest:
             field_dict["voice"] = voice
         if pinned is not UNSET:
             field_dict["pinned"] = pinned
+        if max_duration_seconds is not UNSET:
+            field_dict["max_duration_seconds"] = max_duration_seconds
 
         return field_dict
 
@@ -171,6 +178,8 @@ class UpdateSessionRequest:
 
         pinned = d.pop("pinned", UNSET)
 
+        max_duration_seconds = d.pop("max_duration_seconds", UNSET)
+
         update_session_request = cls(
             custom=custom,
             description=description,
@@ -185,6 +194,7 @@ class UpdateSessionRequest:
             verbosity=verbosity,
             voice=voice,
             pinned=pinned,
+            max_duration_seconds=max_duration_seconds,
         )
 
         update_session_request.additional_properties = d

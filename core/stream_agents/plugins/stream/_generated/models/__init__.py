@@ -44,6 +44,7 @@ from .agent_connector_selection import AgentConnectorSelection
 from .agent_connector_selection_type import AgentConnectorSelectionType
 from .agent_dispatch import AgentDispatch
 from .agent_identity import AgentIdentity
+from .agent_limits import AgentLimits
 from .agent_log import AgentLog
 from .agent_log_details import AgentLogDetails
 from .agent_log_page import AgentLogPage
@@ -216,6 +217,8 @@ from .connector_provider_app_fields import ConnectorProviderAppFields
 from .connector_provider_app_request import ConnectorProviderAppRequest
 from .connector_rate_limit_scope import ConnectorRateLimitScope
 from .connector_sandbox import ConnectorSandbox
+from .connector_scope_subset import ConnectorScopeSubset
+from .connector_scope_subset_request import ConnectorScopeSubsetRequest
 from .connector_setup import ConnectorSetup
 from .connector_setup_step import ConnectorSetupStep
 from .connector_source import ConnectorSource
@@ -755,6 +758,7 @@ __all__ = (
     "AgentConnectorSelectionType",
     "AgentDispatch",
     "AgentIdentity",
+    "AgentLimits",
     "AgentLog",
     "AgentLogDetails",
     "AgentLogPage",
@@ -923,6 +927,8 @@ __all__ = (
     "ConnectorProviderAppRequest",
     "ConnectorRateLimitScope",
     "ConnectorSandbox",
+    "ConnectorScopeSubset",
+    "ConnectorScopeSubsetRequest",
     "ConnectorSetup",
     "ConnectorSetupStep",
     "ConnectorSource",

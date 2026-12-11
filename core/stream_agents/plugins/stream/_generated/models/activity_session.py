@@ -17,25 +17,27 @@ T = TypeVar("T", bound="ActivitySession")
 class ActivitySession:
     """
     Attributes:
-        agent_name (str): The name of the agent config it was opened with.
-        app_id (str): The app it was opened in.
-        created_at (datetime.datetime): When it was opened.
-        id (str): The session.
-        modality (str): text, voice or video.
-        closed_at (datetime.datetime | Unset): When it ended. Absent while it runs.
-        end_reason (SessionEndReason | Unset): Why the session ended, with whose fault it was and the stage it came at:
+        agent_name (str): The name of the agent config of the session.
+        app_id (str): The ID of the app of the session.
+        created_at (datetime.datetime): The time when the session opened.
+        id (str): The ID of the session.
+        modality (str): The modality of the session. Available values: "text", "voice", "video".
+        closed_at (datetime.datetime | Unset): The time when the session ended. It is absent while the session runs.
+        end_reason (SessionEndReason | Unset): The reason why the session ended. Each reason has a fault and a stage:
             agent_hangup, the agent hung up (fault none, stage conversation); transferred, the agent handed the caller to a
-            person (fault none, stage conversation); hangup, the caller left (fault caller, stage conversation); start,
-            nobody joined the phone call in time (fault carrier, stage ringing); unanswered, the call placed was never
-            answered (fault caller, stage ringing); voicemail, an answering machine picked up the call placed, and the agent
-            left its message or hung up (fault none, stage ringing); closed, the session was closed through the API, or
-            replaced by a newer one (fault none, stage conversation); shutdown, the router ended the session as it shut down
-            (fault router, stage conversation); agent_failed, the agent left the call or answered no turn for a failure of
-            the router's own (fault router, stage conversation); model_failed, a model vendor failed: the agent left the
-            call or answered no turn (fault vendor, stage conversation); model_config_refused, the model failed on the
-            customer's own key or model, or refused a setting, and the agent answered no turn (fault customer_config, stage
-            conversation); model_no_credit, the credit or spend limits refused the model's work, and the agent answered no
-            turn (fault customer_credit, stage conversation).
+            person (fault none, stage conversation); hangup, the caller left (fault caller, stage conversation); alone, only
+            the agent was connected to the call for too long (fault caller, stage conversation); max_duration, the voice
+            session reached its maximum duration (fault none, stage conversation); idle, the voice session was idle for too
+            long (fault caller, stage conversation); start, nobody joined the phone call in time (fault carrier, stage
+            ringing); unanswered, the call placed was never answered (fault caller, stage ringing); voicemail, an answering
+            machine picked up the call placed, and the agent left its message or hung up (fault none, stage ringing);
+            closed, the session was closed through the API, or replaced by a newer one (fault none, stage conversation);
+            shutdown, the router ended the session as it shut down (fault router, stage conversation); agent_failed, the
+            agent left the call or answered no turn for a failure of the router's own (fault router, stage conversation);
+            model_failed, a model vendor failed: the agent left the call or answered no turn (fault vendor, stage
+            conversation); model_config_refused, the model failed on the customer's own key or model, or refused a setting,
+            and the agent answered no turn (fault customer_config, stage conversation); model_no_credit, the credit or spend
+            limits refused the model's work, and the agent answered no turn (fault customer_credit, stage conversation).
     """
 
     agent_name: str
