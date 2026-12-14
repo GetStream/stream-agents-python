@@ -27,8 +27,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      # Anonymous checkout: the org IP allow list refuses only signed-in requests, and this job
-      # makes no other GitHub call, so it runs on a free standard runner.
       - name: Checkout
         run: |
           git init -q .
