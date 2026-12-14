@@ -58,6 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           python=false
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
           while IFS= read -r f; do
             case "$f" in
               examples/*) python=true ;;
@@ -66,7 +67,7 @@ jobs:
                 api/openapi.yaml | .github/workflows/run_tests.yml | .github/actions/python-uv-setup/* | \
                 .github/workflows/ci-python.yml) python=true ;;
             esac
-          done < <(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          done <<< "$files"
           echo "python=$python" >> "$GITHUB_OUTPUT"
 
   # No secrets: unit tests reach no provider, and a pull request's code runs here.
