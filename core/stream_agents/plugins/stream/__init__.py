@@ -55,7 +55,13 @@ from .folder import Folder, load
 from .knowledge import Knowledge
 from .llm import LLM
 from .phone import Phone
-from .responses import AgentResponse, Items, Responses, RouterError
+from .responses import (
+    AgentResponse,
+    FinalResponse,
+    Items,
+    Responses,
+    RouterError,
+)
 from .router import Router, define_router, sync_routers
 from .sessions import (
     ForkOptions,
@@ -91,6 +97,7 @@ __all__ = [
     "CreditEntry",
     "DetectionProcessor",
     "Dispatch",
+    "FinalResponse",
     "Folder",
     "ForkOptions",
     "GuestOptions",

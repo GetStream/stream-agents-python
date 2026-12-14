@@ -5,8 +5,9 @@ import contextlib
 import json
 import logging
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, AsyncIterator, Iterable, Mapping, Optional, Sequence, Union
+from weakref import WeakSet
 
 from stream_agents.core.llm.function_registry import FunctionRegistry, ToolPolicy
 
@@ -61,7 +62,14 @@ from ._tool_line import (
     cancel,
     run_with_tool_call_context,
 )
-from .responses import Responses, _asked, _deleted, _unwrapped
+from .responses import (
+    Participant,
+    Responses,
+    SessionEvent,
+    _asked,
+    _deleted,
+    _unwrapped,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -72,36 +80,6 @@ RUNNING_TOOLS = 16
 
 # _NO_FUNCTIONS runs nothing, for a tool withdrawn from the session.
 _NO_FUNCTIONS = FunctionRegistry()
-
-
-@dataclass
-class Participant:
-    """Somebody on the call, as the backend reports them."""
-
-    id: str = ""
-    user_id: str = ""
-    name: str = ""
-
-
-@dataclass
-class SessionEvent:
-    """One thing the conversation did.
-
-    ``kind`` is the backend's own name for it: joined, hearing, heard, decision, responding,
-    response_delta, responded, blocked, spoke, turn, delegated, task_settled, task_cancelled,
-    tool_started, tool_ran, transferred, pressed, looked_up, backchannel, interrupted,
-    overlap_decided, conversation_compacted, error and left. The fields below are filled from
-    whichever of those carry them, and ``frame`` is the whole thing for anything they do not
-    cover.
-    """
-
-    kind: str = ""
-    text: str = ""
-    participant: Optional[Participant] = None
-    interrupted: bool = False
-    pending_work: bool = False
-    error: str = ""
-    frame: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -231,22 +209,75 @@ class Sessions:
         self._backend = backend
         self._agent = agent
 
-    async def create(self, options: Optional[SessionOptions] = None) -> "Session":
+    async def create(
+        self,
+        options: Optional[SessionOptions] = None,
+        *,
+        id: Optional[str] = None,
+        title: Optional[str] = None,
+        description: Optional[str] = None,
+        project_id: Optional[str] = None,
+        custom: Optional[dict[str, Any]] = None,
+        incognito: Optional[bool] = None,
+        model_overwrites: Optional[ModelOverwrites] = None,
+        start_voice: Optional[bool] = None,
+        navigating: Optional[bool] = None,
+        phone: Optional[SessionPhone] = None,
+        history: Optional[list[HistoryMessage]] = None,
+        user_id: Optional[str] = None,
+        team: Optional[str] = None,
+        connector_bindings: Optional[dict[str, str]] = None,
+        return_url: Optional[str] = None,
+        timezone: Optional[str] = None,
+        tools: Optional[FunctionRegistry] = None,
+        interim: Optional[bool] = None,
+        decisions: Optional[bool] = None,
+    ) -> "Session":
         """Open a conversation and start watching it.
 
         Returns once the backend is holding the conversation, so a session that has opened is
         one that is already listening. Without ``start_voice`` it is held in writing, which
         is what a conversation somebody comes back to usually is.
+
+        Accepts fields of ``SessionOptions`` directly as keyword arguments, a
+        ``SessionOptions`` instance, or both (keyword arguments take precedence).
         """
-        options = options or SessionOptions()
+        base = options or SessionOptions()
+        resolved = SessionOptions(
+            id=base.id if id is None else id,
+            title=base.title if title is None else title,
+            description=base.description if description is None else description,
+            project_id=base.project_id if project_id is None else project_id,
+            custom=base.custom if custom is None else custom,
+            incognito=base.incognito if incognito is None else incognito,
+            model_overwrites=(
+                base.model_overwrites if model_overwrites is None else model_overwrites
+            ),
+            start_voice=base.start_voice if start_voice is None else start_voice,
+            navigating=base.navigating if navigating is None else navigating,
+            phone=base.phone if phone is None else phone,
+            history=base.history if history is None else history,
+            user_id=base.user_id if user_id is None else user_id,
+            team=base.team if team is None else team,
+            connector_bindings=(
+                base.connector_bindings
+                if connector_bindings is None
+                else connector_bindings
+            ),
+            return_url=base.return_url if return_url is None else return_url,
+            timezone=base.timezone if timezone is None else timezone,
+            tools=base.tools if tools is None else tools,
+            interim=base.interim if interim is None else interim,
+            decisions=base.decisions if decisions is None else decisions,
+        )
         row = await _unwrapped(
             create_session.asyncio(
-                client=self._backend.client(), body=self._request(options)
+                client=self._backend.client(), body=self._request(resolved)
             ),
             f"opening a session with {self._agent}",
         )
         return await Session.watching(
-            self._backend, row, options.tools or FunctionRegistry(), options
+            self._backend, row, resolved.tools or FunctionRegistry(), resolved
         )
 
     async def resume(
@@ -584,18 +615,28 @@ class Session:
         unsettled: Iterable[str] = (),
     ):
         self.created = created
-        self.responses = Responses(backend, created.id)
+        self._events: asyncio.Queue[Optional[SessionEvent]] = asyncio.Queue()
+        self._subscribers: WeakSet[asyncio.Queue[SessionEvent | None]] = WeakSet()
+        self._ended = False
+        self.responses = Responses(backend, created.id, subscribe=self._subscribe)
         self.voice = Voice(backend, created.id, started=bool(created.call_id))
 
         self._backend = backend
         self._functions = functions
         self._session_tools = _SessionTools(backend, functions, unsettled)
         self._socket = socket
-        self._events: asyncio.Queue[Optional[SessionEvent]] = asyncio.Queue()
         self._running: dict[str, asyncio.Task] = {}
         self._holds = Holds()
         self._reader = asyncio.create_task(self._watch())
-        self._ended = False
+
+    def _subscribe(self) -> asyncio.Queue[SessionEvent | None]:
+        queue: asyncio.Queue[SessionEvent | None] = asyncio.Queue(maxsize=4096)
+        if self._ended:
+            queue.put_nowait(None)
+        else:
+            self._subscribers.add(queue)
+
+        return queue
 
     @classmethod
     async def watching(
@@ -871,6 +912,12 @@ class Session:
             await self._reader
         self._ended = True
         await self._events.put(None)
+        self._close_subscribers()
+
+    def _close_subscribers(self) -> None:
+        for subscriber in list(self._subscribers):
+            subscriber.put_nowait(None)
+        self._subscribers.clear()
 
     def _stream(self):
         """The Stream client, for the chat and video this conversation is held in.
@@ -916,6 +963,7 @@ class Session:
         finally:
             self._ended = True
             await self._events.put(None)
+            self._close_subscribers()
 
     async def _received(self, frame: dict[str, Any]) -> None:
         kind = str(frame.get("type", ""))
@@ -950,7 +998,21 @@ class Session:
             task.add_done_callback(lambda _: self._running.pop(call_id, None))
             return
 
-        await self._events.put(_event_of(frame))
+        event = _event_of(frame)
+        await self._events.put(event)
+        for subscriber in list(self._subscribers):
+            # Reserve the last slot for termination. A slow reader must not block tools.
+            if subscriber.qsize() == subscriber.maxsize - 1:
+                subscriber.put_nowait(
+                    SessionEvent(kind="error", error="Response event buffer is full")
+                )
+                self._subscribers.discard(subscriber)
+            else:
+                subscriber.put_nowait(event)
+        if kind in {"blocked", "interrupted", "error"} or (
+            kind == "responded" and not event.pending_work
+        ):
+            self._subscribers.clear()
 
     async def _run_tool(self, frame: dict[str, Any]) -> None:
         """Run one of the caller's functions and answer the model with what it said.

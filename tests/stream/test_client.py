@@ -654,6 +654,45 @@ class TestSessions:
         assert body.get("navigating", False) is False
         assert "phone" not in body
 
+    async def test_sessions_create_accepts_keyword_arguments(
+        self, api: stream.Client, router: Router
+    ):
+        session = await api.agent("docs").sessions.create(
+            id="kw-id_1",
+            title="Order 1042",
+            custom={"ticket": "4721"},
+            incognito=True,
+        )
+        await session.close()
+
+        body = router.body("POST", "/v1/agents/sessions")
+        assert body["id"] == "kw-id_1"
+        assert body["title"] == "Order 1042"
+        assert body["custom"] == {"ticket": "4721"}
+        assert body["incognito"] is True
+
+    async def test_sessions_create_kwargs_override_options(
+        self, api: stream.Client, router: Router
+    ):
+        base = stream.SessionOptions(
+            title="Original",
+            custom={"ticket": "1"},
+            incognito=True,
+        )
+        session = await api.agent("docs").sessions.create(
+            base,
+            title="Overridden",
+            incognito=False,
+        )
+        await session.close()
+
+        body = router.body("POST", "/v1/agents/sessions")
+        assert body["title"] == "Overridden"
+        assert body["custom"] == {"ticket": "1"}
+        assert body.get("incognito", False) is False
+        assert base.title == "Original"
+        assert base.incognito is True
+
     async def test_a_session_on_a_phone_number_can_transfer_from_it(
         self, api: stream.Client, router: Router
     ):
@@ -1708,6 +1747,117 @@ class TestResponses:
 
         with pytest.raises(ValueError, match="no id"):
             await responses.rewind("")
+
+    async def test_response_wait_and_text_collect_multi_step_reply(
+        self, api: stream.Client, router: Router
+    ):
+        session = await api.agent("docs").sessions.create()
+        try:
+            response = await session.responses.create("How much is bread?")
+            await router.send({"type": "reasoning_delta", "text": "Checking prices."})
+            await router.send({"type": "response_delta", "text": "Let me check."})
+            await router.send(
+                {
+                    "type": "responded",
+                    "text": "Let me check.",
+                    "pending_work": True,
+                }
+            )
+            await router.send({"type": "tool_started", "tool": "search"})
+            await router.send({"type": "response_delta", "text": "Bread is "})
+            await router.send({"type": "response_delta", "text": "$42."})
+            await router.send(
+                {
+                    "type": "responded",
+                    "text": "Bread is $42.",
+                    "pending_work": False,
+                }
+            )
+
+            final = await response.wait(timeout=2)
+            assert final.text == "Let me check.\nBread is $42."
+            assert final.reasoning == "Checking prices."
+            assert final.blocked is False
+            assert final.interrupted is False
+            assert final.items is response.items
+            # Cached after settling.
+            assert await response.text(timeout=0.1) == "Let me check.\nBread is $42."
+        finally:
+            await session.close()
+
+    async def test_response_text_stream_yields_deltas_and_preserves_session_events(
+        self, api: stream.Client, router: Router
+    ):
+        session = await api.agent("docs").sessions.create()
+        try:
+            response = await session.responses.create("How much is bread?")
+            await router.send({"type": "response_delta", "text": "Bread "})
+            await router.send({"type": "response_delta", "text": "is $42."})
+            await router.send(
+                {"type": "responded", "text": "Bread is $42.", "pending_work": False}
+            )
+
+            chunks = [chunk async for chunk in response.text_stream()]
+            assert chunks == ["Bread ", "is $42."]
+            assert (await response.wait(timeout=0.1)).text == "Bread is $42."
+
+            # session.events() still received the same events.
+            seen = []
+            async for event in session.events():
+                seen.append(event.kind)
+                if event.kind == "responded":
+                    break
+            assert seen == ["response_delta", "response_delta", "responded"]
+        finally:
+            await session.close()
+
+    async def test_response_text_stream_yields_responded_when_no_deltas_sent(
+        self, api: stream.Client, router: Router
+    ):
+        session = await api.agent("docs").sessions.create()
+        try:
+            response = await session.responses.create("Hi")
+            await router.send(
+                {"type": "responded", "text": "Hello!", "pending_work": False}
+            )
+
+            chunks = [chunk async for chunk in response.text_stream()]
+            assert chunks == ["Hello!"]
+            assert await response.text(timeout=0.1) == "Hello!"
+        finally:
+            await session.close()
+
+    async def test_response_blocked_and_error_frames(
+        self, api: stream.Client, router: Router
+    ):
+        session = await api.agent("docs").sessions.create()
+        try:
+            blocked_response = await session.responses.create("Blocked prompt")
+            await router.send({"type": "blocked", "reason": "policy"})
+            final = await blocked_response.wait(timeout=2)
+            assert final.blocked is True
+
+            failed_response = await session.responses.create("Broken prompt")
+            await router.send(
+                {
+                    "type": "error",
+                    "error": "provider unavailable",
+                    "code": "upstream_error",
+                }
+            )
+            with pytest.raises(stream.RouterError, match="provider unavailable"):
+                await failed_response.wait(timeout=2)
+        finally:
+            await session.close()
+
+    async def test_response_wait_without_live_session_raises(
+        self, api: stream.Client, router: Router
+    ):
+        responses = api.agent("docs").sessions.responses("session-1")
+        response = await responses.create("Are you there?")
+
+        with pytest.raises(ValueError, match="live session"):
+            await response.wait()
 
 
 class TestUpdate:
