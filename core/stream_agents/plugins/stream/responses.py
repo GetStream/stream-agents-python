@@ -1,9 +1,20 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
+from dataclasses import dataclass, field
 from http import HTTPStatus
-from typing import Any, AsyncIterator, Awaitable, List, Optional, TypeVar, Union
+from typing import (
+    Any,
+    AsyncIterator,
+    Awaitable,
+    Callable,
+    List,
+    Optional,
+    TypeVar,
+    Union,
+)
 
 from ._backend import Backend
 from ._errors import RouterError
@@ -32,6 +43,50 @@ T = TypeVar("T")
 # over at once.
 ITEM_PAGE = 200
 ITEM_CEILING = 1000
+
+
+@dataclass
+class Participant:
+    """Somebody on the call, as the backend reports them."""
+
+    id: str = ""
+    user_id: str = ""
+    name: str = ""
+
+
+@dataclass
+class SessionEvent:
+    """One thing the conversation did.
+
+    ``kind`` is the backend's own name for it: joined, hearing, heard, decision, responding,
+    response_delta, responded, blocked, spoke, turn, delegated, task_settled, task_cancelled,
+    tool_started, tool_ran, transferred, pressed, looked_up, backchannel, interrupted,
+    overlap_decided, conversation_compacted, error and left. The fields below are filled from
+    whichever of those carry them, and ``frame`` is the whole thing for anything they do not
+    cover.
+    """
+
+    kind: str = ""
+    text: str = ""
+    participant: Optional[Participant] = None
+    interrupted: bool = False
+    pending_work: bool = False
+    error: str = ""
+    frame: dict[str, Any] = field(default_factory=dict)
+
+
+EventSubscriber = Callable[[], asyncio.Queue[SessionEvent | None]]
+
+
+@dataclass
+class FinalResponse:
+    """The settled result of one turn after the agent finishes answering."""
+
+    text: str = ""
+    reasoning: str = ""
+    blocked: bool = False
+    interrupted: bool = False
+    items: Optional["Items"] = None
 
 
 class Items:
@@ -86,18 +141,30 @@ class Items:
 
 
 class AgentResponse:
-    """One turn, and a way to read what it was made of.
+    """One turn, and a way to wait for or stream the answer as it arrives.
 
     ``Responses.create`` returns as soon as the agent has started answering rather than when
     it has finished, because a model takes seconds and a request that waited them out would
-    time out on anything worth asking. So this is a handle on an answer in progress:
-    ``items`` reads what has been written down so far, and ``session.events()`` is what
-    watches it arrive.
+    time out on anything worth asking. On a live ``Session``, use ``await response.text()``
+    or ``await response.wait()`` to wait for the full reply, ``response.text_stream()`` to
+    stream text deltas, or ``response.events()`` to inspect every event for the turn.
+    ``items`` reads what has been written down in the backend.
     """
 
-    def __init__(self, backend: Backend, created: ResponseRow):
+    def __init__(
+        self,
+        backend: Backend,
+        created: ResponseRow,
+        events: Optional[asyncio.Queue[Optional[SessionEvent]]] = None,
+    ):
         self.created = created
         self.items = Items(backend, created.session_id, created.id)
+        self._events = events
+        self._final: Optional[FinalResponse] = None
+        self._error: Optional[RouterError] = None
+        self._completed_turns: list[str] = []
+        self._current_deltas: list[str] = []
+        self._reasoning_parts: list[str] = []
 
     @property
     def id(self) -> str:
@@ -108,6 +175,124 @@ class AgentResponse:
     def status(self) -> str:
         return str(self.created.status)
 
+    def _finish(
+        self, *, blocked: bool = False, interrupted: bool = False
+    ) -> FinalResponse:
+        if self._final is not None:
+            return self._final
+        if self._current_deltas:
+            self._completed_turns.append("".join(self._current_deltas))
+            self._current_deltas = []
+        self._final = FinalResponse(
+            text="\n".join(part for part in self._completed_turns if part),
+            reasoning="".join(self._reasoning_parts),
+            blocked=blocked,
+            interrupted=interrupted,
+            items=self.items,
+        )
+        return self._final
+
+    async def events(self) -> AsyncIterator[SessionEvent]:
+        """Yield session events for this turn until the agent finishes answering.
+
+        Keeps reading across intermediate tool or skill turns while ``pending_work`` is
+        true, and stops on the final ``responded``, ``blocked``, or ``interrupted`` frame.
+        Raises ``RouterError`` if the router emits an ``error`` frame.
+        """
+        if self._error is not None:
+            raise self._error
+        if self._final is not None:
+            return
+        if self._events is None:
+            raise ValueError(
+                "cannot stream events for a response without a live session; open or "
+                "resume a Session, or read response.items instead"
+            )
+
+        while True:
+            event = await self._events.get()
+            if event is None:
+                self._finish(interrupted=True)
+                return
+
+            if event.kind == "response_delta":
+                if event.frame.get("replace"):
+                    self._current_deltas = [event.text] if event.text else []
+                elif event.text:
+                    self._current_deltas.append(event.text)
+                yield event
+                continue
+
+            if event.kind == "reasoning_delta":
+                if event.text:
+                    self._reasoning_parts.append(event.text)
+                yield event
+                continue
+
+            if event.kind == "responded":
+                turn_text = event.text or "".join(self._current_deltas)
+                if turn_text:
+                    self._completed_turns.append(turn_text)
+                self._current_deltas = []
+                if not event.pending_work:
+                    self._finish(interrupted=event.interrupted)
+            elif event.kind == "blocked":
+                self._finish(blocked=True)
+            elif event.kind == "interrupted":
+                self._finish(interrupted=True)
+            elif event.kind == "error":
+                self._error = RouterError(
+                    event.error or "the router reported an error",
+                    type=str(event.frame.get("error_type", "")),
+                    code=str(event.frame.get("code", "")),
+                    doc_url=str(event.frame.get("doc_url", "")),
+                )
+                raise self._error
+
+            yield event
+            if self._final is not None:
+                return
+
+    async def text_stream(self) -> AsyncIterator[str]:
+        """Yield text chunks as the agent writes them, ending when the turn settles.
+
+        If a sub-turn finishes with ``responded`` without having sent ``response_delta``
+        frames, yields the authoritative ``responded`` text once so callers always see it.
+        """
+        subturn_yielded = False
+        async for event in self.events():
+            if event.kind == "response_delta" and event.text:
+                subturn_yielded = True
+                yield event.text
+            elif event.kind == "responded":
+                if not subturn_yielded and event.text:
+                    yield event.text
+                subturn_yielded = False
+
+    async def wait(self, timeout: Optional[float] = None) -> FinalResponse:
+        """Wait for the turn to finish and return its settled ``FinalResponse``.
+
+        Safe to call after iterating ``text_stream()`` or ``events()``: once settled, the
+        cached result is returned immediately.
+        """
+        if self._error is not None:
+            raise self._error
+        if self._final is not None:
+            return self._final
+
+        async def _drain() -> FinalResponse:
+            async for _ in self.events():
+                pass
+            return self._finish()
+
+        if timeout is not None:
+            return await asyncio.wait_for(_drain(), timeout=timeout)
+        return await _drain()
+
+    async def text(self, timeout: Optional[float] = None) -> str:
+        """Wait for the turn to finish and return its full response text."""
+        return (await self.wait(timeout=timeout)).text
+
 
 class Responses:
     """A session's turns.
@@ -117,9 +302,15 @@ class Responses:
     next question. A single turn's items come off the handle ``create`` returns.
     """
 
-    def __init__(self, backend: Backend, session_id: str):
+    def __init__(
+        self,
+        backend: Backend,
+        session_id: str,
+        subscribe: Optional[EventSubscriber] = None,
+    ):
         self._backend = backend
         self._session_id = session_id
+        self._subscribe = subscribe
         self.items = Items(backend, session_id)
 
     async def create(
@@ -127,7 +318,7 @@ class Responses:
         text: str,
         images: Optional[list[ImageSource]] = None,
     ) -> AgentResponse:
-        """Ask the agent something and name the turn it answers as.
+        """Ask the agent something and return a handle to wait for or stream the reply.
 
         An incognito session records nothing, so the turn it hands back has no id: there is
         nothing to read back afterwards, which is what incognito means. A text-only question
@@ -137,7 +328,11 @@ class Responses:
             text: The question.
             images: Pictures to ask about alongside it.
         """
-        return await _create_response(self._backend, self._session_id, text, images)
+        # The first socket event can arrive before the HTTP request returns.
+        events = self._subscribe() if self._subscribe is not None else None
+        return await _create_response(
+            self._backend, self._session_id, text, images, events=events
+        )
 
     async def list(
         self, limit: Optional[int] = None, cursor: Optional[str] = None
@@ -192,6 +387,7 @@ async def _create_response(
     text: str,
     images: Optional[list[ImageSource]] = None,
     request_id: str = "",
+    events: Optional[asyncio.Queue[Optional[SessionEvent]]] = None,
 ) -> AgentResponse:
     """Create a response under `request_id`, or a fresh one when the question is text only.
 
@@ -212,7 +408,7 @@ async def _create_response(
         create_response.asyncio(session_id, client=backend.client(), body=request),
         f"asking {session_id}",
     )
-    return AgentResponse(backend, created)
+    return AgentResponse(backend, created, events=events)
 
 
 async def _asked(call: Awaitable[T], what: str) -> T:

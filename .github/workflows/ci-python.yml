@@ -3,8 +3,8 @@ name: CI (Python)
 # generated from the spec, so both are among the paths.
 # Feature branches run through pull_request; a push of the same commit would be a second,
 # uncancellable copy of every job. A push to main runs it on the same paths as a pull request.
-# A pull request that changes none of them never starts this workflow, so its check must not
-# be made required: it would wait forever on such a pull request.
+# Every pull request starts this workflow, so its `ci` check can be required: the `changes` job
+# skips lint and tests when the pull request changes none of the paths, and `ci` passes then.
 on:
   push:
     branches: [ "main" ]
@@ -29,22 +29,6 @@ on:
     # A draft runs nothing: CI starts when the pull request is marked ready (ready_for_review)
     # and runs on every push after that. The default types leave out ready_for_review.
     types: [ opened, synchronize, reopened, ready_for_review ]
-    paths:
-      - '**/*.py'
-      - '**/pyproject.toml'
-      - 'uv.lock'
-      - 'pytest.ini'
-      - 'core/**'
-      - 'plugins/**'
-      - 'tests/**'
-      - 'api/openapi.yaml'
-      - '.github/workflows/run_tests.yml'
-      - '.github/actions/python-uv-setup/**'
-      - '.github/workflows/ci-python.yml'
-      - '!**/*.md'
-      # The example tests/stream/test_folder.py loads, instructions.md included, so it
-      # must stay after the *.md exclusion.
-      - 'examples/**'
 
 permissions:
   contents: read
@@ -56,9 +40,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Matches the pull request's files against the push paths above; keep the two lists the same.
+  # As in a paths filter, the last pattern that matches wins, so a file in examples/ counts even
+  # when it is a .md file.
+  changes:
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
+    runs-on: { group: github-public-amd64 }
+    outputs:
+      python: ${{ steps.files.outputs.python }}
+    steps:
+      - name: Find whether the pull request changes a CI path
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          python=false
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          while IFS= read -r f; do
+            case "$f" in
+              examples/*) python=true ;;
+              *.md) ;;
+              *.py | pyproject.toml | */pyproject.toml | uv.lock | pytest.ini | core/* | plugins/* | tests/* | \
+                api/openapi.yaml | .github/workflows/run_tests.yml | .github/actions/python-uv-setup/* | \
+                .github/workflows/ci-python.yml) python=true ;;
+            esac
+          done <<< "$files"
+          echo "python=$python" >> "$GITHUB_OUTPUT"
+
   # No secrets: unit tests reach no provider, and a pull request's code runs here.
+  # A push to main has no `changes` job: the push paths already decided that this run starts.
   unit:
-    if: github.event.pull_request.draft != true
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.python == 'true') }}
     uses: ./.github/workflows/run_tests.yml
     with:
       marker: 'not integration'
+
+  # The check that main requires. Skipped lint and tests pass it; failed or cancelled ones fail it.
+  ci:
+    needs: [ changes, unit ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when lint or tests failed or were cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
