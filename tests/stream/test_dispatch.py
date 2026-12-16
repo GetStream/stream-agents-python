@@ -11,8 +11,8 @@ from aiohttp.test_utils import TestServer
 from stream_agents.core import Agent
 from stream_agents.core.llm import ImageContent
 from stream_agents.core.messaging import InboundMessage
-from stream_agents.core.telephony import InboundCall
 from stream_agents.plugins import stream
+from stream_agents.plugins.stream import InboundCall
 
 SETTLE = 2.0
 
@@ -50,6 +50,8 @@ class Router:
         # the way a router pod being replaced ends it, or "going_away" with one.
         self.connections = 0
         self.drops: list[str] = []
+        # transferred is the body of the last transfer request.
+        self.transferred: Optional[dict[str, Any]] = None
         self._socket: Optional[web.WebSocketResponse] = None
         self._connected = asyncio.Event()
         self._closing = False
@@ -62,6 +64,7 @@ class Router:
         app.router.add_get("/v1/agents/sessions/{id}/events", self._session_events)
         app.router.add_post("/v1/agents/sessions/{id}/responses", self._respond)
         app.router.add_post("/v1/agents/sessions/{id}/stop", self._close)
+        app.router.add_post("/v1/phone/calls/transfer", self._transfer)
         return app
 
     async def hand_over(self, frame: dict[str, Any]) -> None:
@@ -130,6 +133,18 @@ class Router:
 
     async def _close(self, _: web.Request) -> web.Response:
         return web.Response(status=204)
+
+    async def _transfer(self, request: web.Request) -> web.Response:
+        self.transferred = await request.json()
+        return web.json_response(
+            status=202,
+            data={
+                "vendor_call_id": "CA456",
+                "status": "queued",
+                "vendor": "twilio",
+                "session_id": self.transferred["session_id"],
+            },
+        )
 
     async def _respond(self, request: web.Request) -> web.Response:
         session_id = request.match_info["id"]
@@ -296,6 +311,20 @@ class TestDispatch:
         assert call.custom == {"line": "support"}
         assert call.at is not None
         assert call.at.year == 2026
+
+    async def test_an_arriving_call_can_be_transferred(
+        self, router: Router, waiting: stream.Dispatch, answered: asyncio.Queue
+    ):
+        await router.hand_over(CALL)
+        call = await asyncio.wait_for(answered.get(), SETTLE)
+
+        await call.transfer(from_=call.called_number, to="+14155550000")
+
+        assert router.transferred == {
+            "from": "+15125551234",
+            "to": "+14155550000",
+            "session_id": "session-1",
+        }
 
     async def test_a_call_that_was_handled_is_reported_done(
         self, router: Router, waiting: stream.Dispatch, answered: asyncio.Queue

@@ -313,7 +313,7 @@ class TestAccelerated:
 
         assert created["phone"] == {"number": "+15125550100"}
 
-    async def test_placing_a_call_sends_the_number_and_the_vendor_call_id(
+    async def test_an_outbound_call_sends_the_number_and_the_vendor_call_id(
         self, router: Router, llm: stream.Accelerated
     ):
         created = await self._created_for(

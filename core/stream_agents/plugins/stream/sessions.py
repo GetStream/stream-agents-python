@@ -104,8 +104,9 @@ class SessionOptions:
         start_voice: Have the agent join the session's own call, ``agent:<session id>``, as
             soon as it opens. False holds the conversation in writing, and
             ``Session.voice`` starts it later.
-        navigating: The agent is about to place a phone call into this session, so it lets
-            recordings finish, answers phone menus and waits for the person to speak first.
+        navigating: Set it when the agent makes an outbound phone call into this session.
+            The agent then lets recordings finish, answers phone menus, and waits for the
+            person to speak first.
         phone: The number the session acts from, one of your own. Set it and the agent can
             transfer the caller to a person, who sees this number calling.
         history: The conversation so far, oldest first, for a backend that keeps its own

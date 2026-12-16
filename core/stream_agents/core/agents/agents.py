@@ -60,7 +60,7 @@ from ..processors.base_processor import (
 from ..processors.observations import ObservationBuffer
 from ..profiling import Profiler
 from ..stt.stt import STT
-from ..telephony import InboundCall, OutboundCall, PlacedCall, Telephony
+from ..phone import InboundCall, OutboundCall, Phone
 from ..tts.tts import TTS
 from ..turn_detection import TurnDetector
 from ..utils.audio_filter import AudioFilter, FirstSpeakerWinsFilter
@@ -244,8 +244,8 @@ class Agent:
         memory_filter: Optional[dict[str, str]] = None,
         # The zone the agent's calls are in unless a call names its own
         timezone: str = "",
-        # Where outbound calls are placed, for agents that ring people
-        phone: Optional[Telephony] = None,
+        # The phone provider that makes outbound calls. `outbound_call` requires it.
+        phone: Optional[Phone] = None,
         # A stored agent config on the acceleration backend. Fills in edge, llm,
         # agent_user and phone when they are not passed.
         config: str = "",
@@ -784,28 +784,33 @@ class Agent:
         """
         Join the given call.
 
-        The agent can join the call only once.
-        Once the call is ended, the agent closes itself.
+        The agent can join a call only once. When the call ends, the agent closes itself.
 
-        An arriving phone call (`InboundCall`) is joined immediately; wait for the
-        caller with `call.wait_for_phone_participant()` before greeting them.
+        For an `InboundCall`, the agent joins immediately and doesn't wait for the
+        caller. Call `agent.wait_for_participant()` before the agent greets the caller.
 
         Args:
-            call: the call to join, an inbound call to attach to, or the id of an `agent`
-                 call to create and then join. A call of some other type is joined by
-                 naming the type here and the id in `call_id`.
-            call_id: what the call is called, when `call` is a call type.
-            participant_wait_timeout: timeout in seconds to wait for other participants to join before proceeding.
-                 If `0`, do not wait at all. If `None`, wait forever.
-                 Default - `10.0`, or `0` for an inbound call.
-            wait_for_end: Whether leaving the block waits for the call to end, the way
-                 ending it with `finish()` does. `False` hangs up as soon as the body
-                 is done.
-            timezone: The IANA zone of the person on this call, when the app knows it,
-                 over the agent's own `timezone`. Empty uses the agent's.
+            call: The call to join. It can be one of these:
 
-        Returns:
-
+                - `Call`: a video or audio call in your app, which people join from a
+                  browser or a mobile app.
+                - `InboundCall`: an incoming phone call. A person dialed a phone number,
+                  and the agent answers the call.
+                - `str`: the ID of an `agent` call. The agent creates this call and then
+                  joins it. To join a call of another type, pass the type here and the
+                  ID in `call_id`.
+            call_id: The ID of the call, when `call` is a call type.
+            participant_wait_timeout: How long to wait for another participant to join,
+                in seconds, before the body of the block runs. If `0`, the agent doesn't
+                wait. If `None`, it waits without a limit. Defaults to `10.0`, or to `0`
+                for an inbound call.
+            wait_for_end: If True, leaving the block waits until the call ends, the same
+                as ending it with `finish()`. If False, the agent hangs up as soon as the
+                body of the block is done.
+            timezone: The IANA time zone of the person on the call, for example
+                "America/Denver", if the app knows it. It overrides the agent's
+                `timezone` for this call. If empty, the agent's `timezone` is used. Only
+                a remote pipeline, such as `Agent(config=...)`, supports it.
         """
         async with self._join(
             call,
@@ -845,7 +850,6 @@ class Agent:
             inbound = call
             phone = RemotePhone(number=inbound.called_number)
             call = await self.create_call(inbound.call_type or "agent", inbound.call_id)
-            inbound._joined = self
             if participant_wait_timeout == 10.0:
                 participant_wait_timeout = 0.0
 
@@ -987,11 +991,12 @@ class Agent:
         custom: Optional[dict[str, str]] = None,
         wait_for_end: bool = True,
         timezone: str = "",
-    ) -> AsyncIterator[PlacedCall]:
-        """Ring somebody and join the call their answer lands in.
+    ) -> AsyncIterator[OutboundCall]:
+        """Make an outbound phone call and join the Stream call that receives its audio.
 
-        The call is created and the agent is in it before the phone starts ringing, so
-        there is nobody on the other end talking to silence.
+        The method creates the Stream call and joins it before the phone provider starts
+        to ring the number. When the person answers, the agent is already in the call
+        and hears them from the first word.
 
         Example:
             ```python
@@ -1000,44 +1005,58 @@ class Agent:
             ```
 
         Args:
-            from_: One of your own numbers, which is what the person sees.
-            to: Who to call.
-            call_type: The call type the conversation happens on.
-            call_id: The call to hold it on. Empty names a fresh one.
-            ring_timeout: How long to ring before giving up, in seconds. None leaves the
-                vendor's default, which is long enough to reach voicemail.
-            initial_digits: Pressed once the person answers, e.g. "ww1234#".
-            headers: Custom SIP headers carried to the person's leg.
-            custom: Fields put on the call, where the agent in it can read them.
-            wait_for_end: Whether leaving the block waits for the call to end.
-            timezone: The IANA zone of the person being rung, when the app knows it, over the
-                agent's own `timezone`. Empty uses the agent's.
+            from_: The phone number to call from, in E.164 format. It must be a number
+                that the customer owns. The person sees it as the caller ID.
+            to: The phone number to call, in E.164 format.
+            call_type: The type of the Stream call. Only "agent" is supported, because
+                the router routes the audio into the `agent` call of the session.
+            call_id: The ID of the Stream call to create, which is also the session ID.
+                If empty, a random UUID is used.
+            ring_timeout: How long the phone rings before the call stops, in seconds. If
+                None, the phone provider's default applies, which is long enough to
+                reach voicemail.
+            initial_digits: DTMF digits to send after the person answers, for example
+                "ww1234#" to reach an extension behind a phone menu.
+            headers: Custom SIP headers to send with the call. Not every phone provider
+                supports them, and a provider that doesn't rejects the call.
+            custom: Custom key-value data to attach to the call. The agent in the call
+                can read it.
+            wait_for_end: If True, leaving the block waits until the call ends. If False,
+                the agent hangs up as soon as the body of the block is done.
+            timezone: The IANA time zone of the person being called, for example
+                "America/Denver", if the app knows it. It overrides the agent's
+                `timezone` for this call. If empty, the agent's `timezone` is used. Only
+                a remote pipeline, such as `Agent(config=...)`, supports it.
 
         Yields:
-            What was placed, whose `vendor_call_id` names the ringing leg.
+            The outbound call. Its `vendor_call_id` is the ID of the call at the phone
+                provider.
 
         Raises:
-            ValueError: If the agent was built without a `phone`.
+            ValueError: If the agent was created without a `phone`, or if `call_type` is
+                set to a type other than "agent".
         """
         _remote_only(self.llm, timezone)
         if self.phone is None:
             raise ValueError(
-                "placing a call needs somewhere to place it; pass phone= to Agent, "
+                "an outbound call needs a phone to make it; pass phone= to Agent, "
                 "e.g. Agent(phone=stream.Phone())"
+            )
+        if call_type not in ("", "agent"):
+            raise ValueError(
+                "the router routes the answer into the agent call of the session; "
+                f"it cannot route the answer into a {call_type} call"
             )
 
         call = await self.create_call(call_type, call_id or str(uuid4()))
-        placed = await self.phone.place(
-            OutboundCall(
-                from_=from_,
-                to=to,
-                call_id=call.id,
-                call_type=call_type,
-                ring_timeout=ring_timeout,
-                initial_digits=initial_digits,
-                headers=headers or {},
-                custom=custom or {},
-            )
+        phone_call = await self.phone.calls.create(
+            from_=from_,
+            to=to,
+            session_id=call.id,
+            ring_timeout=ring_timeout,
+            initial_digits=initial_digits,
+            headers=headers,
+            custom=custom,
         )
         self.logger.info("ringing %s from %s, call %s", to, from_, call.id)
 
@@ -1049,12 +1068,12 @@ class Agent:
             wait_for_end=wait_for_end,
             phone=RemotePhone(
                 number=from_,
-                vendor_call_id=placed.vendor_call_id,
+                vendor_call_id=phone_call.vendor_call_id,
                 ring_timeout=ring_timeout,
             ),
             timezone=timezone,
         ):
-            yield placed
+            yield phone_call
 
     @asynccontextmanager
     async def answer(
@@ -2263,8 +2282,8 @@ def _accelerated_defaults(
     edge: Optional[EdgeTransport],
     llm: Optional[LLM | AudioLLM | VideoLLM],
     agent_user: Optional[User],
-    phone: Optional[Telephony],
-) -> tuple[EdgeTransport, LLM | AudioLLM | VideoLLM, User, Optional[Telephony]]:
+    phone: Optional[Phone],
+) -> tuple[EdgeTransport, LLM | AudioLLM | VideoLLM, User, Optional[Phone]]:
     """Fill in the acceleration plugins when an agent is built from a stored config."""
     try:
         import stream_agents.plugins.getstream as getstream
