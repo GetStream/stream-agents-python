@@ -297,8 +297,9 @@ class Agent:
                 the hour in it, so a time a caller gives is theirs. Empty leaves it to the
                 backend, which knows a returning user's zone. Only for a pipeline that
                 runs remotely.
-            phone: Where `outbound_call` places calls, e.g. `stream.Phone()`. Without one
-                the agent can be joined to calls but cannot ring anybody.
+            phone: The phone provider that `outbound_call` uses to make calls, for
+                example `stream.Phone()`. Without it, the agent can join calls but cannot
+                make outbound calls.
             config: The name of a stored agent config. When set, the Go backend handles
                 LLM routing, and `edge`, `llm`, `agent_user` and `phone` default to the
                 acceleration plugins.

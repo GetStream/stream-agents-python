@@ -67,8 +67,14 @@ class BaseCall:
             RuntimeError: If the router rejects the transfer. The message contains the
                 reason that the router gives. If the router reports that the phone
                 provider did not confirm the transfer, the person can still get the
-                call, so don't transfer again at once.
+                call, so don't transfer again at once. Also raised if the call has no
+                session.
         """
+        if not self.session_id:
+            raise RuntimeError(
+                "the call has no session to transfer into; attach the number again "
+                "to get a session for its calls"
+            )
         response = await transfer_phone_call.asyncio(
             client=self._backend.client(),
             body=TransferCallRequest(from_=from_, to=to, session_id=self.session_id),
@@ -115,7 +121,7 @@ class OutboundCall(BaseCall, core_phone.OutboundCall):
 
 @dataclass(kw_only=True)
 class InboundCall(BaseCall, core_phone.InboundCall):
-    """An inbound phone call that the Stream router sent to `Dispatch`."""
+    """An incoming phone call on the Stream router."""
 
     _backend: Backend = field(repr=False, compare=False)
 
@@ -385,9 +391,10 @@ class Phone:
         return attached
 
     async def detach(self, e164: str) -> None:
-        """Stop a number taking calls, keeping it: it is still charged and still places calls.
+        """Stop a number from receiving calls, but keep it.
 
-        Attach turns calls back on.
+        The number is still charged, and outbound calls can still be made from it. Call
+        `attach` to receive calls on it again.
 
         Args:
             e164: The number to detach.

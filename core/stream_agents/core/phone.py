@@ -1,8 +1,7 @@
-"""Abstract phone call classes that `Agent` uses to make, answer and transfer calls.
+"""Abstract phone call classes for making, answering and transferring calls.
 
 The implementations live in plugins, such as the bundled `stream` plugin, because the
-phone API belongs to the acceleration backend and not to the core. `Agent` depends only
-on these classes, so the core does not import any plugin.
+phone API belongs to the acceleration backend and not to the core.
 """
 
 from abc import ABC, abstractmethod

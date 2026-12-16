@@ -298,6 +298,16 @@ class TestPhone:
         assert router.transferred is not None
         assert router.transferred["session_id"] == "session-1"
 
+    async def test_a_call_without_a_session_is_not_sent_to_the_router(
+        self, router: Router, phone: stream.Phone
+    ):
+        arriving = stream.InboundCall(call_id="phone-1", _backend=phone.backend)
+
+        with pytest.raises(RuntimeError, match="attach the number again"):
+            await arriving.transfer(from_="+17195550000", to="+14155550000")
+
+        assert router.transferred is None
+
     async def test_a_refused_transfer_says_why(
         self, router: Router, phone: stream.Phone
     ):
