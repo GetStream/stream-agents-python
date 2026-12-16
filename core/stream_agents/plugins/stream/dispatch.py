@@ -15,7 +15,6 @@ import aiohttp
 from stream_agents.core.agents import Agent
 from stream_agents.core.llm import FunctionRegistry, ImageContent
 from stream_agents.core.messaging import InboundMessage
-from stream_agents.core.telephony import InboundCall
 from stream_agents.core.utils.utils import await_or_run
 
 from ._backend import Backend
@@ -28,6 +27,7 @@ from ._tool_line import (
     run_with_tool_call_context,
 )
 from ._generated.models import ImageSource
+from .phone import InboundCall
 from .responses import RouterError, _create_response
 from .sessions import _tools
 
@@ -442,7 +442,9 @@ class Dispatch:
 
             kind = frame.get("type")
             if kind == "call":
-                await self._answer(str(frame.get("work_id", "")), _call_of(frame))
+                await self._answer(
+                    str(frame.get("work_id", "")), _call_of(frame, self.backend)
+                )
             elif kind == "message":
                 await self._reply(str(frame.get("work_id", "")), _message_of(frame))
             elif kind == "ready":
@@ -824,7 +826,7 @@ def _hosted_key(frame: dict[str, Any]) -> str:
     return f"{frame.get('session_id', '')}/{frame.get('id', '')}"
 
 
-def _call_of(frame: dict[str, object]) -> InboundCall:
+def _call_of(frame: dict[str, object], backend: Backend) -> InboundCall:
     """Read a call frame off the wire."""
     at = frame.get("at")
     return InboundCall(
@@ -835,6 +837,7 @@ def _call_of(frame: dict[str, object]) -> InboundCall:
         caller_number=str(frame.get("caller_number", "")),
         custom=_custom_of(frame),
         at=_time_of(at) if isinstance(at, str) else None,
+        _backend=backend,
     )
 
 

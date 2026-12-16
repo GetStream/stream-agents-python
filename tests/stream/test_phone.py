@@ -4,19 +4,18 @@ from typing import Any, AsyncIterator, Optional
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
-from stream_agents.core.telephony import OutboundCall
 from stream_agents.plugins import stream
 
 
 class Router:
-    """A stand-in for the acceleration router, serving the call it is asked to place.
+    """A stand-in for the acceleration router that stores the body of each phone request.
 
     It is a real server rather than a stub object, so what the plugin sends is what a
     router would receive.
     """
 
     def __init__(self):
-        self.placed: Optional[dict[str, Any]] = None
+        self.call_request: Optional[dict[str, Any]] = None
         self.transferred: Optional[dict[str, Any]] = None
         self.searched: Optional[dict[str, Any]] = None
         self.bought: Optional[dict[str, Any]] = None
@@ -39,7 +38,7 @@ class Router:
         return app
 
     async def _place(self, request: web.Request) -> web.Response:
-        self.placed = await request.json()
+        self.call_request = await request.json()
         if self.refuse:
             return web.json_response(
                 status=400,
@@ -58,7 +57,7 @@ class Router:
                 "vendor_call_id": "CA123",
                 "status": "queued",
                 "vendor": "twilio",
-                "session_id": self.placed.get("session_id", "session-made-up"),
+                "session_id": self.call_request.get("session_id", "session-made-up"),
             },
         )
 
@@ -78,12 +77,7 @@ class Router:
             )
         return web.json_response(
             status=202,
-            data={
-                "vendor_call_id": "CA456",
-                "status": "queued",
-                "vendor": "twilio",
-                "session_id": self.transferred["session_id"],
-            },
+            data={"vendor_call_id": "CA456", "status": "queued"},
         )
 
     async def _search(self, request: web.Request) -> web.Response:
@@ -218,100 +212,119 @@ class TestPhone:
     async def test_every_term_of_the_call_reaches_the_router(
         self, router: Router, phone: stream.Phone
     ):
-        await phone.place(
-            OutboundCall(
-                from_="+17195551234",
-                to="+13035559876",
-                call_id="support-line",
-                ring_timeout=20.0,
-                initial_digits="ww1234#",
-                headers={"X-Ticket": "42"},
-                custom={"reason": "callback"},
-            )
+        await phone.calls.create(
+            from_="+17195551234",
+            to="+13035559876",
+            session_id="support-line",
+            ring_timeout=20.0,
+            initial_digits="ww1234#",
+            headers={"X-Ticket": "42"},
+            custom={"reason": "callback"},
         )
 
-        assert router.placed is not None
-        assert router.placed["from"] == "+17195551234"
-        assert router.placed["to"] == "+13035559876"
-        assert router.placed["session_id"] == "support-line"
-        assert router.placed["ring_timeout_seconds"] == 20
-        assert router.placed["initial_digits"] == "ww1234#"
-        assert router.placed["headers"] == {"X-Ticket": "42"}
-        assert router.placed["custom"] == {"reason": "callback"}
+        assert router.call_request is not None
+        assert router.call_request["from"] == "+17195551234"
+        assert router.call_request["to"] == "+13035559876"
+        assert router.call_request["session_id"] == "support-line"
+        assert router.call_request["ring_timeout_seconds"] == 20
+        assert router.call_request["initial_digits"] == "ww1234#"
+        assert router.call_request["headers"] == {"X-Ticket": "42"}
+        assert router.call_request["custom"] == {"reason": "callback"}
 
     async def test_a_call_with_no_terms_asks_for_none_of_them(
         self, router: Router, phone: stream.Phone
     ):
         # Sending a zero ring timeout would ask every vendor to give up immediately.
-        await phone.place(OutboundCall(from_="+17195551234", to="+13035559876"))
+        await phone.calls.create(from_="+17195551234", to="+13035559876")
 
-        assert router.placed is not None
-        assert set(router.placed) == {"from", "to"}
-
-    async def test_a_call_on_another_call_type_is_refused(
-        self, router: Router, phone: stream.Phone
-    ):
-        # A placed call lands in its session's own call, agent:<session id>.
-        with pytest.raises(ValueError, match="livestream"):
-            await phone.place(
-                OutboundCall(
-                    from_="+17195551234", to="+13035559876", call_type="livestream"
-                )
-            )
-        assert router.placed is None
+        assert router.call_request is not None
+        assert set(router.call_request) == {"from", "to"}
 
     async def test_what_comes_back_names_the_call_the_agent_has_to_join(
         self, router: Router, phone: stream.Phone
     ):
-        placed = await phone.place(
-            OutboundCall(
-                from_="+17195551234", to="+13035559876", call_id="support-line"
-            )
+        phone_call = await phone.calls.create(
+            from_="+17195551234", to="+13035559876", session_id="support-line"
         )
 
-        assert placed.vendor_call_id == "CA123"
-        assert placed.status == "queued"
-        assert placed.vendor == "twilio"
-        assert placed.call_id == "support-line"
-        assert placed.call_type == "agent"
+        assert phone_call.vendor_call_id == "CA123"
+        assert phone_call.status == "queued"
+        assert phone_call.vendor == "twilio"
+        assert phone_call.session_id == "support-line"
+        assert phone_call.call_id == "support-line"
+        assert phone_call.call_type == "agent"
+        assert phone_call.from_ == "+17195551234"
+        assert phone_call.to == "+13035559876"
 
     async def test_a_refused_call_says_why(self, router: Router, phone: stream.Phone):
         # A vendor that cannot express one of the terms refuses the call, and the reason
         # is the only way a caller learns which term it was.
-        router.refuse = "phone: bird cannot place a call with ring_timeout"
+        router.refuse = "phone: bird cannot make a call with ring_timeout"
 
         with pytest.raises(RuntimeError, match="ring_timeout"):
-            await phone.place(
-                OutboundCall(from_="+17195551234", to="+13035559876", ring_timeout=20.0)
+            await phone.calls.create(
+                from_="+17195551234", to="+13035559876", ring_timeout=20.0
             )
 
-    async def test_transfer_reaches_the_router(
+    async def test_a_transfer_rings_the_human_into_the_same_session(
         self, router: Router, phone: stream.Phone
     ):
-        placed = await phone.transfer(
+        phone_call = await phone.calls.create(
             from_="+17195551234", to="+13035559876", session_id="session-1"
         )
 
+        human = await phone_call.transfer(from_="+17195550000", to="+14155550000")
+
         assert router.transferred == {
-            "from": "+17195551234",
-            "to": "+13035559876",
+            "from": "+17195550000",
+            "to": "+14155550000",
             "session_id": "session-1",
         }
-        assert placed.vendor_call_id == "CA456"
-        assert placed.status == "queued"
-        assert placed.vendor == "twilio"
-        assert placed.call_id == "session-1"
-        assert placed.call_type == "agent"
+        assert human.vendor_call_id == "CA456"
+        assert human.from_ == "+17195550000"
+        assert human.to == "+14155550000"
+        assert human.call_id == "session-1"
+
+    async def test_a_transferred_call_can_be_transferred_again(
+        self, router: Router, phone: stream.Phone
+    ):
+        phone_call = await phone.calls.create(
+            from_="+17195551234", to="+13035559876", session_id="session-1"
+        )
+        human = await phone_call.transfer(from_="+17195550000", to="+14155550000")
+
+        await human.transfer(from_="+17195550000", to="+16505550000")
+
+        assert router.transferred is not None
+        assert router.transferred["session_id"] == "session-1"
+
+    async def test_a_call_without_a_session_is_not_sent_to_the_router(
+        self, router: Router, phone: stream.Phone
+    ):
+        arriving = stream.InboundCall(call_id="phone-1", _backend=phone.backend)
+
+        with pytest.raises(RuntimeError, match="attach the number again"):
+            await arriving.transfer(from_="+17195550000", to="+14155550000")
+
+        assert router.transferred is None
 
     async def test_a_refused_transfer_says_why(
         self, router: Router, phone: stream.Phone
     ):
+        phone_call = await phone.calls.create(
+            from_="+17195551234", to="+13035559876", session_id="session-1"
+        )
         router.refuse = "phone: bird cannot transfer a call"
 
         with pytest.raises(RuntimeError, match="cannot transfer"):
-            await phone.transfer(
-                from_="+17195551234", to="+13035559876", session_id="session-1"
-            )
+            await phone_call.transfer(from_="+17195551234", to="+14155550000")
+
+    async def test_a_client_makes_calls_on_its_own_router(self, router: Router):
+        client = stream.Client(url=router.url, customer_id="acme")
+
+        await client.phone.calls.create(from_="+17195551234", to="+13035559876")
+
+        assert router.call_request == {"from": "+17195551234", "to": "+13035559876"}
 
     async def test_search_returns_both_offered_and_skipped_vendors(
         self, router: Router, phone: stream.Phone

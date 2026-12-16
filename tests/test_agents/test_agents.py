@@ -37,7 +37,7 @@ from stream_agents.core.processors.base_processor import (
     VideoProcessorPublisher,
 )
 from stream_agents.core.stt import STT as BaseSTT
-from stream_agents.core.telephony import InboundCall, OutboundCall, PlacedCall
+from stream_agents.core.phone import InboundCall, OutboundCall, PhoneCallsAPI
 from stream_agents.core.tts import TTS
 from stream_agents.core.turn_detection import TurnDetector
 from stream_agents.core.utils.audio_filter import FirstSpeakerWinsFilter
@@ -97,21 +97,37 @@ class TextOnlyLLM(LLM):
         yield LLMResponseFinal(text=text)
 
 
-class DummyPhone:
-    """Somewhere to place a call that records what it was asked to place."""
+class DummyOutboundCall(OutboundCall):
+    async def transfer(self, *, from_: str, to: str) -> OutboundCall:
+        raise NotImplementedError
+
+
+class DummyInboundCall(InboundCall):
+    async def transfer(self, *, from_: str, to: str) -> OutboundCall:
+        raise NotImplementedError
+
+
+class DummyCalls(PhoneCallsAPI):
+    """A stand-in phone provider that stores the arguments of the last `create` request."""
 
     def __init__(self):
-        self.placed: Optional[OutboundCall] = None
+        self.terms: Optional[dict[str, Any]] = None
 
-    async def place(self, call: OutboundCall) -> PlacedCall:
-        self.placed = call
-        return PlacedCall(
+    async def create(self, **terms: Any) -> OutboundCall:
+        self.terms = terms
+        return DummyOutboundCall(
             vendor_call_id="CA123",
             status="queued",
             vendor="twilio",
-            call_id=call.call_id,
-            call_type=call.call_type,
+            session_id=terms["session_id"],
+            from_=terms["from_"],
+            to=terms["to"],
         )
+
+
+class DummyPhone:
+    def __init__(self):
+        self.calls = DummyCalls()
 
 
 class DummyEdge(EdgeTransport):
@@ -1071,21 +1087,22 @@ class TestAgent:
             ring_timeout=20.0,
             initial_digits="ww1234#",
             wait_for_end=False,
-        ) as placed:
+        ) as phone_call:
             assert agent.call is not None
             assert agent.call.id == "support-line"
-            assert placed.vendor_call_id == "CA123"
+            assert phone_call.vendor_call_id == "CA123"
 
-        assert phone.placed is not None
-        assert phone.placed.from_ == "+17195551234"
-        assert phone.placed.to == "+13035559876"
+        terms = phone.calls.terms
+        assert terms is not None
+        assert terms["from_"] == "+17195551234"
+        assert terms["to"] == "+13035559876"
         # The call the vendor is told to bridge into is the one just created, or the
         # person answers into an empty room.
-        assert phone.placed.call_id == "support-line"
-        assert phone.placed.ring_timeout == 20.0
-        assert phone.placed.initial_digits == "ww1234#"
+        assert terms["session_id"] == "support-line"
+        assert terms["ring_timeout"] == 20.0
+        assert terms["initial_digits"] == "ww1234#"
 
-    async def test_placing_a_call_tells_the_pipeline_it_is_a_phone_call(self):
+    async def test_an_outbound_call_tells_the_pipeline_it_is_a_phone_call(self):
         llm = DummyRemotePipeline()
         agent = Agent(
             llm=llm,
@@ -1112,7 +1129,7 @@ class TestAgent:
         agent = Agent(llm=llm, edge=DummyEdge(), agent_user=User(name="test"))
 
         async with agent.answer(
-            InboundCall(call_id="phone-1", called_number="+15125550100"),
+            DummyInboundCall(call_id="phone-1", called_number="+15125550100"),
             wait_for_end=False,
         ):
             pass
@@ -1125,7 +1142,7 @@ class TestAgent:
         agent = Agent(llm=llm, edge=DummyEdge(), agent_user=User(name="test"))
 
         async with agent.join(
-            InboundCall(call_id="phone-1", called_number="+15125550100"),
+            DummyInboundCall(call_id="phone-1", called_number="+15125550100"),
             wait_for_end=False,
         ):
             pass
@@ -1152,12 +1169,35 @@ class TestAgent:
         agent = Agent(llm=llm, edge=DummyEdge(), agent_user=User(name="test"))
 
         async with agent.answer(
-            InboundCall(call_id="phone-1", called_number="+15125550100"),
+            DummyInboundCall(call_id="phone-1", called_number="+15125550100"),
             wait_for_end=False,
         ):
             pass
         assert llm.joined is not None and llm.joined.phone is not None
         assert agent._remote_call(call.id).phone is None
+
+    @pytest.mark.parametrize("call_type", ["livestream", ""])
+    async def test_an_outbound_call_on_another_call_type_is_refused(
+        self, call_type: str
+    ):
+        # The router routes the audio of an outbound call only into the `agent` call of
+        # its session, agent:<session id>, so the agent rejects other call types before
+        # it creates any call.
+        edge = DummyEdge()
+        agent = Agent(
+            llm=DummyLLM(),
+            tts=DummyTTS(),
+            edge=edge,
+            agent_user=User(name="test"),
+            phone=DummyPhone(),
+        )
+
+        with pytest.raises(ValueError, match=f"into a '{call_type}' call"):
+            async with agent.outbound_call(
+                from_="+17195551234", to="+13035559876", call_type=call_type
+            ):
+                pass
+        assert edge.created_calls == []
 
     async def test_an_outbound_call_without_a_phone_says_what_to_pass(self):
         agent = Agent(
@@ -1181,7 +1221,7 @@ class TestAgent:
             edge=edge,
             agent_user=User(name="test"),
         )
-        arriving = InboundCall(
+        arriving = DummyInboundCall(
             call_id="phone-+15125551234",
             call_type="default",
             called_number="+15125551234",
@@ -1201,7 +1241,7 @@ class TestAgent:
             edge=DummyEdge(),
             agent_user=User(name="test"),
         )
-        arriving = InboundCall(
+        arriving = DummyInboundCall(
             call_id="phone-1",
             call_type="default",
             called_number="+15125551234",
@@ -1227,7 +1267,7 @@ class TestAgent:
         )
 
         async with agent.answer(
-            InboundCall(call_id="the-support-line", call_type="support"),
+            DummyInboundCall(call_id="the-support-line", call_type="support"),
             wait_for_end=False,
         ):
             assert agent._call_type == "support"
@@ -1252,7 +1292,7 @@ class TestAgent:
         )
 
         with pytest.raises(ValueError, match="names? the call"):
-            async with agent.answer(InboundCall(call_id="")):
+            async with agent.answer(DummyInboundCall(call_id="")):
                 pass
 
     async def test_joining_an_inbound_call_attaches_to_the_call_the_caller_is_in(self):
@@ -1263,7 +1303,7 @@ class TestAgent:
             edge=edge,
             agent_user=User(name="test"),
         )
-        arriving = InboundCall(
+        arriving = DummyInboundCall(
             call_id="phone-+15125551234",
             call_type="default",
             called_number="+15125551234",
@@ -1272,15 +1312,8 @@ class TestAgent:
         async with agent.join(arriving, wait_for_end=False):
             assert agent.call is not None
             assert agent.call.id == "phone-+15125551234"
-            await arriving.wait_for_phone_participant()
 
         assert edge.created_calls == ["phone-+15125551234"]
-
-    async def test_waiting_for_the_caller_before_joining_says_so(self):
-        arriving = InboundCall(call_id="phone-+15125551234")
-
-        with pytest.raises(RuntimeError, match="join the call"):
-            await arriving.wait_for_phone_participant()
 
     async def test_an_agent_without_an_llm_needs_a_config(self):
         with pytest.raises(ValueError, match="config="):

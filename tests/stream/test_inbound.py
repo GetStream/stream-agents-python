@@ -4,16 +4,16 @@ from typing import AsyncIterator
 
 import httpx
 import pytest
-from stream_agents.core.telephony import InboundCall, OutboundCall
 from stream_agents.plugins import stream
+from stream_agents.plugins.stream import InboundCall
 
 URL_ENV = "STREAM_ACCELERATION_URL"
 CUSTOMER_ENV = "STREAM_ACCELERATION_CUSTOMER_ID"
 PUBLIC_ENV = "ROUTER_PUBLIC_URL"
 NUMBER_ENV = "INBOUND_NUMBER"
 
-# A real call has to be placed, ring, and be answered by Stream's SIP before the router
-# hears about it. None of that is fast.
+# The test makes a real phone call. The call must ring, and Stream SIP must answer it,
+# before the router reports it, which takes minutes, so the timeout is long.
 RINGING = 150.0
 
 
@@ -116,10 +116,10 @@ class TestInboundCalling:
         attached: None,
         waiting: asyncio.Queue,
     ):
-        placed = await phone.place(
-            OutboundCall(from_=caller, to=called, ring_timeout=45.0)
+        phone_call = await phone.calls.create(
+            from_=caller, to=called, ring_timeout=45.0
         )
-        assert placed.vendor_call_id, "the vendor never accepted the outgoing leg"
+        assert phone_call.vendor_call_id, "the vendor never accepted the outgoing leg"
 
         async def rung() -> InboundCall:
             # The outgoing leg is a call of its own, and it starts a session too. Only the

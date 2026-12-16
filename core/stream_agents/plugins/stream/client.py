@@ -27,6 +27,7 @@ from ._generated.models import (
 from .account import OrganizationAccount, Usage
 from .connections import Connections
 from .dispatch import Dispatch
+from .phone import Phone
 from .responses import RouterError, _deleted, _unwrapped
 from .router import Router
 from .sessions import Sessions
@@ -139,6 +140,7 @@ class Client:
         self.account = OrganizationAccount(self.backend)
         self.usage = Usage(self.backend)
         self.connections = Connections(self.backend)
+        self.phone = Phone(backend=self.backend)
         # Registered once for every agent, run by `run_dispatch`, and offered only to an
         # agent whose agent.yaml names them in a tool group.
         self.tools = FunctionRegistry()

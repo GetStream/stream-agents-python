@@ -1,7 +1,8 @@
 import logging
+from dataclasses import dataclass, field
 from typing import Optional
 
-from stream_agents.core.telephony import OutboundCall, PlacedCall
+from stream_agents.core import phone as core_phone
 
 from ._backend import Backend
 from ._generated.api.default import (
@@ -34,12 +35,188 @@ from ._generated.types import UNSET, Unset
 logger = logging.getLogger(__name__)
 
 
-class Phone:
-    """The telephony half of the acceleration backend: calls to place on your numbers.
+class BaseCall:
+    """Base class for inbound and outbound calls on the Stream router.
 
-    Stream's SIP is inbound only, so a placed call is the vendor ringing somebody and
-    bridging the answered leg into a Stream call. The agent has to be in that call to be
-    heard, which is what `Agent.outbound_call` arranges.
+    Subclasses provide the `session_id` and `_backend` fields, which the requests use.
+    """
+
+    session_id: str
+    _backend: Backend
+
+    async def transfer(self, *, from_: str, to: str) -> "OutboundCall":
+        """Transfer an active phone call to another number.
+
+        Transfer creates a second call under the hood. The phone provider dials the
+        new number, and when the person answers, the router routes the call into the
+        same Stream call. The method returns when the phone provider accepts the call,
+        before the new number rings. After the person joins, the agent can leave the
+        call. The person on the call is never moved. If the new number doesn't answer,
+        the original call continues.
+
+        Args:
+            from_: The phone number to call the new number from, in E.164 format. It
+                must be a number that the customer owns, as listed by `Phone.numbers()`.
+                The person at the new number sees it as the caller ID.
+            to: The phone number to transfer the call to, in E.164 format.
+
+        Returns:
+            The second call, from `from_` to `to`.
+
+        Raises:
+            RuntimeError: If the router rejects the transfer. The message contains the
+                reason that the router gives. If the router reports that the phone
+                provider did not confirm the transfer, the person can still get the
+                call, so don't transfer again at once. Also raised if the call has no
+                session.
+        """
+        if not self.session_id:
+            raise RuntimeError(
+                "the call has no session to transfer into; attach the number again "
+                "to get a session for its calls"
+            )
+        response = await transfer_phone_call.asyncio(
+            client=self._backend.client(),
+            body=TransferCallRequest(from_=from_, to=to, session_id=self.session_id),
+        )
+        if isinstance(response, ErrorResponse):
+            raise RuntimeError(response.error.message)
+        if response is None:
+            raise RuntimeError("the router did not answer with a call")
+
+        logger.info("transferring to %s, vendor call %s", to, response.vendor_call_id)
+        phone_call = OutboundCall.from_response(
+            response, self._backend, from_=from_, to=to
+        )
+        # The router answers a transfer without the session, but the second call is
+        # routed into the Stream call of this session.
+        phone_call.session_id = self.session_id
+        return phone_call
+
+
+@dataclass(kw_only=True)
+class OutboundCall(BaseCall, core_phone.OutboundCall):
+    """An outbound phone call made through the Stream router."""
+
+    _backend: Backend = field(repr=False, compare=False)
+
+    @classmethod
+    def from_response(
+        cls, response: GeneratedPlacedCall, backend: Backend, *, from_: str, to: str
+    ) -> "OutboundCall":
+        """Create an `OutboundCall` from the router response to a call or transfer request.
+
+        The response doesn't contain the phone numbers, so the caller passes them.
+        """
+        return cls(
+            vendor_call_id=response.vendor_call_id,
+            status=response.status,
+            vendor=_or_empty(response.vendor),
+            session_id=_or_empty(response.session_id),
+            from_=from_,
+            to=to,
+            _backend=backend,
+        )
+
+
+@dataclass(kw_only=True)
+class InboundCall(BaseCall, core_phone.InboundCall):
+    """An incoming phone call on the Stream router."""
+
+    _backend: Backend = field(repr=False, compare=False)
+
+
+CallContext = InboundCall
+
+
+class PhoneCalls(core_phone.PhoneCallsAPI):
+    """Creates outbound phone calls through the Stream router."""
+
+    def __init__(self, backend: Backend):
+        self._backend = backend
+
+    async def create(
+        self,
+        *,
+        from_: str,
+        to: str,
+        session_id: str = "",
+        ring_timeout: Optional[float] = None,
+        initial_digits: str = "",
+        headers: Optional[dict[str, str]] = None,
+        custom: Optional[dict[str, str]] = None,
+    ) -> OutboundCall:
+        """Create an outbound phone call.
+
+        The router asks the phone provider to dial `to` from `from_`. When the person
+        answers, the phone provider routes the audio into the `agent` call of the
+        session, ``agent:<session id>``. The method returns when the phone provider
+        accepts the call, which happens before the phone starts to ring. The agent must
+        join the Stream call before the person answers, otherwise it doesn't hear them.
+        `Agent.outbound_call` creates the call and joins it in the correct order.
+
+        Args:
+            from_: The phone number to call from, in E.164 format. It must be a number
+                that the customer owns, as listed by `Phone.numbers()`. The person sees
+                it as the caller ID.
+            to: The phone number to call, in E.164 format.
+            session_id: The session that owns the call. If empty, the router chooses one.
+            ring_timeout: How long the phone rings before the call stops, in seconds. If
+                None, the phone provider's default applies, which is long enough to
+                reach voicemail.
+            initial_digits: DTMF digits to send after the person answers, for example
+                "ww1234#" to reach an extension behind a phone menu.
+            headers: Custom SIP headers to send with the call. Not every phone provider
+                supports them, and a provider that doesn't rejects the call instead of
+                dropping the headers.
+            custom: Custom key-value data to attach to the call. The agent in the call
+                can read it.
+
+        Returns:
+            The outbound call.
+
+        Raises:
+            RuntimeError: If the router rejects the call. The message contains the reason
+                that the router gives. A phone provider that doesn't support one of the
+                options rejects the call instead of ignoring the option.
+        """
+        request = PlaceCallRequest(from_=from_, to=to)
+        if session_id:
+            request.session_id = session_id
+        if ring_timeout is not None:
+            request.ring_timeout_seconds = int(ring_timeout)
+        if initial_digits:
+            request.initial_digits = initial_digits
+        if headers:
+            request_headers = PlaceCallRequestHeaders()
+            request_headers.additional_properties = dict(headers)
+            request.headers = request_headers
+        if custom:
+            request_custom = PlaceCallRequestCustom()
+            request_custom.additional_properties = dict(custom)
+            request.custom = request_custom
+
+        response = await place_phone_call.asyncio(
+            client=self._backend.client(), body=request
+        )
+        if isinstance(response, ErrorResponse):
+            raise RuntimeError(response.error.message)
+        if response is None:
+            raise RuntimeError("the router did not answer with a call")
+
+        logger.info("calling %s, vendor call %s", to, response.vendor_call_id)
+        return OutboundCall.from_response(response, self._backend, from_=from_, to=to)
+
+
+class Phone:
+    """The phone API of the acceleration backend: outbound calls and phone numbers.
+
+    `calls` creates outbound calls. The other methods list, search, buy, attach, detach
+    and release your phone numbers.
+
+    Stream SIP accepts only inbound calls. To make an outbound call, the phone provider
+    dials the person and routes the audio into a Stream call. The agent must be in that
+    call to be heard, and `Agent.outbound_call` joins it for you.
 
     Example:
         ```python
@@ -58,100 +235,23 @@ class Phone:
         self,
         url: Optional[str] = None,
         customer_id: Optional[str] = None,
+        backend: Optional[Backend] = None,
     ):
-        """Reach the telephony paths on a router.
+        """Create a client for the phone API of a router.
 
         Args:
-            url: The router's base URL. Defaults to `STREAM_ACCELERATION_URL`.
-            customer_id: Who the calls are billed to. Defaults to
-                `STREAM_ACCELERATION_CUSTOMER_ID`.
+            url: The base URL of the router. Defaults to the `STREAM_ACCELERATION_URL`
+                environment variable.
+            customer_id: The customer that the calls are billed to. Defaults to the
+                `STREAM_ACCELERATION_CUSTOMER_ID` environment variable.
+            backend: An existing backend to share, for example `Client.backend`. When
+                it is set, `url` and `customer_id` are ignored.
         """
-        self.backend = Backend(url=url, customer_id=customer_id)
-
-    async def place(self, call: OutboundCall) -> PlacedCall:
-        """Ring somebody and bridge the answered leg into a call.
-
-        Returns as soon as the vendor has accepted the call, which is before it rings.
-
-        Args:
-            call: Who to call and on what terms.
-
-        A placed call is held by a session, and the answered leg is routed into that
-        session's call, ``agent:<session id>``: ``call.call_id`` is the session id to hold
-        it by, and empty has the router choose one.
-
-        Returns:
-            The ringing leg, and the call its answer is routed into.
-
-        Raises:
-            RuntimeError: If the router refused the call, saying why. A vendor whose API
-                cannot express one of the terms asked for refuses rather than dropping it.
-            ValueError: If the call names a call type other than "agent".
-        """
-        if call.call_type not in ("", "agent"):
-            raise ValueError(
-                f"a placed call is held on its session's own agent call, not a {call.call_type} call"
-            )
-        request = PlaceCallRequest(from_=call.from_, to=call.to)
-        if call.call_id:
-            request.session_id = call.call_id
-        if call.ring_timeout is not None:
-            request.ring_timeout_seconds = int(call.ring_timeout)
-        if call.initial_digits:
-            request.initial_digits = call.initial_digits
-        if call.headers:
-            headers = PlaceCallRequestHeaders()
-            headers.additional_properties = dict(call.headers)
-            request.headers = headers
-        if call.custom:
-            custom = PlaceCallRequestCustom()
-            custom.additional_properties = dict(call.custom)
-            request.custom = custom
-
-        placed = await place_phone_call.asyncio(
-            client=self.backend.client(), body=request
-        )
-        if isinstance(placed, ErrorResponse):
-            raise RuntimeError(placed.error.message)
-        if placed is None:
-            raise RuntimeError("the router did not answer with a placed call")
-
-        logger.info("calling %s, vendor call %s", call.to, placed.vendor_call_id)
-        return _placed(placed)
-
-    async def transfer(self, from_: str, to: str, session_id: str) -> PlacedCall:
-        """Bring a human onto a call that is already happening.
-
-        A transfer is a second leg rather than a handover: the vendor dials the human
-        and the answered leg is routed into the same Stream call, after which the agent
-        can leave. The caller is never moved, so nothing is lost if nobody answers.
-
-        Args:
-            from_: The customer's number the human is dialled from, which is what they see.
-            to: The human being brought onto the call.
-            session_id: The session whose call the caller and the agent are already on.
-
-        Returns:
-            The ringing leg, and the call its answer is routed into.
-
-        Raises:
-            RuntimeError: If the router refused the transfer, saying why.
-        """
-        request = TransferCallRequest(from_=from_, to=to, session_id=session_id)
-
-        placed = await transfer_phone_call.asyncio(
-            client=self.backend.client(), body=request
-        )
-        if isinstance(placed, ErrorResponse):
-            raise RuntimeError(placed.error.message)
-        if placed is None:
-            raise RuntimeError("the router did not answer with a placed call")
-
-        logger.info("transferring to %s, vendor call %s", to, placed.vendor_call_id)
-        return _placed(placed)
+        self.backend = backend or Backend(url=url, customer_id=customer_id)
+        self.calls = PhoneCalls(self.backend)
 
     async def numbers(self) -> list[PhoneNumber]:
-        """The numbers this customer holds, which are the ones a call can be placed from."""
+        """List the phone numbers that this customer owns, which outbound calls use as `from_`."""
         held = await list_phone_numbers.asyncio(client=self.backend.client())
         if isinstance(held, ErrorResponse):
             raise RuntimeError(held.error.message)
@@ -291,9 +391,10 @@ class Phone:
         return attached
 
     async def detach(self, e164: str) -> None:
-        """Stop a number taking calls, keeping it: it is still charged and still places calls.
+        """Stop a number from receiving calls, but keep it.
 
-        Attach turns calls back on.
+        The number is still charged, and outbound calls can still be made from it. Call
+        `attach` to receive calls on it again.
 
         Args:
             e164: The number to detach.
@@ -328,18 +429,6 @@ class Phone:
             raise RuntimeError(released.error.message)
 
         logger.info("released %s", e164)
-
-
-def _placed(placed: GeneratedPlacedCall) -> PlacedCall:
-    """The core's view of a placed call: the answered leg lands in its session's call."""
-    session_id = _or_empty(placed.session_id)
-    return PlacedCall(
-        vendor_call_id=placed.vendor_call_id,
-        status=placed.status,
-        vendor=_or_empty(placed.vendor),
-        call_id=session_id,
-        call_type="agent" if session_id else "",
-    )
 
 
 def _or_empty(value: object) -> str:

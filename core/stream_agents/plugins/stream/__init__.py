@@ -5,7 +5,6 @@ from stream_agents.core.llm.tool_call import (
     ToolUser,
 )
 from stream_agents.core.messaging import InboundMessage, MessageContext
-from stream_agents.core.telephony import CallContext, InboundCall
 
 from ._backend import Backend
 from ._generated.models import (
@@ -54,7 +53,7 @@ from .dispatch import Dispatch
 from .folder import Folder, load
 from .knowledge import Knowledge
 from .llm import LLM
-from .phone import Phone
+from .phone import CallContext, InboundCall, OutboundCall, Phone
 from .responses import (
     AgentResponse,
     FinalResponse,
@@ -122,6 +121,7 @@ __all__ = [
     "ObjectAppearedEvent",
     "ObjectDisappearedEvent",
     "OrganizationAccount",
+    "OutboundCall",
     "Participant",
     "Phone",
     "PhoneCapability",
