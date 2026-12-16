@@ -1043,10 +1043,10 @@ class Agent:
                 "an outbound call needs a phone to make it; pass phone= to Agent, "
                 "e.g. Agent(phone=stream.Phone())"
             )
-        if call_type not in ("", "agent"):
+        if call_type != "agent":
             raise ValueError(
                 "the router routes the answer into the agent call of the session; "
-                f"it cannot route the answer into a {call_type} call"
+                f"it cannot route the answer into a {call_type!r} call"
             )
 
         call = await self.create_call(call_type, call_id or str(uuid4()))

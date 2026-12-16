@@ -1176,7 +1176,10 @@ class TestAgent:
         assert llm.joined is not None and llm.joined.phone is not None
         assert agent._remote_call(call.id).phone is None
 
-    async def test_an_outbound_call_on_another_call_type_is_refused(self):
+    @pytest.mark.parametrize("call_type", ["livestream", ""])
+    async def test_an_outbound_call_on_another_call_type_is_refused(
+        self, call_type: str
+    ):
         # The router routes the audio of an outbound call only into the `agent` call of
         # its session, agent:<session id>, so the agent rejects other call types before
         # it creates any call.
@@ -1189,9 +1192,9 @@ class TestAgent:
             phone=DummyPhone(),
         )
 
-        with pytest.raises(ValueError, match="livestream"):
+        with pytest.raises(ValueError, match=f"into a '{call_type}' call"):
             async with agent.outbound_call(
-                from_="+17195551234", to="+13035559876", call_type="livestream"
+                from_="+17195551234", to="+13035559876", call_type=call_type
             ):
                 pass
         assert edge.created_calls == []
