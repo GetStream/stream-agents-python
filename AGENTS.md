@@ -28,6 +28,45 @@ so external `stream-agents-plugins-*` packages coexist with the bundled `stream`
 - **Style:** Google-style docstrings, top-level imports (stdlib / third-party / local / relative; `TYPE_CHECKING` for type-only), private `_` prefix, no `getattr`/`hasattr` hacks, avoid `Any` and `# type: ignore`.
 - **Lifecycle:** Async-first (`start`/`stop`, `__aenter__`/`__aexit__`), clean up in `finally`, bound every queue/retry/background task. Smallest possible diff.
 
+## Comments and docstrings
+
+Write plain technical English for a reader who doesn't know this codebase. Clarity beats brevity.
+
+- **First line:** say what it does with the standard term (transfer, retry, cache), not a metaphor or a pitch.
+- **Real names:** "phone provider", "the new number", "the person on the call". Not "vendor", "the human", "leg". Field names that come from the API (`vendor_call_id`) stay as they are.
+- **For the user:** describe a type or an argument by what it is for the person who calls the API, not by the internal code path that produces it. Write "`InboundCall`: an incoming phone call. A person dialed a phone number, and the agent answers the call", not "an `InboundCall`, which `Dispatch` passes to the handler of `@dispatch.wait_for_call()`".
+- **Exact constraints:** state the real rule, not a vague one. Write "The phone number to call from, in E.164 format. It must be a number that the customer owns", not "One of your numbers".
+- **Connected sentences** that show order and cause ("creates... when... then"). No fragments like "A transfer is a second call."
+- **No punchy closers or aphorisms** ("nothing is lost", "None of that is fast"). If there is a fact behind one, state it literally.
+- **Comment WHY, not WHAT.** Don't narrate edits or the task.
+- **Facts:** describe only behavior that the code has. For router behavior, check the router code in [GetStream/Agents](https://github.com/GetStream/Agents) (for example, what a response contains and when a call returns).
+- **Avoid:** robust, seamless, comprehensive, leverage, utilize, "This function".
+- **No "place"/"placed" for phone calls** in names, docstrings, comments, log messages and error messages. Write "make a call" or "create a call", `phone_call` for a local variable, and "response" for what the router returns. Generated names (`PlacedCall`, `place_phone_call`) stay.
+
+Bad:
+
+```python
+"""Bring a human onto this call.
+
+A transfer is a second call. The vendor dials the human and routes the answer
+into the same Stream call. Then the agent can leave. The person on the call is
+never moved. If nobody answers, nothing is lost.
+"""
+```
+
+Good:
+
+```python
+"""Transfer an active phone call.
+
+Transfer creates a second call under the hood. The phone provider dials the
+new number, and when the person answers, the router routes the call into the
+same Stream call. After the person joins, the agent can leave the call. The
+person on the call is never moved. If the new number doesn't answer, the
+original call continues.
+"""
+```
+
 ## Dependency management
 
 - Always use `uv` — never `python -m` or `pip`. Keep dependencies current without breaking the public API.
