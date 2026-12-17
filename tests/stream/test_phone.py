@@ -23,6 +23,8 @@ class Router:
         self.attached_e164: Optional[str] = None
         self.released_e164: Optional[str] = None
         self.detached_e164: Optional[str] = None
+        self.pressed: Optional[dict[str, Any]] = None
+        self.pressed_call_id: Optional[str] = None
         self.url = ""
         self.refuse = ""
 
@@ -30,6 +32,7 @@ class Router:
         app = web.Application()
         app.router.add_post("/v1/phone/calls", self._place)
         app.router.add_post("/v1/phone/calls/transfer", self._transfer)
+        app.router.add_post("/v1/phone/calls/{vendor_call_id}/digits", self._press)
         app.router.add_get("/v1/phone/numbers/available", self._search)
         app.router.add_post("/v1/phone/numbers", self._buy)
         app.router.add_post("/v1/phone/numbers/{e164}/attach", self._attach)
@@ -79,6 +82,23 @@ class Router:
             status=202,
             data={"vendor_call_id": "CA456", "status": "queued"},
         )
+
+    async def _press(self, request: web.Request) -> web.Response:
+        self.pressed_call_id = request.match_info["vendor_call_id"]
+        self.pressed = await request.json()
+        if self.refuse:
+            return web.json_response(
+                status=400,
+                data={
+                    "error": {
+                        "message": self.refuse,
+                        "type": "invalid_request",
+                        "code": "invalid_request",
+                        "doc_url": "https://getstream.io/agents/docs/api/errors/#invalid_request",
+                    }
+                },
+            )
+        return web.Response(status=204)
 
     async def _search(self, request: web.Request) -> web.Response:
         self.searched = dict(request.query)
@@ -266,6 +286,37 @@ class TestPhone:
                 from_="+17195551234", to="+13035559876", ring_timeout=20.0
             )
 
+    async def test_voicemail_detection_reaches_the_router(
+        self, router: Router, phone: stream.Phone
+    ):
+        await phone.calls.create(
+            from_="+17195551234", to="+13035559876", detect_voicemail=True
+        )
+
+        assert router.call_request is not None
+        assert router.call_request["detect_voicemail"] is True
+
+    async def test_pressed_digits_reach_the_router_for_that_call_and_vendor(
+        self, router: Router, phone: stream.Phone
+    ):
+        # The router finds the call by its vendor_call_id at the named vendor, and
+        # refuses the request without the vendor.
+        phone_call = await phone.calls.create(from_="+17195551234", to="+13035559876")
+
+        await phone_call.press_digits("ww1#")
+
+        assert router.pressed_call_id == "CA123"
+        assert router.pressed == {"digits": "ww1#", "vendor": "twilio"}
+
+    async def test_a_refused_key_press_says_why(
+        self, router: Router, phone: stream.Phone
+    ):
+        phone_call = await phone.calls.create(from_="+17195551234", to="+13035559876")
+        router.refuse = "phone: bird cannot press digits"
+
+        with pytest.raises(RuntimeError, match="cannot press digits"):
+            await phone_call.press_digits("1")
+
     async def test_a_transfer_rings_the_human_into_the_same_session(
         self, router: Router, phone: stream.Phone
     ):
@@ -408,8 +459,11 @@ class TestPhone:
             PhoneCapability,
             PhoneNumber,
             PhoneNumberType,
+            SessionVoicemail,
             SkippedVendor,
+            VoicemailAction,
         )
+        from stream_agents.core.phone import Voicemail
 
         assert stream.PhoneNumber is PhoneNumber
         assert stream.AttachedNumber is AttachedNumber
@@ -417,3 +471,6 @@ class TestPhone:
         assert stream.SkippedVendor is SkippedVendor
         assert stream.PhoneNumberType is PhoneNumberType
         assert stream.PhoneCapability is PhoneCapability
+        assert stream.SessionVoicemail is SessionVoicemail
+        assert stream.VoicemailAction is VoicemailAction
+        assert stream.Voicemail is Voicemail

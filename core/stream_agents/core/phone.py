@@ -7,7 +7,44 @@ phone API belongs to the acceleration backend and not to the core.
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional, Protocol
+from typing import Literal, Optional, Protocol
+
+
+@dataclass(frozen=True)
+class Voicemail:
+    """What the agent does when an answering machine answers an outbound call.
+
+    Create it with `Voicemail.hang_up()` or `Voicemail.leave_message(...)`. The router
+    does the action, so it works only with a pipeline that runs remotely, such as
+    `Agent(config=...)`.
+
+    Attributes:
+        action: "hang_up" ends the call and says nothing. "leave_message" says
+            `message` after the greeting of the machine, then ends the call.
+        message: The words that the agent says to the machine. It is empty for
+            "hang_up".
+    """
+
+    action: Literal["hang_up", "leave_message"]
+    message: str = ""
+
+    @classmethod
+    def hang_up(cls) -> "Voicemail":
+        """End the call without a message when an answering machine answers."""
+        return cls(action="hang_up")
+
+    @classmethod
+    def leave_message(cls, message: str) -> "Voicemail":
+        """Leave a message when an answering machine answers, then end the call.
+
+        The agent says the message after the greeting of the machine. The router
+        refuses this action for a speech-to-speech agent, because the model doesn't
+        say the message word for word. Use `Voicemail.hang_up()` for such an agent.
+
+        Args:
+            message: The words that the agent says. It must not be empty.
+        """
+        return cls(action="leave_message", message=message)
 
 
 @dataclass
@@ -68,6 +105,19 @@ class OutboundCall(ABC):
 
         Returns:
             The second call, from `from_` to `to`.
+        """
+
+    @abstractmethod
+    async def press_digits(self, digits: str) -> None:
+        """Press keys on the call, for example to get through a phone menu.
+
+        It works on a call from `calls.create` or `Agent.outbound_call`. It doesn't
+        work on the call that `transfer` returns, because the router doesn't report
+        the phone provider of that call.
+
+        Args:
+            digits: The keys to press: 0-9, A-D, * and #. "w" is a short pause and
+                "W" is a long pause, for example "ww1#".
         """
 
 
@@ -144,6 +194,7 @@ class PhoneCallsAPI(ABC):
         initial_digits: str = "",
         headers: Optional[dict[str, str]] = None,
         custom: Optional[dict[str, str]] = None,
+        detect_voicemail: bool = False,
     ) -> OutboundCall:
         """Create an outbound phone call.
 

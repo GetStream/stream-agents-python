@@ -101,6 +101,9 @@ class DummyOutboundCall(OutboundCall):
     async def transfer(self, *, from_: str, to: str) -> OutboundCall:
         raise NotImplementedError
 
+    async def press_digits(self, digits: str) -> None:
+        raise NotImplementedError
+
 
 class DummyInboundCall(InboundCall):
     async def transfer(self, *, from_: str, to: str) -> OutboundCall:

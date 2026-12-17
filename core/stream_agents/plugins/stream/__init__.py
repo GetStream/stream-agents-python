@@ -5,6 +5,7 @@ from stream_agents.core.llm.tool_call import (
     ToolUser,
 )
 from stream_agents.core.messaging import InboundMessage, MessageContext
+from stream_agents.core.phone import Voicemail
 
 from ._backend import Backend
 from ._generated.models import (
@@ -29,11 +30,13 @@ from ._generated.models import (
     PhoneNumber,
     PhoneNumberType,
     SessionPhone,
+    SessionVoicemail,
     SimulationRequest,
     SkippedVendor,
     SpendBucket,
     SubjectUsage,
     Team,
+    VoicemailAction,
 )
 from .account import OrganizationAccount, Usage
 from .accelerated import Accelerated
@@ -136,6 +139,7 @@ __all__ = [
     "SessionEvent",
     "SessionOptions",
     "SessionPhone",
+    "SessionVoicemail",
     "Sessions",
     "SimulationRequest",
     "SimulationRuns",
@@ -154,6 +158,8 @@ __all__ = [
     "Tracks",
     "Usage",
     "Voice",
+    "Voicemail",
+    "VoicemailAction",
     "define_agent",
     "define_router",
     "define_skills",

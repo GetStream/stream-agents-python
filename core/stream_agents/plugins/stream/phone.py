@@ -11,6 +11,7 @@ from ._generated.api.default import (
     detach_phone_number,
     list_phone_numbers,
     place_phone_call,
+    press_phone_digits,
     release_phone_number,
     search_phone_numbers,
     transfer_phone_call,
@@ -27,6 +28,7 @@ from ._generated.models import (
     PlaceCallRequest,
     PlaceCallRequestCustom,
     PlaceCallRequestHeaders,
+    PressDigitsRequest,
     TransferCallRequest,
 )
 from ._generated.models import PlacedCall as GeneratedPlacedCall
@@ -118,6 +120,35 @@ class OutboundCall(BaseCall, core_phone.OutboundCall):
             _backend=backend,
         )
 
+    async def press_digits(self, digits: str) -> None:
+        """Press keys on the call, for example to get through a phone menu.
+
+        It works on a call from `calls.create` or `Agent.outbound_call`. It doesn't
+        work on the call that `transfer` returns, because the router doesn't report
+        the phone provider of that call, and the router then answers that the call
+        doesn't exist.
+
+        Args:
+            digits: The keys to press: 0-9, A-D, * and #. "w" is a short pause and
+                "W" is a long pause, for example "ww1#".
+
+        Raises:
+            RuntimeError: If the router rejects the request. The message contains the
+                reason that the router gives, for example that the phone provider of
+                the call can't press keys.
+        """
+        # No `is None` check: a successful request is a 204 with no body, which parses to None.
+        response = await press_phone_digits.asyncio(
+            vendor_call_id=self.vendor_call_id,
+            client=self._backend.client(),
+            body=PressDigitsRequest(digits=digits, vendor=self.vendor),
+        )
+        if isinstance(response, ErrorResponse):
+            raise RuntimeError(response.error.message)
+
+        # The digits are not logged, because they can be a PIN.
+        logger.info("pressed digits on vendor call %s", self.vendor_call_id)
+
 
 @dataclass(kw_only=True)
 class InboundCall(BaseCall, core_phone.InboundCall):
@@ -145,6 +176,7 @@ class PhoneCalls(core_phone.PhoneCallsAPI):
         initial_digits: str = "",
         headers: Optional[dict[str, str]] = None,
         custom: Optional[dict[str, str]] = None,
+        detect_voicemail: bool = False,
     ) -> OutboundCall:
         """Create an outbound phone call.
 
@@ -171,6 +203,10 @@ class PhoneCalls(core_phone.PhoneCallsAPI):
                 dropping the headers.
             custom: Custom key-value data to attach to the call. The agent in the call
                 can read it.
+            detect_voicemail: If True, the phone provider reports whether an answering
+                machine answers the call. The agent then does the voicemail action of
+                the session, which `Agent.outbound_call(voicemail=...)` sets together
+                with this option. A phone provider that can't detect machines ignores it.
 
         Returns:
             The outbound call.
@@ -195,6 +231,8 @@ class PhoneCalls(core_phone.PhoneCallsAPI):
             request_custom = PlaceCallRequestCustom()
             request_custom.additional_properties = dict(custom)
             request.custom = request_custom
+        if detect_voicemail:
+            request.detect_voicemail = True
 
         response = await place_phone_call.asyncio(
             client=self._backend.client(), body=request
