@@ -19,8 +19,9 @@ class Voicemail:
     `Agent(config=...)`.
 
     Attributes:
-        action: "hang_up" ends the call and says nothing. "leave_message" says
-            `message` after the greeting of the machine, then ends the call.
+        action: With "hang_up", the agent ends the call and says nothing. With
+            "leave_message", the agent says `message` after the greeting of the
+            machine, then ends the call.
         message: The words that the agent says to the machine. It is empty for
             "hang_up".
     """

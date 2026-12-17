@@ -1109,7 +1109,8 @@ class TestAgent:
         assert terms["session_id"] == "support-line"
         assert terms["ring_timeout"] == 20.0
         assert terms["initial_digits"] == "ww1234#"
-        # A call without voicemail handling doesn't ask the provider to detect machines.
+        # Without `voicemail`, the agent doesn't ask the phone provider to detect
+        # machines.
         assert terms["detect_voicemail"] is False
 
     async def test_an_outbound_call_tells_the_pipeline_it_is_a_phone_call(self):
@@ -1137,10 +1138,11 @@ class TestAgent:
             vendor="twilio",
         )
 
-    async def test_an_outbound_call_with_voicemail_detects_machines_and_tells_the_pipeline(
+    async def test_an_outbound_call_with_voicemail_asks_for_detection_and_tells_the_pipeline(
         self,
     ):
-        # Detection alone does nothing: the router does the action only from the session.
+        # The router does the voicemail action only from the session, so detection
+        # without the action has no effect.
         llm = DummyRemotePipeline()
         phone = DummyPhone()
         agent = Agent(
@@ -1170,7 +1172,7 @@ class TestAgent:
         self,
     ):
         # Only the router does the voicemail action, so with a local pipeline a machine
-        # would get no action, and a refusal after the phone rings would be too late.
+        # gets no action. A refusal after the phone rings would be too late.
         phone = DummyPhone()
         edge = DummyEdge()
         agent = Agent(

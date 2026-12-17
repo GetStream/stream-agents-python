@@ -124,9 +124,8 @@ class OutboundCall(BaseCall, core_phone.OutboundCall):
         """Press keys on the call, for example to get through a phone menu.
 
         It works on a call from `calls.create` or `Agent.outbound_call`. It doesn't
-        work on the call that `transfer` returns, because the router doesn't report
-        the phone provider of that call, and the router then answers that the call
-        doesn't exist.
+        work on the call that `transfer` returns. The router doesn't report the phone
+        provider of that call, so the router answers that the call doesn't exist.
 
         Args:
             digits: The keys to press: 0-9, A-D, * and #. "w" is a short pause and
@@ -204,9 +203,10 @@ class PhoneCalls(core_phone.PhoneCallsAPI):
             custom: Custom key-value data to attach to the call. The agent in the call
                 can read it.
             detect_voicemail: If True, the phone provider reports whether an answering
-                machine answers the call. The agent then does the voicemail action of
-                the session, which `Agent.outbound_call(voicemail=...)` sets together
-                with this option. A phone provider that can't detect machines ignores it.
+                machine answers the call, and the agent then does the voicemail action
+                of the session. `Agent.outbound_call(voicemail=...)` sets this option
+                and the action together. A phone provider that can't detect machines
+                ignores this option and doesn't reject the call.
 
         Returns:
             The outbound call.
