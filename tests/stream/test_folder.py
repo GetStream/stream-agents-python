@@ -818,6 +818,131 @@ class TestFolder:
         with pytest.raises(ValueError, match="tools"):
             load(root)
 
+    @pytest.mark.parametrize(
+        ("declared", "reason"),
+        [
+            (
+                "tools:\n  progressive: true\n",
+                "tools is a list of groups, each with a name and its tools, such as - {name: booking, loading: full, tools: [lookup_booking]}; progressive: true is now loading: summary, and output_retention moves onto each group and connector",
+            ),
+            (
+                "tools: {}\n",
+                "tools is a list of groups, each with a name and its tools, such as - {name: booking, loading: full, tools: [lookup_booking]}; progressive: true is now loading: summary, and output_retention moves onto each group and connector",
+            ),
+            ("tools: lookup_order\n", "tools must be a list of groups"),
+            (
+                "tools:\n  - lookup_order\n",
+                "a tool group is a mapping with a name and its tools",
+            ),
+            ("tools:\n  - ~\n", "a tool group is a mapping with a name and its tools"),
+            (
+                "tools:\n  - name: orders\n    tools: [a]\n    foo: 1\n",
+                "unknown tool group setting: foo",
+            ),
+            (
+                "tools:\n  - name: orders\n    tools: [a]\n    definitions: []\n",
+                "unknown tool group setting: definitions",
+            ),
+            ("tools:\n  - tools: [a]\n", "a tool group needs a name"),
+            (
+                "tools:\n  - name: Orders\n    tools: [a]\n",
+                'tool group "Orders": name is a lowercase letter, then up to 62 lowercase letters, digits, - or _',
+            ),
+            (
+                "tools:\n  - name: 7\n    tools: [a]\n",
+                'tool group "7": name is a lowercase letter, then up to 62 lowercase letters, digits, - or _',
+            ),
+            (
+                "tools:\n  - name: {a: b}\n    tools: [a]\n",
+                "a tool group name is a lowercase letter, then up to 62 lowercase letters, digits, - or _",
+            ),
+            ("tools:\n  - name: orders\n", 'tool group "orders" names no tools'),
+            (
+                "tools:\n  - name: orders\n    tools: []\n",
+                'tool group "orders" names no tools',
+            ),
+            (
+                "tools:\n  - name: orders\n    tools: a\n",
+                'tool group "orders" names no tools',
+            ),
+            (
+                "tools:\n  - name: orders\n    tools: [{a: b}]\n",
+                'tool group "orders" should name its tools as text',
+            ),
+            (
+                "tools:\n  - name: orders\n    tools: [1]\n",
+                'tool group "orders" should name its tools as text',
+            ),
+            (
+                "tools:\n  - name: orders\n    tools: [~]\n",
+                'tool group "orders" should name its tools as text',
+            ),
+            (
+                "tools:\n  - name: orders\n    loading: eager\n    tools: [a]\n",
+                'tool group "orders": loading is full, summary, deferred, not "eager"',
+            ),
+            (
+                "tools:\n  - name: orders\n    output_retention: 30\n    tools: [a]\n",
+                'tool group "orders": output_retention is none, a number of hours such as 12h, or a number of days such as 30d, not "30"',
+            ),
+            (
+                "tools:\n  - name: orders\n    output_retention: 30m\n    tools: [a]\n",
+                'tool group "orders": output_retention is none, a number of hours such as 12h, or a number of days such as 30d, not "30m"',
+            ),
+            (
+                "tools:\n  - name: orders\n    output_retention: 0h\n    tools: [a]\n",
+                'tool group "orders": output_retention is none, a number of hours such as 12h, or a number of days such as 30d, not "0h"',
+            ),
+            (
+                "tools:\n  - name: orders\n    output_retention: [a]\n    tools: [a]\n",
+                'tool group "orders": output_retention is none, a number of hours such as 12h, or a number of days such as 30d',
+            ),
+        ],
+    )
+    def test_tool_groups_are_refused_the_same_as_in_every_sdk(
+        self, tmp_path: Path, declared: str, reason: str
+    ):
+        """The same rows, with the same reasons, as in every other SDK."""
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", "name: jean\n" + declared)
+
+        with pytest.raises(ValueError) as refused:
+            load(root)
+
+        assert str(refused.value).endswith(reason)
+
+    @pytest.mark.parametrize(
+        ("declared", "group"),
+        [
+            (
+                "loading: ~\n    output_retention: ~\n",
+                ToolGroupSettings(name="orders", tools=["a"]),
+            ),
+            (
+                "output_retention: none\n",
+                ToolGroupSettings(name="orders", tools=["a"], output_retention="none"),
+            ),
+            (
+                "output_retention: 3651d\n",
+                ToolGroupSettings(name="orders", tools=["a"], output_retention="3651d"),
+            ),
+        ],
+    )
+    def test_tool_groups_the_router_checks_load(
+        self, tmp_path: Path, declared: str, group: ToolGroupSettings
+    ):
+        """The range of output_retention is the router's to check, not the file's."""
+        root = tmp_path / "jean"
+        write(
+            root,
+            "agent.yaml",
+            "name: jean\ntools:\n  - name: orders\n    "
+            + declared
+            + "    tools: [a]\n",
+        )
+
+        assert load(root).settings.tools == [group]
+
     def test_the_declaration_names_the_region_the_agents_work_is_done_in(
         self, tmp_path: Path
     ):

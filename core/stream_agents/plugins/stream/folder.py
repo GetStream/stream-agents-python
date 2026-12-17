@@ -178,6 +178,18 @@ class ConnectorSettings:
 
 TOOL_LOADINGS = ("full", "summary", "deferred")
 
+# The router's patterns for a tool group's name and output_retention, and the form each names.
+# The range of output_retention, and names used twice, are the router's to refuse.
+_TOOL_GROUP_NAME = re.compile(r"[a-z][a-z0-9_-]{0,62}")
+_TOOL_OUTPUT_RETENTION = re.compile(r"none|[1-9][0-9]*[hd]")
+_TOOL_GROUP_NAME_FORM = (
+    "name is a lowercase letter, then up to 62 lowercase letters, digits, - or _"
+)
+_TOOL_OUTPUT_RETENTION_FORM = (
+    "output_retention is none, a number of hours such as 12h, "
+    "or a number of days such as 30d"
+)
+
 
 @dataclass
 class ToolGroupSettings:
@@ -760,7 +772,7 @@ def _tools(path: Path, value: object) -> list[ToolGroupSettings] | None:
             "is now loading: summary, and output_retention moves onto each group and connector"
         )
     if not isinstance(value, list):
-        raise ValueError(f"{path} should give tools as a list of groups")
+        raise ValueError(f"{path}: tools must be a list of groups")
     groups: list[ToolGroupSettings] = []
     for item in value:
         if not isinstance(item, dict):
@@ -770,9 +782,13 @@ def _tools(path: Path, value: object) -> list[ToolGroupSettings] | None:
         extra = set(item) - {"name", "loading", "tools", "output_retention"}
         if extra:
             raise ValueError(f"{path} unknown tool group setting: {sorted(extra)[0]}")
-        name = _text(item.get("name"))
-        if not name:
+        name = item.get("name")
+        if name is None or name == "":
             raise ValueError(f"{path}: a tool group needs a name")
+        if isinstance(name, (dict, list)):
+            raise ValueError(f"{path}: a tool group {_TOOL_GROUP_NAME_FORM}")
+        if not isinstance(name, str) or not _TOOL_GROUP_NAME.fullmatch(name):
+            raise ValueError(f'{path}: tool group "{name}": {_TOOL_GROUP_NAME_FORM}')
         tools = item.get("tools")
         if not isinstance(tools, list) or not tools:
             raise ValueError(f'{path}: tool group "{name}" names no tools')
@@ -780,12 +796,26 @@ def _tools(path: Path, value: object) -> list[ToolGroupSettings] | None:
             raise ValueError(
                 f'{path}: tool group "{name}" should name its tools as text'
             )
+        loading = _loading(path, f'tool group "{name}"', item.get("loading"))
+        retention = item.get("output_retention")
+        if retention is None:
+            retention = ""
+        if retention != "" and (
+            not isinstance(retention, str)
+            or not _TOOL_OUTPUT_RETENTION.fullmatch(retention)
+        ):
+            shown = (
+                "" if isinstance(retention, (dict, list)) else f', not "{retention}"'
+            )
+            raise ValueError(
+                f'{path}: tool group "{name}": {_TOOL_OUTPUT_RETENTION_FORM}{shown}'
+            )
         groups.append(
             ToolGroupSettings(
                 name=name,
                 tools=list(tools),
-                loading=_loading(path, f'tool group "{name}"', item.get("loading")),
-                output_retention=_text(item.get("output_retention")),
+                loading=loading,
+                output_retention=retention,
             )
         )
     return groups
@@ -796,7 +826,7 @@ def _loading(path: Path, owner: str, value: object) -> str:
     loading = _text(value)
     if loading and loading not in TOOL_LOADINGS:
         raise ValueError(
-            f"{path}: {owner}: loading is {', '.join(TOOL_LOADINGS)}, not {loading!r}"
+            f'{path}: {owner}: loading is {", ".join(TOOL_LOADINGS)}, not "{loading}"'
         )
     return loading
 
