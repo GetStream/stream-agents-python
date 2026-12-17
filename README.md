@@ -148,9 +148,12 @@ talks to the agent:
 ```python
 await session.voice.start()
 print(session.id)
+
+async for _ in session.events():
+    pass
 ```
 
-The agent stays on the call until you close the session.
+`events` ends when the conversation ends, so the agent stays on the call until then.
 
 ### 6. Create a user token
 
