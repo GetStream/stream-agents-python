@@ -1050,7 +1050,7 @@ class Agent:
         _remote_only(self.llm, timezone)
         if voicemail is not None and not isinstance(self.llm, RemotePipeline):
             raise ValueError(
-                "voicemail handling is done by a pipeline that runs remotely, "
+                "voicemail handling is available only for remote pipelines, "
                 "e.g. Agent(config=...)"
             )
         if self.phone is None:

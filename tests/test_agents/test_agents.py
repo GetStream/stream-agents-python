@@ -1183,7 +1183,7 @@ class TestAgent:
             phone=phone,
         )
 
-        with pytest.raises(ValueError, match="runs remotely"):
+        with pytest.raises(ValueError, match="only for remote pipelines"):
             async with agent.outbound_call(
                 from_="+17195551234",
                 to="+13035559876",
