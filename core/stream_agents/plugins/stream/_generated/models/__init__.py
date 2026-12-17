@@ -250,6 +250,9 @@ from .create_session_request import CreateSessionRequest
 from .create_session_request_custom import CreateSessionRequestCustom
 from .create_session_request_tags import CreateSessionRequestTags
 from .create_sip_trunk_request import CreateSipTrunkRequest
+from .credit_day import CreditDay
+from .credit_day_kind import CreditDayKind
+from .credit_day_page import CreditDayPage
 from .credit_entry import CreditEntry
 from .credit_entry_kind import CreditEntryKind
 from .credit_page import CreditPage
@@ -679,6 +682,8 @@ from .update_sip_trunk_request import UpdateSipTrunkRequest
 from .upload_knowledge_file_body import UploadKnowledgeFileBody
 from .upsert_app_request import UpsertAppRequest
 from .upsert_organization_request import UpsertOrganizationRequest
+from .usage_day import UsageDay
+from .usage_day_page import UsageDayPage
 from .usage_event import UsageEvent
 from .usage_event_attributes import UsageEventAttributes
 from .usage_event_page import UsageEventPage
@@ -960,6 +965,9 @@ __all__ = (
     "CreateSessionRequestCustom",
     "CreateSessionRequestTags",
     "CreateSipTrunkRequest",
+    "CreditDay",
+    "CreditDayKind",
+    "CreditDayPage",
     "CreditEntry",
     "CreditEntryKind",
     "CreditPage",
@@ -1387,6 +1395,8 @@ __all__ = (
     "UploadKnowledgeFileBody",
     "UpsertAppRequest",
     "UpsertOrganizationRequest",
+    "UsageDay",
+    "UsageDayPage",
     "UsageEvent",
     "UsageEventAttributes",
     "UsageEventPage",

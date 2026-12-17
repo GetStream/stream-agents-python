@@ -28,8 +28,9 @@ class PriceChangeInput:
         effective_at (datetime.datetime | Unset): The time when the price change takes effect. It must be 2 years from
             now or earlier, and 5 minutes ago or later. The router uses now for a time in the last 5 minutes. Defaults to
             now.
-        entries (list[PriceEntryInput] | None | Unset): The entries. Each entry replaces the full entry of its item
-            under its when: its cost, its price and all tiers of both. The list must not be empty.
+        entries (list[PriceEntryInput] | None | Unset): The entries. Each entry replaces the current entry that has the
+            same item and the same when. The new entry replaces the cost, the price and all tiers of both. The list must not
+            be empty.
     """
 
     name: str

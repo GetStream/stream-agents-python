@@ -22,8 +22,10 @@ class ConnectionTool:
         description (str):
         input_schema (ConnectionToolInputSchema): The JSON Schema of the arguments.
         name (str): The name of the tool at the provider. An agent config grants the tool by this name.
-        read_only (bool): If true, the latest revision of the connector declares that the tool only reads data. An agent
-            config can grant such a tool of a sensitive connector by name without require_approval.
+        read_only (bool): If true, the tool only reads data: on the latest revision of the connector for MCP tools, and
+            on both the connection's revision (at this digest) and the latest revision for HTTP tools. Beside a sensitive
+            connector, an agent config accepts such a tool without require_approval by name for MCP, or at the latest
+            revision's schema_digest for HTTP.
         schema_digest (str): The SHA-256 digest of the tool definition. If an agent config grants the tool without a
             schema_digest, a session pins the tool at this digest. If the digest changes, sessions do not use the tool until
             you approve it again.

@@ -116,7 +116,8 @@ def sync_detailed(
     save also moves the connection to the latest revision of the connector, if that revision accepts the
     auth_scheme and the inputs of the connection. If the revision of such a connection is broken and the
     latest revision does not accept the connection, the response is a 400. If the caller cannot read the
-    connection, the response is a 404. A client device cannot call it.
+    connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -159,7 +160,8 @@ def sync(
     save also moves the connection to the latest revision of the connector, if that revision accepts the
     auth_scheme and the inputs of the connection. If the revision of such a connection is broken and the
     latest revision does not accept the connection, the response is a 400. If the caller cannot read the
-    connection, the response is a 404. A client device cannot call it.
+    connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -197,7 +199,8 @@ async def asyncio_detailed(
     save also moves the connection to the latest revision of the connector, if that revision accepts the
     auth_scheme and the inputs of the connection. If the revision of such a connection is broken and the
     latest revision does not accept the connection, the response is a 400. If the caller cannot read the
-    connection, the response is a 404. A client device cannot call it.
+    connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -238,7 +241,8 @@ async def asyncio(
     save also moves the connection to the latest revision of the connector, if that revision accepts the
     auth_scheme and the inputs of the connection. If the revision of such a connection is broken and the
     latest revision does not accept the connection, the response is a 400. If the caller cannot read the
-    connection, the response is a 404. A client device cannot call it.
+    connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.

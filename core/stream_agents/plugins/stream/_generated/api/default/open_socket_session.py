@@ -82,12 +82,14 @@ def sync_detailed(
     `cleared` when it discards speech that it sent before, because the person interrupted the agent.
     Tool calls and all other events go over the events socket of the session (`watchSession`).
     If the router refuses the start, it sends an `error` frame and closes the socket with 1008. The
-    frame has `error` (the message), `code`, `error_type` and an empty `doc_url` (deprecated). `code`
-    and `error_type` are the `code` and `type` of the `createSession` response for the same refusal.
+    frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. The `code` field has
+    the value of `code` in the `createSession` response for the same refusal. The `error_type` field has
+    the value of `type` in that response. The `doc_url` field has the value of `doc_url` in that
+    response.
     If the caller used all of the daily quota, the router refuses the upgrade with a 429 and `Retry-
     After`. A speech-to-speech session ends when the caller uses all of the daily quota. If the user
-    cannot open a voice session, for example a guest, the router refuses the upgrade with a 403 and the
-    code `permission_denied`.
+    cannot open a voice session, the router refuses the upgrade with a 403 and the code
+    `permission_denied`.
     The session ends when the socket closes or when the client sends `stop`. When the session ends, the
     router closes the socket. A client device can call it.
 
@@ -127,12 +129,14 @@ def sync(
     `cleared` when it discards speech that it sent before, because the person interrupted the agent.
     Tool calls and all other events go over the events socket of the session (`watchSession`).
     If the router refuses the start, it sends an `error` frame and closes the socket with 1008. The
-    frame has `error` (the message), `code`, `error_type` and an empty `doc_url` (deprecated). `code`
-    and `error_type` are the `code` and `type` of the `createSession` response for the same refusal.
+    frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. The `code` field has
+    the value of `code` in the `createSession` response for the same refusal. The `error_type` field has
+    the value of `type` in that response. The `doc_url` field has the value of `doc_url` in that
+    response.
     If the caller used all of the daily quota, the router refuses the upgrade with a 429 and `Retry-
     After`. A speech-to-speech session ends when the caller uses all of the daily quota. If the user
-    cannot open a voice session, for example a guest, the router refuses the upgrade with a 403 and the
-    code `permission_denied`.
+    cannot open a voice session, the router refuses the upgrade with a 403 and the code
+    `permission_denied`.
     The session ends when the socket closes or when the client sends `stop`. When the session ends, the
     router closes the socket. A client device can call it.
 
@@ -168,12 +172,14 @@ async def asyncio_detailed(
     `cleared` when it discards speech that it sent before, because the person interrupted the agent.
     Tool calls and all other events go over the events socket of the session (`watchSession`).
     If the router refuses the start, it sends an `error` frame and closes the socket with 1008. The
-    frame has `error` (the message), `code`, `error_type` and an empty `doc_url` (deprecated). `code`
-    and `error_type` are the `code` and `type` of the `createSession` response for the same refusal.
+    frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. The `code` field has
+    the value of `code` in the `createSession` response for the same refusal. The `error_type` field has
+    the value of `type` in that response. The `doc_url` field has the value of `doc_url` in that
+    response.
     If the caller used all of the daily quota, the router refuses the upgrade with a 429 and `Retry-
     After`. A speech-to-speech session ends when the caller uses all of the daily quota. If the user
-    cannot open a voice session, for example a guest, the router refuses the upgrade with a 403 and the
-    code `permission_denied`.
+    cannot open a voice session, the router refuses the upgrade with a 403 and the code
+    `permission_denied`.
     The session ends when the socket closes or when the client sends `stop`. When the session ends, the
     router closes the socket. A client device can call it.
 
@@ -211,12 +217,14 @@ async def asyncio(
     `cleared` when it discards speech that it sent before, because the person interrupted the agent.
     Tool calls and all other events go over the events socket of the session (`watchSession`).
     If the router refuses the start, it sends an `error` frame and closes the socket with 1008. The
-    frame has `error` (the message), `code`, `error_type` and an empty `doc_url` (deprecated). `code`
-    and `error_type` are the `code` and `type` of the `createSession` response for the same refusal.
+    frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. The `code` field has
+    the value of `code` in the `createSession` response for the same refusal. The `error_type` field has
+    the value of `type` in that response. The `doc_url` field has the value of `doc_url` in that
+    response.
     If the caller used all of the daily quota, the router refuses the upgrade with a 429 and `Retry-
     After`. A speech-to-speech session ends when the caller uses all of the daily quota. If the user
-    cannot open a voice session, for example a guest, the router refuses the upgrade with a 403 and the
-    code `permission_denied`.
+    cannot open a voice session, the router refuses the upgrade with a 403 and the code
+    `permission_denied`.
     The session ends when the socket closes or when the client sends `stop`. When the session ends, the
     router closes the socket. A client device can call it.
 

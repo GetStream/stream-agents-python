@@ -15,8 +15,10 @@ class ConnectionValidationRequest:
     """The tools for which a validate checks the granted scopes.
 
     Attributes:
-        tools (list[str] | None | Unset): The names of the tools for which the router checks the granted scopes. Each
-            name must be a tool of the connection. By default, the router checks all tools of the connection.
+        tools (list[str] | None | Unset): The names of the tools to check the granted scopes for. Leave it out to check
+            every tool the connection lists. A name may also be a tool that the provider lists only once the grant has its
+            scopes. If the app set its scopes with PUT /v1/agents/connectors/{id}/scopes, leaving it out also checks those
+            hidden tools. If you send an empty list, the router checks no tool.
     """
 
     tools: list[str] | None | Unset = UNSET

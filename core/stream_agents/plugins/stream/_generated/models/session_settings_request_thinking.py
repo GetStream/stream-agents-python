@@ -4,6 +4,7 @@ from enum import StrEnum
 class SessionSettingsRequestThinking(StrEnum):
     HIGH = "high"
     LOW = "low"
+    MAX = "max"
     MEDIUM = "medium"
     MINIMAL = "minimal"
     NONE = "none"

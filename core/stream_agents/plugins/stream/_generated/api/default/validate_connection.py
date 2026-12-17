@@ -68,6 +68,11 @@ def _parse_response(
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = ErrorResponse.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 500:
         response_500 = ErrorResponse.from_dict(response.json())
 
@@ -113,7 +118,8 @@ def sync_detailed(
     instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
     validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
     connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. A client device cannot call it.
+    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -158,7 +164,8 @@ def sync(
     instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
     validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
     connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. A client device cannot call it.
+    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -198,7 +205,8 @@ async def asyncio_detailed(
     instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
     validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
     connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. A client device cannot call it.
+    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -241,7 +249,8 @@ async def asyncio(
     instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
     validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
     connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. A client device cannot call it.
+    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.

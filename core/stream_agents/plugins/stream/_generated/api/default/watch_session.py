@@ -159,13 +159,13 @@ def sync_detailed(
     is one decision of the conversation, with the fields of a CallEvent. The decisions show why the call
     went as it did. The router also stores them: for a call that ended, get them from
     `/v1/agents/calls/{id}/events`.
-    Each `error` frame has `error` (the message), `code`, `error_type` and an empty `doc_url`
-    (deprecated), with the values of the HTTP response to the same failure. Most `error` frames also
-    have `context`, for example `tool` or `command`. A failed model has the code `model_failed`. A
-    failed database or network has the code `unavailable`. Any other failure of the router has the code
-    `internal_error`. If the prompt injection screen refuses a turn, the `error` frame has the code
-    `prompt_injection`, and the `responded` of the turn has empty text: the text that the router
-    streamed before the decision is not the answer.
+    Each `error` frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. Each
+    field has the value of the matching field in the HTTP response to the same failure. Most `error`
+    frames also have `context`, for example `tool` or `command`. A failed model has the code
+    `model_failed`. A failed database or network has the code `unavailable`. Any other failure of the
+    router has the code `internal_error`. If the prompt injection screen refuses a turn, the `error`
+    frame has the code `prompt_injection`, and the `responded` of the turn has empty text: the text that
+    the router streamed before the decision is not the answer.
     The router sends `connector_unavailable` when the session opens without an optional connector
     binding. It has `name` (the alias of the binding), `connector_id` and `reason`. Available reasons:
     "no_selection", "shared_session", "caller_unverified", "connection_unavailable",
@@ -182,10 +182,11 @@ def sync_detailed(
     claims challenge), `authorization_id`, `launch_url`, `handoff_token` and `expires_at`. A page with
     the origin of the `return_url` of the session opens `launch_url` in a popup and posts
     `handoff_token` to it, as for `createAuthorization` with that `return_url`. For a session with no
-    `return_url`, the dashboard does this. The launch page accepts the handoff only from that origin.
-    After the consent, the browser goes to the `return_url` of the session, or to the dashboard. The old
-    grant works until the step-up succeeds. After it, the same call works in the same session. While the
-    step-up is open, the router sends no second frame for calls that it refuses for the same access.
+    `return_url`, the dashboard does this. The launch page accepts the handoff from that origin, or, for
+    a native app or a loopback http `return_url`, from the fragment of `launch_url`. After the consent,
+    the browser goes to the `return_url` of the session, or to the dashboard. The old grant works until
+    the step-up succeeds. After it, the same call works in the same session. While the step-up is open,
+    the router sends no second frame for calls that it refuses for the same access.
     A persistent text session also sends `conversation_updated`, with `conversation_id` and the full
     `message`, for example `id`, `request_id`, `question_id`, `role`, `text`, `state`,
     `response_started_at`, `state_started_at`, `finished_at`, `duration_ms`, `saved`,
@@ -205,13 +206,14 @@ def sync_detailed(
     `provider` (the connector ID), `provider_name`, `title`, `message`, `url` (the launch page),
     `handoff_token` and `expires_at`. A page with the origin of the `return_url` opens `url` and posts
     `handoff_token` to it. A native app opens `url#handoff_token=<handoff_token>` in its web
-    authentication sheet. After the connection, the step runs again with `authorization.status`
-    connected and no `handoff_token`, and the call runs in the same reply. The login is declined if the
-    client sends a `tool_approval` with the `tool_call_id` and `allowed` false, or if the person refuses
-    at the provider. A consent that ends without a connection for another reason, for example with
-    another account, is failed. A consent that does not end before `expires_at` is expired. In each of
-    these cases, the step is cancelled, `authorization.status` has the reason, and the call does
-    nothing.
+    authentication sheet. A CLI's local page, on a loopback http `return_url` (localhost, 127.0.0.0/8 or
+    [::1]), opens `url#handoff_token=<handoff_token>` in the browser. After the connection, the step
+    runs again with `authorization.status` connected and no `handoff_token`, and the call runs in the
+    same reply. The login is declined if the client sends a `tool_approval` with the `tool_call_id` and
+    `allowed` false, or if the person refuses at the provider. A consent that ends without a connection
+    for another reason, for example with another account, is failed. A consent that does not end before
+    `expires_at` is expired. In each of these cases, the step is cancelled, `authorization.status` has
+    the reason, and the call does nothing.
     `tool_call.started`, `tool_call.progress` and `tool_call.finished` (`ToolCallState`) give the state
     of a call for a client to show, for each call, also for a call that another watcher runs. Each frame
     has the full state of the call: store only the last frame for each `tool_call_id`.
@@ -439,13 +441,13 @@ def sync(
     is one decision of the conversation, with the fields of a CallEvent. The decisions show why the call
     went as it did. The router also stores them: for a call that ended, get them from
     `/v1/agents/calls/{id}/events`.
-    Each `error` frame has `error` (the message), `code`, `error_type` and an empty `doc_url`
-    (deprecated), with the values of the HTTP response to the same failure. Most `error` frames also
-    have `context`, for example `tool` or `command`. A failed model has the code `model_failed`. A
-    failed database or network has the code `unavailable`. Any other failure of the router has the code
-    `internal_error`. If the prompt injection screen refuses a turn, the `error` frame has the code
-    `prompt_injection`, and the `responded` of the turn has empty text: the text that the router
-    streamed before the decision is not the answer.
+    Each `error` frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. Each
+    field has the value of the matching field in the HTTP response to the same failure. Most `error`
+    frames also have `context`, for example `tool` or `command`. A failed model has the code
+    `model_failed`. A failed database or network has the code `unavailable`. Any other failure of the
+    router has the code `internal_error`. If the prompt injection screen refuses a turn, the `error`
+    frame has the code `prompt_injection`, and the `responded` of the turn has empty text: the text that
+    the router streamed before the decision is not the answer.
     The router sends `connector_unavailable` when the session opens without an optional connector
     binding. It has `name` (the alias of the binding), `connector_id` and `reason`. Available reasons:
     "no_selection", "shared_session", "caller_unverified", "connection_unavailable",
@@ -462,10 +464,11 @@ def sync(
     claims challenge), `authorization_id`, `launch_url`, `handoff_token` and `expires_at`. A page with
     the origin of the `return_url` of the session opens `launch_url` in a popup and posts
     `handoff_token` to it, as for `createAuthorization` with that `return_url`. For a session with no
-    `return_url`, the dashboard does this. The launch page accepts the handoff only from that origin.
-    After the consent, the browser goes to the `return_url` of the session, or to the dashboard. The old
-    grant works until the step-up succeeds. After it, the same call works in the same session. While the
-    step-up is open, the router sends no second frame for calls that it refuses for the same access.
+    `return_url`, the dashboard does this. The launch page accepts the handoff from that origin, or, for
+    a native app or a loopback http `return_url`, from the fragment of `launch_url`. After the consent,
+    the browser goes to the `return_url` of the session, or to the dashboard. The old grant works until
+    the step-up succeeds. After it, the same call works in the same session. While the step-up is open,
+    the router sends no second frame for calls that it refuses for the same access.
     A persistent text session also sends `conversation_updated`, with `conversation_id` and the full
     `message`, for example `id`, `request_id`, `question_id`, `role`, `text`, `state`,
     `response_started_at`, `state_started_at`, `finished_at`, `duration_ms`, `saved`,
@@ -485,13 +488,14 @@ def sync(
     `provider` (the connector ID), `provider_name`, `title`, `message`, `url` (the launch page),
     `handoff_token` and `expires_at`. A page with the origin of the `return_url` opens `url` and posts
     `handoff_token` to it. A native app opens `url#handoff_token=<handoff_token>` in its web
-    authentication sheet. After the connection, the step runs again with `authorization.status`
-    connected and no `handoff_token`, and the call runs in the same reply. The login is declined if the
-    client sends a `tool_approval` with the `tool_call_id` and `allowed` false, or if the person refuses
-    at the provider. A consent that ends without a connection for another reason, for example with
-    another account, is failed. A consent that does not end before `expires_at` is expired. In each of
-    these cases, the step is cancelled, `authorization.status` has the reason, and the call does
-    nothing.
+    authentication sheet. A CLI's local page, on a loopback http `return_url` (localhost, 127.0.0.0/8 or
+    [::1]), opens `url#handoff_token=<handoff_token>` in the browser. After the connection, the step
+    runs again with `authorization.status` connected and no `handoff_token`, and the call runs in the
+    same reply. The login is declined if the client sends a `tool_approval` with the `tool_call_id` and
+    `allowed` false, or if the person refuses at the provider. A consent that ends without a connection
+    for another reason, for example with another account, is failed. A consent that does not end before
+    `expires_at` is expired. In each of these cases, the step is cancelled, `authorization.status` has
+    the reason, and the call does nothing.
     `tool_call.started`, `tool_call.progress` and `tool_call.finished` (`ToolCallState`) give the state
     of a call for a client to show, for each call, also for a call that another watcher runs. Each frame
     has the full state of the call: store only the last frame for each `tool_call_id`.
@@ -714,13 +718,13 @@ async def asyncio_detailed(
     is one decision of the conversation, with the fields of a CallEvent. The decisions show why the call
     went as it did. The router also stores them: for a call that ended, get them from
     `/v1/agents/calls/{id}/events`.
-    Each `error` frame has `error` (the message), `code`, `error_type` and an empty `doc_url`
-    (deprecated), with the values of the HTTP response to the same failure. Most `error` frames also
-    have `context`, for example `tool` or `command`. A failed model has the code `model_failed`. A
-    failed database or network has the code `unavailable`. Any other failure of the router has the code
-    `internal_error`. If the prompt injection screen refuses a turn, the `error` frame has the code
-    `prompt_injection`, and the `responded` of the turn has empty text: the text that the router
-    streamed before the decision is not the answer.
+    Each `error` frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. Each
+    field has the value of the matching field in the HTTP response to the same failure. Most `error`
+    frames also have `context`, for example `tool` or `command`. A failed model has the code
+    `model_failed`. A failed database or network has the code `unavailable`. Any other failure of the
+    router has the code `internal_error`. If the prompt injection screen refuses a turn, the `error`
+    frame has the code `prompt_injection`, and the `responded` of the turn has empty text: the text that
+    the router streamed before the decision is not the answer.
     The router sends `connector_unavailable` when the session opens without an optional connector
     binding. It has `name` (the alias of the binding), `connector_id` and `reason`. Available reasons:
     "no_selection", "shared_session", "caller_unverified", "connection_unavailable",
@@ -737,10 +741,11 @@ async def asyncio_detailed(
     claims challenge), `authorization_id`, `launch_url`, `handoff_token` and `expires_at`. A page with
     the origin of the `return_url` of the session opens `launch_url` in a popup and posts
     `handoff_token` to it, as for `createAuthorization` with that `return_url`. For a session with no
-    `return_url`, the dashboard does this. The launch page accepts the handoff only from that origin.
-    After the consent, the browser goes to the `return_url` of the session, or to the dashboard. The old
-    grant works until the step-up succeeds. After it, the same call works in the same session. While the
-    step-up is open, the router sends no second frame for calls that it refuses for the same access.
+    `return_url`, the dashboard does this. The launch page accepts the handoff from that origin, or, for
+    a native app or a loopback http `return_url`, from the fragment of `launch_url`. After the consent,
+    the browser goes to the `return_url` of the session, or to the dashboard. The old grant works until
+    the step-up succeeds. After it, the same call works in the same session. While the step-up is open,
+    the router sends no second frame for calls that it refuses for the same access.
     A persistent text session also sends `conversation_updated`, with `conversation_id` and the full
     `message`, for example `id`, `request_id`, `question_id`, `role`, `text`, `state`,
     `response_started_at`, `state_started_at`, `finished_at`, `duration_ms`, `saved`,
@@ -760,13 +765,14 @@ async def asyncio_detailed(
     `provider` (the connector ID), `provider_name`, `title`, `message`, `url` (the launch page),
     `handoff_token` and `expires_at`. A page with the origin of the `return_url` opens `url` and posts
     `handoff_token` to it. A native app opens `url#handoff_token=<handoff_token>` in its web
-    authentication sheet. After the connection, the step runs again with `authorization.status`
-    connected and no `handoff_token`, and the call runs in the same reply. The login is declined if the
-    client sends a `tool_approval` with the `tool_call_id` and `allowed` false, or if the person refuses
-    at the provider. A consent that ends without a connection for another reason, for example with
-    another account, is failed. A consent that does not end before `expires_at` is expired. In each of
-    these cases, the step is cancelled, `authorization.status` has the reason, and the call does
-    nothing.
+    authentication sheet. A CLI's local page, on a loopback http `return_url` (localhost, 127.0.0.0/8 or
+    [::1]), opens `url#handoff_token=<handoff_token>` in the browser. After the connection, the step
+    runs again with `authorization.status` connected and no `handoff_token`, and the call runs in the
+    same reply. The login is declined if the client sends a `tool_approval` with the `tool_call_id` and
+    `allowed` false, or if the person refuses at the provider. A consent that ends without a connection
+    for another reason, for example with another account, is failed. A consent that does not end before
+    `expires_at` is expired. In each of these cases, the step is cancelled, `authorization.status` has
+    the reason, and the call does nothing.
     `tool_call.started`, `tool_call.progress` and `tool_call.finished` (`ToolCallState`) give the state
     of a call for a client to show, for each call, also for a call that another watcher runs. Each frame
     has the full state of the call: store only the last frame for each `tool_call_id`.
@@ -992,13 +998,13 @@ async def asyncio(
     is one decision of the conversation, with the fields of a CallEvent. The decisions show why the call
     went as it did. The router also stores them: for a call that ended, get them from
     `/v1/agents/calls/{id}/events`.
-    Each `error` frame has `error` (the message), `code`, `error_type` and an empty `doc_url`
-    (deprecated), with the values of the HTTP response to the same failure. Most `error` frames also
-    have `context`, for example `tool` or `command`. A failed model has the code `model_failed`. A
-    failed database or network has the code `unavailable`. Any other failure of the router has the code
-    `internal_error`. If the prompt injection screen refuses a turn, the `error` frame has the code
-    `prompt_injection`, and the `responded` of the turn has empty text: the text that the router
-    streamed before the decision is not the answer.
+    Each `error` frame has the fields `error` (the message), `code`, `error_type` and `doc_url`. Each
+    field has the value of the matching field in the HTTP response to the same failure. Most `error`
+    frames also have `context`, for example `tool` or `command`. A failed model has the code
+    `model_failed`. A failed database or network has the code `unavailable`. Any other failure of the
+    router has the code `internal_error`. If the prompt injection screen refuses a turn, the `error`
+    frame has the code `prompt_injection`, and the `responded` of the turn has empty text: the text that
+    the router streamed before the decision is not the answer.
     The router sends `connector_unavailable` when the session opens without an optional connector
     binding. It has `name` (the alias of the binding), `connector_id` and `reason`. Available reasons:
     "no_selection", "shared_session", "caller_unverified", "connection_unavailable",
@@ -1015,10 +1021,11 @@ async def asyncio(
     claims challenge), `authorization_id`, `launch_url`, `handoff_token` and `expires_at`. A page with
     the origin of the `return_url` of the session opens `launch_url` in a popup and posts
     `handoff_token` to it, as for `createAuthorization` with that `return_url`. For a session with no
-    `return_url`, the dashboard does this. The launch page accepts the handoff only from that origin.
-    After the consent, the browser goes to the `return_url` of the session, or to the dashboard. The old
-    grant works until the step-up succeeds. After it, the same call works in the same session. While the
-    step-up is open, the router sends no second frame for calls that it refuses for the same access.
+    `return_url`, the dashboard does this. The launch page accepts the handoff from that origin, or, for
+    a native app or a loopback http `return_url`, from the fragment of `launch_url`. After the consent,
+    the browser goes to the `return_url` of the session, or to the dashboard. The old grant works until
+    the step-up succeeds. After it, the same call works in the same session. While the step-up is open,
+    the router sends no second frame for calls that it refuses for the same access.
     A persistent text session also sends `conversation_updated`, with `conversation_id` and the full
     `message`, for example `id`, `request_id`, `question_id`, `role`, `text`, `state`,
     `response_started_at`, `state_started_at`, `finished_at`, `duration_ms`, `saved`,
@@ -1038,13 +1045,14 @@ async def asyncio(
     `provider` (the connector ID), `provider_name`, `title`, `message`, `url` (the launch page),
     `handoff_token` and `expires_at`. A page with the origin of the `return_url` opens `url` and posts
     `handoff_token` to it. A native app opens `url#handoff_token=<handoff_token>` in its web
-    authentication sheet. After the connection, the step runs again with `authorization.status`
-    connected and no `handoff_token`, and the call runs in the same reply. The login is declined if the
-    client sends a `tool_approval` with the `tool_call_id` and `allowed` false, or if the person refuses
-    at the provider. A consent that ends without a connection for another reason, for example with
-    another account, is failed. A consent that does not end before `expires_at` is expired. In each of
-    these cases, the step is cancelled, `authorization.status` has the reason, and the call does
-    nothing.
+    authentication sheet. A CLI's local page, on a loopback http `return_url` (localhost, 127.0.0.0/8 or
+    [::1]), opens `url#handoff_token=<handoff_token>` in the browser. After the connection, the step
+    runs again with `authorization.status` connected and no `handoff_token`, and the call runs in the
+    same reply. The login is declined if the client sends a `tool_approval` with the `tool_call_id` and
+    `allowed` false, or if the person refuses at the provider. A consent that ends without a connection
+    for another reason, for example with another account, is failed. A consent that does not end before
+    `expires_at` is expired. In each of these cases, the step is cancelled, `authorization.status` has
+    the reason, and the call does nothing.
     `tool_call.started`, `tool_call.progress` and `tool_call.finished` (`ToolCallState`) give the state
     of a call for a client to show, for each call, also for a call that another watcher runs. Each frame
     has the full state of the call: store only the last frame for each `tool_call_id`.

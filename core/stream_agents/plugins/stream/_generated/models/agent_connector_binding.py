@@ -23,7 +23,9 @@ T = TypeVar("T", bound="AgentConnectorBinding")
 @_attrs_define
 class AgentConnectorBinding:
     """A connector whose tools an agent config can use, under an alias. The binding allows the tools in tools, each pinned
-    to a schema digest, or the tools that match tool_patterns.
+    to a schema digest, or the tools that match tool_patterns. For a tool in require_approval, if nobody can approve,
+    the router refuses the call at once. Nobody can approve in an incognito session or in a session for an MCP event. If
+    a person declines or does not answer in 10 minutes, the router does not send the call.
 
         Attributes:
             connection (AgentConnectorSelection): The connection that the tools of a binding use.
@@ -40,9 +42,7 @@ class AgentConnectorBinding:
             require_approval (list[str] | Unset): The names or glob patterns of the tools of the binding that a person must
                 approve for each call, for example create_issue or delete_*. The session user approves with tool_approval on the
                 session socket. In a channel of a chat_channels type, the writer of the message that the reply answers approves.
-                If nobody can approve, for example in an incognito session or a session for an MCP event, the router refuses the
-                call at once. If the person declines or does not answer in 10 minutes, the router does not send the call. Each
-                entry must match a tool of the binding. If sandbox is true, the list must be empty.
+                Each entry must match a tool of the binding. If sandbox is true, the list must be empty.
             required (bool | Unset): If true, a session fails if it cannot open the connector. Default: False.
             sandbox (bool | Unset): If true, code in the sandbox of the session can call the API of the connector with the
                 connection of the binding. The sandbox gets the environment variable of the sandbox block of the connector with

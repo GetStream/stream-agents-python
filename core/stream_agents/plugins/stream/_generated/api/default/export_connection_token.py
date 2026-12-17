@@ -102,8 +102,9 @@ def sync_detailed(
     if it expires soon. For an api_key connection, it is the API key. An oauth2_code connection must
     have a grant that was issued to your own OAuth client, and this client must still be the OAuth
     client of the connector. Otherwise, and for other auth schemes, the response is a 403. If the
-    connection has no credential, the response is a 409. The router records each export in the connector
-    audit as token_export. A client device cannot call it.
+    connection has no credential, the response is a 409. If the connector no longer takes the owner.type
+    of the connection, the response is a 409. The router records each export in the connector audit as
+    token_export. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -139,8 +140,9 @@ def sync(
     if it expires soon. For an api_key connection, it is the API key. An oauth2_code connection must
     have a grant that was issued to your own OAuth client, and this client must still be the OAuth
     client of the connector. Otherwise, and for other auth schemes, the response is a 403. If the
-    connection has no credential, the response is a 409. The router records each export in the connector
-    audit as token_export. A client device cannot call it.
+    connection has no credential, the response is a 409. If the connector no longer takes the owner.type
+    of the connection, the response is a 409. The router records each export in the connector audit as
+    token_export. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -171,8 +173,9 @@ async def asyncio_detailed(
     if it expires soon. For an api_key connection, it is the API key. An oauth2_code connection must
     have a grant that was issued to your own OAuth client, and this client must still be the OAuth
     client of the connector. Otherwise, and for other auth schemes, the response is a 403. If the
-    connection has no credential, the response is a 409. The router records each export in the connector
-    audit as token_export. A client device cannot call it.
+    connection has no credential, the response is a 409. If the connector no longer takes the owner.type
+    of the connection, the response is a 409. The router records each export in the connector audit as
+    token_export. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -206,8 +209,9 @@ async def asyncio(
     if it expires soon. For an api_key connection, it is the API key. An oauth2_code connection must
     have a grant that was issued to your own OAuth client, and this client must still be the OAuth
     client of the connector. Otherwise, and for other auth schemes, the response is a 403. If the
-    connection has no credential, the response is a 409. The router records each export in the connector
-    audit as token_export. A client device cannot call it.
+    connection has no credential, the response is a 409. If the connector no longer takes the owner.type
+    of the connection, the response is a 409. The router records each export in the connector audit as
+    token_export. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
