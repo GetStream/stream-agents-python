@@ -12,15 +12,15 @@ T = TypeVar("T", bound="ConnectorProviderAppFields")
 
 @_attrs_define
 class ConnectorProviderAppFields:
-    """The provider app of the customer that the router uses to verify the events of a channel.
+    """Your own app at the provider. The router checks the events of this app with its signing secret.
 
     Attributes:
         verify_token (bool): If true, the provider checks the events URL with a verify token before it sends events, as
             Meta does for a webhook. Use your provider_app_id as the token.
         events_url_prefix (str | Unset): The URL where your provider app sends events, without the ID of the app:
             ROUTER_PUBLIC_URL followed by /v1/connectors/events/{id}/, where {id} is the ID of the connector. Add your
-            provider_app_id at the end. For a Meta app, it is the Callback URL of the webhook. It is absent if
-            ROUTER_PUBLIC_URL is not set.
+            provider_app_id at the end. For a Meta app, it is the Callback URL of the webhook. For a Slack app, it is the
+            Request URL under Event Subscriptions. It is absent if ROUTER_PUBLIC_URL is not set.
         id_description (str | Unset): Where a person finds the app ID at the provider. It is absent if the manifest does
             not give it.
         id_label (str | Unset): The name of the app ID at the provider, for example Meta App ID. It is absent if the

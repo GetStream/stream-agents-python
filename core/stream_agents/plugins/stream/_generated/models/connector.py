@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.connection_owner_type import ConnectionOwnerType
 from ..models.connector_rate_limit_scope import ConnectorRateLimitScope
 from ..types import UNSET, Unset
 
@@ -43,13 +44,15 @@ class Connector:
         schemes (list[str] | None): The auth schemes that a connection can use, for example oauth2_code.
         scopes (list[str] | None): The scopes that a consent requests.
         sources (list[ConnectorSource]): Deprecated: use tool_sources.
+        owners (list[ConnectionOwnerType]): The owner types that a connection to the connector can have. When you create
+            a connection, set owner.type to one of them.
         tool_sources (list[ConnectorSource] | Unset): The sources of the tools of the connector. Each item shows only
             the kind of the source. A custom connector with endpoint has a source of the kind mcp. A custom connector with
             http has a source of the kind http.
         category (str | Unset):
         description (str | Unset):
-        provider_app (ConnectorProviderAppFields | Unset): The provider app of the customer that the router uses to
-            verify the events of a channel.
+        provider_app (ConnectorProviderAppFields | Unset): Your own app at the provider. The router checks the events of
+            this app with its signing secret.
         redirect_uri (str | Unset): The redirect URI to register in the OAuth client at the provider. After a consent,
             the provider sends the browser to this URI. Only a connector with the scheme oauth2_code has it. It is absent if
             this deployment has no public URL.
@@ -93,6 +96,7 @@ class Connector:
     schemes: list[str] | None
     scopes: list[str] | None
     sources: list[ConnectorSource]
+    owners: list[ConnectionOwnerType]
     tool_sources: list[ConnectorSource] | Unset = UNSET
     category: str | Unset = UNSET
     description: str | Unset = UNSET
@@ -155,6 +159,11 @@ class Connector:
         for sources_item_data in self.sources:
             sources_item = sources_item_data.to_dict()
             sources.append(sources_item)
+
+        owners = []
+        for owners_item_data in self.owners:
+            owners_item = owners_item_data.value
+            owners.append(owners_item)
 
         tool_sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tool_sources, Unset):
@@ -227,6 +236,7 @@ class Connector:
                 "schemes": schemes,
                 "scopes": scopes,
                 "sources": sources,
+                "owners": owners,
             }
         )
         if tool_sources is not UNSET:
@@ -350,6 +360,13 @@ class Connector:
 
             sources.append(sources_item)
 
+        owners = []
+        _owners = d.pop("owners")
+        for owners_item_data in _owners:
+            owners_item = ConnectionOwnerType._decode(owners_item_data)
+
+            owners.append(owners_item)
+
         _tool_sources = d.pop("tool_sources", UNSET)
         tool_sources: list[ConnectorSource] | Unset = UNSET
         if _tool_sources is not UNSET:
@@ -430,6 +447,7 @@ class Connector:
             schemes=schemes,
             scopes=scopes,
             sources=sources,
+            owners=owners,
             tool_sources=tool_sources,
             category=category,
             description=description,

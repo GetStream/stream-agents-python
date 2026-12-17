@@ -20,9 +20,9 @@ class Authorization:
         expires_at (datetime.datetime): The time when the consent expires, 10 minutes after it started. After this time,
             the router refuses the handoff and the callback.
         handoff_token (str): The token for the launch page. Send it to the page with postMessage from the origin of
-            return_url or of the dashboard. Do not put it in a query string. A native app puts it in the fragment of
-            launch_url. The router binds the consent to the first browser that sends the token, and refuses a second
-            handoff.
+            return_url or of the dashboard. Do not put it in a query string. A native app, or the local page of a CLI with
+            an http loopback return_url, puts it in the fragment of launch_url. The router binds the consent to the first
+            browser that sends the token, and refuses a second handoff.
         id (str): The ID of the consent.
         kind (AuthorizationKind): The kind of consent. With consent, the connection is pending. With reconnect, the
             connection was connected before. If it has a provider account, the consent must return the same account.

@@ -23,8 +23,6 @@ class TtsOptions:
     model that supports it.
 
         Attributes:
-            chunk_schedule (list[int] | Unset): A chunk schedule for a live voice, as character counts. If you set it, the
-                router selects only a model that supports a chunk schedule.
             data_policy (DataPolicy | Unset): The data rules of a request. The router sends the request only to a model
                 whose declared data handling meets these rules and the rules of your organization and app. Otherwise, it refuses
                 the request.
@@ -59,7 +57,6 @@ class TtsOptions:
                 volume.
     """
 
-    chunk_schedule: list[int] | Unset = UNSET
     data_policy: DataPolicy | Unset = UNSET
     emotion: str | Unset = UNSET
     format_: str | Unset = UNSET
@@ -77,10 +74,6 @@ class TtsOptions:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        chunk_schedule: list[int] | Unset = UNSET
-        if not isinstance(self.chunk_schedule, Unset):
-            chunk_schedule = self.chunk_schedule
-
         data_policy: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data_policy, Unset):
             data_policy = self.data_policy.to_dict()
@@ -122,8 +115,6 @@ class TtsOptions:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if chunk_schedule is not UNSET:
-            field_dict["chunk_schedule"] = chunk_schedule
         if data_policy is not UNSET:
             field_dict["data_policy"] = data_policy
         if emotion is not UNSET:
@@ -162,8 +153,6 @@ class TtsOptions:
         from ..models.tts_options_pronunciations import TtsOptionsPronunciations
 
         d = dict(src_dict)
-        chunk_schedule = cast(list[int], d.pop("chunk_schedule", UNSET))
-
         _data_policy = d.pop("data_policy", UNSET)
         data_policy: DataPolicy | Unset
         if isinstance(_data_policy, Unset):
@@ -208,7 +197,6 @@ class TtsOptions:
         volume = d.pop("volume", UNSET)
 
         tts_options = cls(
-            chunk_schedule=chunk_schedule,
             data_policy=data_policy,
             emotion=emotion,
             format_=format_,

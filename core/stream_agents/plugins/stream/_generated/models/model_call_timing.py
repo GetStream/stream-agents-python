@@ -14,28 +14,30 @@ T = TypeVar("T", bound="ModelCallTiming")
 
 @_attrs_define
 class ModelCallTiming:
-    """
-    Attributes:
-        model (str):
-        provider (str):
-        started_at (datetime.datetime):
-        success (bool):
-        duration_ms (float | Unset): The time from the request to the complete response or to the failure.
-        error_code (str | Unset): The reason that the request did not complete. It is absent if success is true. With
-            cancelled, the router stopped the request before its end, for example after a barge-in. With timeout, the
-            request did not complete in its time limit. With key_refused, the vendor refused the key of the app (BYOK), and
-            the router then used its own instance of the model. With refused, the prompt injection screen refused the
-            response. The codes cancelled, refused and key_refused do not count against the health of the provider. A
-            failure on a key of the app does not count either. Every other code counts against the health of the provider.
-        error_message (str | Unset): The text of the failure. It is absent if success is true. For a provider that
-            answered with an error, it is the start of the response body. The router removes bearer tokens, API keys,
-            authorization headers and URL credentials, and cuts a long text. It is absent for a failure with no text and for
-            old requests.
-        input_tokens (int | Unset):
-        operation_id (str | Unset): The response ID of the operation. Retries can have the same ID.
-        output_tokens (int | Unset):
-        purpose (str | Unset): The purpose of the request, for example "reply", "flow" or "subagent".
-        ttft_ms (float | Unset): The time from the request to the first token.
+    """One model request of a turn. The error codes cancelled, refused and key_refused do not count against the health of
+    the provider. A failure on a key of the app does not count either. Every other error code counts against the health
+    of the provider.
+
+        Attributes:
+            model (str):
+            provider (str):
+            started_at (datetime.datetime):
+            success (bool):
+            duration_ms (float | Unset): The time from the request to the complete response or to the failure.
+            error_code (str | Unset): The reason that the request did not complete. It is absent if success is true. With
+                cancelled, the router stopped the request before its end, for example after a barge-in. With timeout, the
+                request did not complete within its time limit. With key_refused, the vendor refused the key of the app (BYOK).
+                The router then used its own instance of the model. With refused, the prompt injection screen refused the
+                response.
+            error_message (str | Unset): The text of the failure. It is absent if success is true. For a provider that
+                answered with an error, it is the start of the response body. The router removes bearer tokens, API keys,
+                authorization headers and URL credentials, and cuts a long text. It is absent for a failure with no text and for
+                old requests.
+            input_tokens (int | Unset):
+            operation_id (str | Unset): The response ID of the operation. Retries can have the same ID.
+            output_tokens (int | Unset):
+            purpose (str | Unset): The purpose of the request, for example "reply", "flow" or "subagent".
+            ttft_ms (float | Unset): The time from the request to the first token.
     """
 
     model: str
