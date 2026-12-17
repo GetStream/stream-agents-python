@@ -112,9 +112,9 @@ class OutboundCall(ABC):
     async def press_digits(self, digits: str) -> None:
         """Press keys on the call, for example to get through a phone menu.
 
-        It works on a call from `calls.create` or `Agent.outbound_call`. It doesn't
-        work on the call that `transfer` returns, because the router doesn't report
-        the phone provider of that call.
+        The router finds the call by its phone provider, `vendor`. The call to the
+        new number in a transfer has an empty `vendor`, because the router doesn't
+        report the phone provider of that call, so keys can't be pressed on it.
 
         Args:
             digits: The keys to press: 0-9, A-D, * and #. "w" is a short pause and
