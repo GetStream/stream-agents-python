@@ -7,7 +7,54 @@ phone API belongs to the acceleration backend and not to the core.
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional, Protocol
+from typing import Literal, Optional, Protocol
+
+
+@dataclass(frozen=True)
+class Voicemail:
+    """An action to perform when an outbound call reaches voicemail.
+
+    Create it with `Voicemail.hang_up()` or `Voicemail.leave_message(...)`. The router
+    does the action, so it works only with a pipeline that runs remotely, such as
+    `Agent(config=...)`.
+
+    Attributes:
+        action: With "hang_up", the agent ends the call and says nothing. With
+            "leave_message", the agent says `message` after the greeting of the
+            machine, then ends the call.
+        message: The words that the agent says to the machine. It is empty for
+            "hang_up".
+    """
+
+    action: Literal["hang_up", "leave_message"]
+    message: str = ""
+
+    @classmethod
+    def hang_up(cls) -> "Voicemail":
+        """End the call without a message when the call reaches voicemail."""
+        return cls(action="hang_up")
+
+    @classmethod
+    def leave_message(cls, message: str) -> "Voicemail":
+        """Leave a message when the call reaches voicemail, then end the call.
+
+        The agent says the message after the greeting of the machine. The router
+        refuses this action for a speech-to-speech agent, because the model doesn't
+        say the message word for word. Use `Voicemail.hang_up()` for such an agent.
+
+        Args:
+            message: The words that the agent says, from 1 to 1000 characters. It must
+                not be only spaces.
+
+        Raises:
+            ValueError: If the message is empty, only spaces, or longer than 1000
+                characters.
+        """
+        if not message.strip() or len(message) > 1000:
+            raise ValueError(
+                "a voicemail message must have 1 to 1000 characters, not only spaces"
+            )
+        return cls(action="leave_message", message=message)
 
 
 @dataclass
@@ -68,6 +115,19 @@ class OutboundCall(ABC):
 
         Returns:
             The second call, from `from_` to `to`.
+        """
+
+    @abstractmethod
+    async def press_digits(self, digits: str) -> None:
+        """Press keys on the call, for example to get through a phone menu.
+
+        The router finds the call by its phone provider, `vendor`. The call to the
+        new number in a transfer has an empty `vendor`, because the router doesn't
+        report the phone provider of that call, so keys can't be pressed on it.
+
+        Args:
+            digits: The keys to press: 0-9, A-D, * and #. "w" is a short pause and
+                "W" is a long pause, for example "ww1#".
         """
 
 
@@ -144,6 +204,7 @@ class PhoneCallsAPI(ABC):
         initial_digits: str = "",
         headers: Optional[dict[str, str]] = None,
         custom: Optional[dict[str, str]] = None,
+        detect_voicemail: bool = False,
     ) -> OutboundCall:
         """Create an outbound phone call.
 

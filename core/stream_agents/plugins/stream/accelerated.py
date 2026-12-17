@@ -17,6 +17,7 @@ from stream_agents.core.llm.llm import (
     ImageContent,
 )
 from stream_agents.core.llm.remote import (
+    MAX_RING_SECONDS,
     RemoteCall,
     RemoteEvent,
     RemoteFile,
@@ -42,6 +43,8 @@ from ._generated.models import (
     SessionTool,
     SessionToolParameters,
     SessionVideo,
+    SessionVoicemail,
+    VoicemailAction,
 )
 from ._generated.types import UNSET, Unset
 from ._socket import Socket
@@ -61,10 +64,6 @@ logger = logging.getLogger(__name__)
 # USER_KEY is the memory filter key naming who the memories are about. Everything else in
 # the filter narrows recall; this one is what recall is keyed by.
 USER_KEY = "user_id"
-
-# MAX_RING_SECONDS is the longest an outbound call can ring and still be inside the
-# router's start timeout for a phone session.
-MAX_RING_SECONDS = 60
 
 
 class Accelerated(OmniLLM):
@@ -451,6 +450,13 @@ class Accelerated(OmniLLM):
         session_phone = SessionPhone(number=phone.number)
         if phone.vendor_call_id:
             session_phone.vendor_call_id = phone.vendor_call_id
+        if phone.vendor:
+            session_phone.vendor = phone.vendor
+        if phone.voicemail is not None:
+            voicemail = SessionVoicemail(action=VoicemailAction(phone.voicemail.action))
+            if phone.voicemail.message:
+                voicemail.message = phone.voicemail.message
+            session_phone.voicemail = voicemail
         return session_phone
 
     def _tools(self) -> list[SessionTool]:

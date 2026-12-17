@@ -39,6 +39,7 @@ from ..llm import events as llm_events
 from ..llm.llm import LLM, AudioLLM, VideoLLM, ImageContent
 from ..llm.realtime import Realtime
 from ..llm.remote import (
+    MAX_RING_SECONDS,
     KnowledgeBase,
     RemoteCall,
     RemotePhone,
@@ -60,7 +61,7 @@ from ..processors.base_processor import (
 from ..processors.observations import ObservationBuffer
 from ..profiling import Profiler
 from ..stt.stt import STT
-from ..phone import InboundCall, OutboundCall, Phone
+from ..phone import InboundCall, OutboundCall, Phone, Voicemail
 from ..tts.tts import TTS
 from ..turn_detection import TurnDetector
 from ..utils.audio_filter import AudioFilter, FirstSpeakerWinsFilter
@@ -990,6 +991,7 @@ class Agent:
         initial_digits: str = "",
         headers: Optional[dict[str, str]] = None,
         custom: Optional[dict[str, str]] = None,
+        voicemail: Optional[Voicemail] = None,
         wait_for_end: bool = True,
         timezone: str = "",
     ) -> AsyncIterator[OutboundCall]:
@@ -1022,6 +1024,15 @@ class Agent:
                 supports them, and a provider that doesn't rejects the call.
             custom: Custom key-value data to attach to the call. The agent in the call
                 can read it.
+            voicemail: An action to perform when the call reaches voicemail, for example
+                `Voicemail.leave_message("Please call us back.")`. When it is set, the
+                phone provider detects when the call reaches voicemail. Only a remote
+                pipeline, such as `Agent(config=...)`, supports it, and only with a
+                `ring_timeout` of 60 seconds or lower. A speech-to-speech
+                agent can use only `Voicemail.hang_up()`. The router refuses
+                `leave_message` for such an agent when the router creates the session.
+                The session is created after the call is requested, so the phone rings
+                even though the router refuses the session.
             wait_for_end: If True, leaving the block waits until the call ends. If False,
                 the agent hangs up as soon as the body of the block is done.
             timezone: The IANA time zone of the person being called, for example
@@ -1034,10 +1045,26 @@ class Agent:
                 provider.
 
         Raises:
-            ValueError: If the agent was created without a `phone`, or if `call_type` is
-                set to a type other than "agent".
+            ValueError: If the agent was created without a `phone`, if `call_type` is
+                set to a type other than "agent", or if `voicemail` is set for a
+                pipeline that doesn't run remotely or with a `ring_timeout` over 60
+                seconds.
         """
         _remote_only(self.llm, timezone)
+        if voicemail is not None and not isinstance(self.llm, RemotePipeline):
+            raise ValueError(
+                "voicemail handling is available only for remote pipelines, "
+                "e.g. Agent(config=...)"
+            )
+        if (
+            voicemail is not None
+            and ring_timeout is not None
+            and ring_timeout > MAX_RING_SECONDS
+        ):
+            raise ValueError(
+                "voicemail handling is available only for a ring_timeout of "
+                f"{MAX_RING_SECONDS} seconds or lower"
+            )
         if self.phone is None:
             raise ValueError(
                 "an outbound call needs a phone to make it; pass phone= to Agent, "
@@ -1058,6 +1085,7 @@ class Agent:
             initial_digits=initial_digits,
             headers=headers,
             custom=custom,
+            detect_voicemail=voicemail is not None,
         )
         self.logger.info("ringing %s from %s, call %s", to, from_, call.id)
 
@@ -1071,6 +1099,8 @@ class Agent:
                 number=from_,
                 vendor_call_id=phone_call.vendor_call_id,
                 ring_timeout=ring_timeout,
+                vendor=phone_call.vendor,
+                voicemail=voicemail,
             ),
             timezone=timezone,
         ):

@@ -9,7 +9,13 @@ from typing import (
 )
 
 from ..harness import Harness
+from ..phone import Voicemail
 from .llm import ImageContent
+
+# MAX_RING_SECONDS is the longest an outbound call can ring and still be inside the
+# router's start timeout for a phone session.
+MAX_RING_SECONDS = 60
+
 
 RemoteEventType = Literal[
     "participant_joined",
@@ -42,11 +48,16 @@ class RemotePhone:
             that dialed for an outbound one.
         vendor_call_id: The outbound leg at the vendor. Empty for an inbound call.
         ring_timeout: How long an outbound call was told to ring, in seconds.
+        vendor: The phone provider of an outbound call. Empty for an inbound call.
+        voicemail: An action to perform when an outbound call reaches voicemail. None
+            means that the agent continues the call as with a person.
     """
 
     number: str
     vendor_call_id: str = ""
     ring_timeout: Optional[float] = None
+    vendor: str = ""
+    voicemail: Optional[Voicemail] = None
 
 
 @dataclass
