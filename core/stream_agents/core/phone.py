@@ -43,8 +43,17 @@ class Voicemail:
         say the message word for word. Use `Voicemail.hang_up()` for such an agent.
 
         Args:
-            message: The words that the agent says. It must not be empty.
+            message: The words that the agent says, from 1 to 1000 characters. It must
+                not be only spaces.
+
+        Raises:
+            ValueError: If the message is empty, only spaces, or longer than 1000
+                characters.
         """
+        if not message.strip() or len(message) > 1000:
+            raise ValueError(
+                "a voicemail message must have 1 to 1000 characters, not only spaces"
+            )
         return cls(action="leave_message", message=message)
 
 

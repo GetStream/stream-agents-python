@@ -12,6 +12,11 @@ from ..harness import Harness
 from ..phone import Voicemail
 from .llm import ImageContent
 
+# MAX_RING_SECONDS is the longest an outbound call can ring and still be inside the
+# router's start timeout for a phone session.
+MAX_RING_SECONDS = 60
+
+
 RemoteEventType = Literal[
     "participant_joined",
     "participant_left",

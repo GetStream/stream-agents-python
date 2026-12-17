@@ -1194,6 +1194,34 @@ class TestAgent:
         assert phone.calls.terms is None
         assert edge.created_calls == []
 
+    async def test_voicemail_with_a_ring_timeout_over_60_seconds_is_refused_before_the_phone_rings(
+        self,
+    ):
+        # A session for a call that rings longer than 60 seconds has no phone data, so
+        # the router would not get the voicemail action and the agent would talk to the
+        # machine.
+        phone = DummyPhone()
+        edge = DummyEdge()
+        agent = Agent(
+            llm=DummyRemotePipeline(),
+            edge=edge,
+            agent_user=User(name="test"),
+            phone=phone,
+        )
+
+        with pytest.raises(ValueError, match="60 seconds or lower"):
+            async with agent.outbound_call(
+                from_="+17195551234",
+                to="+13035559876",
+                ring_timeout=61,
+                voicemail=Voicemail.hang_up(),
+                wait_for_end=False,
+            ):
+                pass
+
+        assert phone.calls.terms is None
+        assert edge.created_calls == []
+
     async def test_answering_tells_the_pipeline_which_number_rang(self):
         llm = DummyRemotePipeline()
         agent = Agent(llm=llm, edge=DummyEdge(), agent_user=User(name="test"))
