@@ -44,8 +44,8 @@ class RemotePhone:
         vendor_call_id: The outbound leg at the vendor. Empty for an inbound call.
         ring_timeout: How long an outbound call was told to ring, in seconds.
         vendor: The phone provider of an outbound call. Empty for an inbound call.
-        voicemail: What the agent does when an answering machine answers an outbound
-            call. None means that answering machines get no special handling.
+        voicemail: An action to perform when an outbound call reaches voicemail. None
+            means that answering machines get no special handling.
     """
 
     number: str

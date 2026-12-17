@@ -12,7 +12,7 @@ from typing import Literal, Optional, Protocol
 
 @dataclass(frozen=True)
 class Voicemail:
-    """What the agent does when an answering machine answers an outbound call.
+    """An action to perform when an outbound call reaches voicemail.
 
     Create it with `Voicemail.hang_up()` or `Voicemail.leave_message(...)`. The router
     does the action, so it works only with a pipeline that runs remotely, such as

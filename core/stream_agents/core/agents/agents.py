@@ -1023,7 +1023,7 @@ class Agent:
                 supports them, and a provider that doesn't rejects the call.
             custom: Custom key-value data to attach to the call. The agent in the call
                 can read it.
-            voicemail: What the agent does when an answering machine answers, for
+            voicemail: An action to perform when the call reaches voicemail, for
                 example `Voicemail.leave_message("Please call us back.")`. When it is
                 set, the phone provider is asked to detect answering machines. Only a
                 remote pipeline, such as `Agent(config=...)`, supports it. A
