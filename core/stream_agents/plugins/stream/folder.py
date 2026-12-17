@@ -770,7 +770,7 @@ def _tools(path: Path, value: object) -> list[ToolGroupSettings] | None:
         raise ValueError(
             f"{path}: tools is a list of groups, each with a name and its tools, such as "
             "- {name: booking, loading: full, tools: [lookup_booking]}; progressive: true "
-            "is now loading: summary, and output_retention moves onto each group and connector"
+            "is now loading: summary, and output_retention moves onto each group"
         )
     if not isinstance(value, list):
         raise ValueError(f"{path}: tools must be a list of groups")
