@@ -26,6 +26,7 @@ from stream_agents.core.llm.remote import (
     RemoteFile,
     RemotePipelineError,
 )
+from stream_agents.core.phone import Voicemail
 from stream_agents.plugins import stream, getstream
 
 SETTLE = 2.0
@@ -313,17 +314,65 @@ class TestAccelerated:
 
         assert created["phone"] == {"number": "+15125550100"}
 
-    async def test_an_outbound_call_sends_the_number_and_the_vendor_call_id(
+    async def test_an_outbound_call_sends_the_number_the_vendor_and_the_vendor_call_id(
+        self, router: Router, llm: stream.Accelerated
+    ):
+        # The agent's press tool finds the call at its phone provider, and without the
+        # vendor it fails (AI-5049).
+        created = await self._created_for(
+            router,
+            llm,
+            "agent",
+            RemotePhone(
+                number="+15125550100",
+                vendor_call_id="CA123",
+                ring_timeout=60,
+                vendor="twilio",
+            ),
+        )
+
+        assert created["phone"] == {
+            "number": "+15125550100",
+            "vendor": "twilio",
+            "vendor_call_id": "CA123",
+        }
+
+    async def test_a_voicemail_message_reaches_the_session(
         self, router: Router, llm: stream.Accelerated
     ):
         created = await self._created_for(
             router,
             llm,
             "agent",
-            RemotePhone(number="+15125550100", vendor_call_id="CA123", ring_timeout=60),
+            RemotePhone(
+                number="+15125550100",
+                vendor_call_id="CA123",
+                vendor="twilio",
+                voicemail=Voicemail.leave_message("Please call us back."),
+            ),
         )
 
-        assert created["phone"] == {"number": "+15125550100", "vendor_call_id": "CA123"}
+        assert created["phone"]["voicemail"] == {
+            "action": "leave_message",
+            "message": "Please call us back.",
+        }
+
+    async def test_hanging_up_at_voicemail_sends_no_message(
+        self, router: Router, llm: stream.Accelerated
+    ):
+        created = await self._created_for(
+            router,
+            llm,
+            "agent",
+            RemotePhone(
+                number="+15125550100",
+                vendor_call_id="CA123",
+                vendor="twilio",
+                voicemail=Voicemail.hang_up(),
+            ),
+        )
+
+        assert created["phone"]["voicemail"] == {"action": "hang_up"}
 
     async def test_a_call_held_by_its_call_name_sends_no_phone(
         self, router: Router, llm: stream.Accelerated

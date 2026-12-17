@@ -9,6 +9,7 @@ from typing import (
 )
 
 from ..harness import Harness
+from ..phone import Voicemail
 from .llm import ImageContent
 
 RemoteEventType = Literal[
@@ -42,11 +43,16 @@ class RemotePhone:
             that dialed for an outbound one.
         vendor_call_id: The outbound leg at the vendor. Empty for an inbound call.
         ring_timeout: How long an outbound call was told to ring, in seconds.
+        vendor: The phone provider of an outbound call. Empty for an inbound call.
+        voicemail: What the agent does when an answering machine answers an outbound
+            call. None means that answering machines get no special handling.
     """
 
     number: str
     vendor_call_id: str = ""
     ring_timeout: Optional[float] = None
+    vendor: str = ""
+    voicemail: Optional[Voicemail] = None
 
 
 @dataclass

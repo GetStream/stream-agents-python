@@ -42,6 +42,8 @@ from ._generated.models import (
     SessionTool,
     SessionToolParameters,
     SessionVideo,
+    SessionVoicemail,
+    VoicemailAction,
 )
 from ._generated.types import UNSET, Unset
 from ._socket import Socket
@@ -451,6 +453,13 @@ class Accelerated(OmniLLM):
         session_phone = SessionPhone(number=phone.number)
         if phone.vendor_call_id:
             session_phone.vendor_call_id = phone.vendor_call_id
+        if phone.vendor:
+            session_phone.vendor = phone.vendor
+        if phone.voicemail is not None:
+            voicemail = SessionVoicemail(action=VoicemailAction(phone.voicemail.action))
+            if phone.voicemail.message:
+                voicemail.message = phone.voicemail.message
+            session_phone.voicemail = voicemail
         return session_phone
 
     def _tools(self) -> list[SessionTool]:
