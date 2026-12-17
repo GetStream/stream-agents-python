@@ -139,7 +139,7 @@ internal APIs. If no tool group contains the tool, `sessions.create` raises `Rou
 status 400 and code `tool_not_configured`. See
 [Tool calling and dispatch](https://getstream.io/agents/docs/tool-calling-and-dispatch/?server=python).
 
-### 5. Talk to the agent by voice
+### 5. Call the agent
 
 `voice.start` makes the agent join the Stream call of the session, `agent:<session id>`. Send
 the session ID to your client app. The app joins the same call with a user token (step 6) and
