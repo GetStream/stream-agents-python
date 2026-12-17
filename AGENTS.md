@@ -40,6 +40,7 @@ Write plain technical English for a reader who doesn't know this codebase. Clari
 - **No punchy closers or aphorisms** ("nothing is lost", "None of that is fast"). If there is a fact behind one, state it literally.
 - **Comment WHY, not WHAT.** Don't narrate edits or the task.
 - **Facts:** describe only behavior that the code has. For router behavior, check the router code in [GetStream/Agents](https://github.com/GetStream/Agents) (for example, what a response contains and when a call returns).
+- **Exception messages:** state the limit that the caller hit, not how the code works inside. Write "voicemail handling is available only for remote pipelines", not "voicemail handling is done by a pipeline that runs remotely": the first tells the caller what is not allowed, and the second states a fact from which the caller must work out the error. When the fix is not obvious, add it after the limit ("…, e.g. Agent(config=...)").
 - **Avoid:** robust, seamless, comprehensive, leverage, utilize, "This function".
 - **No "place"/"placed" for phone calls** in names, docstrings, comments, log messages and error messages. Write "make a call" or "create a call", `phone_call` for a local variable, and "response" for what the router returns. Generated names (`PlacedCall`, `place_phone_call`) stay.
 
