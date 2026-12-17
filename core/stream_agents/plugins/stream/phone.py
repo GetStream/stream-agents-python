@@ -147,7 +147,7 @@ class OutboundCall(BaseCall, core_phone.OutboundCall):
             raise RuntimeError(response.error.message)
 
         # The digits are not logged, because they can be a PIN.
-        logger.info("pressed digits on vendor call %s", self.vendor_call_id)
+        logger.info("pressed digits on phone call %s", self.vendor_call_id)
 
 
 @dataclass(kw_only=True)
@@ -214,8 +214,9 @@ class PhoneCalls(core_phone.PhoneCallsAPI):
 
         Raises:
             RuntimeError: If the router rejects the call. The message contains the reason
-                that the router gives. A phone provider that doesn't support one of the
-                options rejects the call instead of ignoring the option.
+                that the router gives. A phone provider that doesn't support
+                `ring_timeout`, `initial_digits` or `headers` rejects the call instead of
+                ignoring the option.
         """
         request = PlaceCallRequest(from_=from_, to=to)
         if session_id:

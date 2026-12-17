@@ -299,8 +299,8 @@ class TestPhone:
     async def test_pressed_digits_reach_the_router_for_that_call_and_vendor(
         self, router: Router, phone: stream.Phone
     ):
-        # The router finds the call by its vendor_call_id at the named vendor, and
-        # refuses the request without the vendor.
+        # The router finds the call by its vendor_call_id at its phone provider, and
+        # refuses the request without `vendor`.
         phone_call = await phone.calls.create(from_="+17195551234", to="+13035559876")
 
         await phone_call.press_digits("ww1#")
