@@ -37,7 +37,12 @@ from stream_agents.core.processors.base_processor import (
     VideoProcessorPublisher,
 )
 from stream_agents.core.stt import STT as BaseSTT
-from stream_agents.core.phone import InboundCall, OutboundCall, PhoneCallsAPI
+from stream_agents.core.phone import (
+    InboundCall,
+    OutboundCall,
+    PhoneCallsAPI,
+    Voicemail,
+)
 from stream_agents.core.tts import TTS
 from stream_agents.core.turn_detection import TurnDetector
 from stream_agents.core.utils.audio_filter import FirstSpeakerWinsFilter
@@ -1104,6 +1109,8 @@ class TestAgent:
         assert terms["session_id"] == "support-line"
         assert terms["ring_timeout"] == 20.0
         assert terms["initial_digits"] == "ww1234#"
+        # A call without voicemail handling doesn't ask the provider to detect machines.
+        assert terms["detect_voicemail"] is False
 
     async def test_an_outbound_call_tells_the_pipeline_it_is_a_phone_call(self):
         llm = DummyRemotePipeline()
@@ -1124,8 +1131,66 @@ class TestAgent:
 
         assert llm.joined is not None
         assert llm.joined.phone == RemotePhone(
-            number="+17195551234", vendor_call_id="CA123", ring_timeout=20.0
+            number="+17195551234",
+            vendor_call_id="CA123",
+            ring_timeout=20.0,
+            vendor="twilio",
         )
+
+    async def test_an_outbound_call_with_voicemail_detects_machines_and_tells_the_pipeline(
+        self,
+    ):
+        # Detection alone does nothing: the router does the action only from the session.
+        llm = DummyRemotePipeline()
+        phone = DummyPhone()
+        agent = Agent(
+            llm=llm, edge=DummyEdge(), agent_user=User(name="test"), phone=phone
+        )
+        voicemail = Voicemail.leave_message("Please call us back.")
+
+        async with agent.outbound_call(
+            from_="+17195551234",
+            to="+13035559876",
+            voicemail=voicemail,
+            wait_for_end=False,
+        ):
+            pass
+
+        assert phone.calls.terms is not None
+        assert phone.calls.terms["detect_voicemail"] is True
+        assert llm.joined is not None
+        assert llm.joined.phone == RemotePhone(
+            number="+17195551234",
+            vendor_call_id="CA123",
+            vendor="twilio",
+            voicemail=voicemail,
+        )
+
+    async def test_voicemail_for_a_pipeline_that_runs_here_is_refused_before_the_phone_rings(
+        self,
+    ):
+        # Only the router does the voicemail action, so with a local pipeline a machine
+        # would get no action, and a refusal after the phone rings would be too late.
+        phone = DummyPhone()
+        edge = DummyEdge()
+        agent = Agent(
+            llm=DummyLLM(),
+            tts=DummyTTS(),
+            edge=edge,
+            agent_user=User(name="test"),
+            phone=phone,
+        )
+
+        with pytest.raises(ValueError, match="runs remotely"):
+            async with agent.outbound_call(
+                from_="+17195551234",
+                to="+13035559876",
+                voicemail=Voicemail.hang_up(),
+            ):
+                pass
+
+        assert phone.calls.terms is None
+        assert edge.created_calls == []
 
     async def test_answering_tells_the_pipeline_which_number_rang(self):
         llm = DummyRemotePipeline()
