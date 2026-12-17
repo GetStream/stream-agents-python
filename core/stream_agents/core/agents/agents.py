@@ -1023,14 +1023,14 @@ class Agent:
                 supports them, and a provider that doesn't rejects the call.
             custom: Custom key-value data to attach to the call. The agent in the call
                 can read it.
-            voicemail: An action to perform when the call reaches voicemail, for
-                example `Voicemail.leave_message("Please call us back.")`. When it is
-                set, the phone provider is asked to detect answering machines. Only a
-                remote pipeline, such as `Agent(config=...)`, supports it. A
-                speech-to-speech agent can use only `Voicemail.hang_up()`. The router
-                refuses `leave_message` for such an agent when the router creates the
-                session. The session is created after the call is requested, so the
-                phone rings even though the router refuses the session.
+            voicemail: An action to perform when the call reaches voicemail, for example
+                `Voicemail.leave_message("Please call us back.")`. When it is set, the
+                phone provider detects when the call reaches voicemail. Only a remote
+                pipeline, such as `Agent(config=...)`, supports it. A speech-to-speech
+                agent can use only `Voicemail.hang_up()`. The router refuses
+                `leave_message` for such an agent when the router creates the session.
+                The session is created after the call is requested, so the phone rings
+                even though the router refuses the session.
             wait_for_end: If True, leaving the block waits until the call ends. If False,
                 the agent hangs up as soon as the body of the block is done.
             timezone: The IANA time zone of the person being called, for example

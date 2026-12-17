@@ -31,12 +31,12 @@ class Voicemail:
 
     @classmethod
     def hang_up(cls) -> "Voicemail":
-        """End the call without a message when an answering machine answers."""
+        """End the call without a message when the call reaches voicemail."""
         return cls(action="hang_up")
 
     @classmethod
     def leave_message(cls, message: str) -> "Voicemail":
-        """Leave a message when an answering machine answers, then end the call.
+        """Leave a message when the call reaches voicemail, then end the call.
 
         The agent says the message after the greeting of the machine. The router
         refuses this action for a speech-to-speech agent, because the model doesn't

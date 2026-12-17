@@ -123,10 +123,10 @@ class OutboundCall(BaseCall, core_phone.OutboundCall):
     async def press_digits(self, digits: str) -> None:
         """Press keys on the call, for example to get through a phone menu.
 
-        The router finds the call by its phone provider, `vendor`. The call to the
-        new number in a transfer has an empty `vendor`, because the router doesn't
-        report the phone provider of that call. For that call, the router answers
-        that the call doesn't exist.
+        The router finds the call by its phone provider, `vendor`. The call to the new
+        number in a transfer has an empty `vendor`, because the router doesn't report
+        the phone provider of that call. For that call, `press_digits` raises
+        `RuntimeError`, because the router can't find the call.
 
         Args:
             digits: The keys to press: 0-9, A-D, * and #. "w" is a short pause and
@@ -203,11 +203,11 @@ class PhoneCalls(core_phone.PhoneCallsAPI):
                 dropping the headers.
             custom: Custom key-value data to attach to the call. The agent in the call
                 can read it.
-            detect_voicemail: If True, the phone provider reports whether an answering
-                machine answers the call, and the agent then does the voicemail action
-                of the session. `Agent.outbound_call(voicemail=...)` sets this option
-                and the action together. A phone provider that can't detect machines
-                ignores this option and doesn't reject the call.
+            detect_voicemail: If True, the phone provider detects when the call reaches
+                voicemail, and the agent then performs the specified action.
+                `Agent.outbound_call(voicemail=...)` sets this option and the action
+                together. A phone provider that can't detect machines ignores this
+                option and doesn't reject the call.
 
         Returns:
             The outbound call.

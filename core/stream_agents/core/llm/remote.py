@@ -45,7 +45,7 @@ class RemotePhone:
         ring_timeout: How long an outbound call was told to ring, in seconds.
         vendor: The phone provider of an outbound call. Empty for an inbound call.
         voicemail: An action to perform when an outbound call reaches voicemail. None
-            means that answering machines get no special handling.
+            means that the agent continues the call as with a person.
     """
 
     number: str
