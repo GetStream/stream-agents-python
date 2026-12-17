@@ -902,7 +902,7 @@ class TestFolder:
     def test_tool_groups_are_refused_the_same_as_in_every_sdk(
         self, tmp_path: Path, declared: str, reason: str
     ):
-        """The same rows, with the same reasons, as in every other SDK."""
+        """Every SDK refuses these rows with the same reasons."""
         root = tmp_path / "jean"
         write(root, "agent.yaml", "name: jean\n" + declared)
 
@@ -931,7 +931,7 @@ class TestFolder:
     def test_tool_groups_the_router_checks_load(
         self, tmp_path: Path, declared: str, group: ToolGroupSettings
     ):
-        """The range of output_retention is the router's to check, not the file's."""
+        """The router checks the range of output_retention. The SDK checks only its form."""
         root = tmp_path / "jean"
         write(
             root,

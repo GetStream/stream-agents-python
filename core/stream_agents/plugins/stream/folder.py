@@ -178,8 +178,9 @@ class ConnectorSettings:
 
 TOOL_LOADINGS = ("full", "summary", "deferred")
 
-# The router's patterns for a tool group's name and output_retention, and the form each names.
-# The range of output_retention, and names used twice, are the router's to refuse.
+# These patterns are the same as the router patterns for the name and the output_retention
+# of a tool group. Each form text tells the correct form for one pattern. The router checks
+# the range of output_retention and the names that two groups use.
 _TOOL_GROUP_NAME = re.compile(r"[a-z][a-z0-9_-]{0,62}")
 _TOOL_OUTPUT_RETENTION = re.compile(r"none|[1-9][0-9]*[hd]")
 _TOOL_GROUP_NAME_FORM = (
