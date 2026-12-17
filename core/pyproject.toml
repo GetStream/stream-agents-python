@@ -1,13 +1,12 @@
 [build-system]
-requires = ["hatchling", "hatch-vcs", "setuptools-scm"]
+requires = ["hatchling", "hatch-vcs", "setuptools-scm", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
 
 [project]
 name = "stream-agents"
 description = "Open video agents. Build low latency video and voice agents on any realtime edge network."
-readme = "README.md"
 keywords = ["video AI", "AI", "voice AI", "video agents", "voice agents", "agents", "AI"]
-dynamic = ["version"]
+dynamic = ["version", "readme"]
 
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -98,6 +97,14 @@ omni = ["stream-agents-plugins-omni"]
 
 [tool.hatch.metadata]
 allow-direct-references = true
+
+# PyPI shows the repository's root README. Hatchling's own readme field accepts only a file
+# inside core/, so this hook reads it instead.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "../README.md"
 
 [tool.hatch.version]
 source = "vcs"
