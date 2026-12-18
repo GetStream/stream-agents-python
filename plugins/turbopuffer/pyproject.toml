@@ -9,7 +9,7 @@ description = "TurboPuffer RAG integration for Stream Agents with hybrid search"
 readme = "README.md"
 keywords = ["turbopuffer", "RAG", "vector-search", "hybrid-search", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "turbopuffer>=1.17.0,<1.22",

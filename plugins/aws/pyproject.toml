@@ -9,7 +9,7 @@ description = "AWS (Bedrock LLM, Transcribe STT, Polly TTS) integration for Stre
 readme = "README.md"
 keywords = ["aws", "bedrock", "transcribe", "polly", "STT", "TTS", "LLM", "AI", "voice agents", "agents"]
 requires-python = ">=3.12"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "onnxruntime>=1.16.1,<2",

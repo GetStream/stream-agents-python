@@ -9,7 +9,7 @@ description = "Wizper plugin for Stream Agents"
 readme = "README.md"
 keywords = ["fal", "turn detection", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "fal-client>=0.13.1",

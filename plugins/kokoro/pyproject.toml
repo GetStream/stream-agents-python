@@ -9,7 +9,7 @@ description = "Kokoro TTS integration for Stream Agents"
 readme = "README.md"
 keywords = ["kokoro", "TTS", "text-to-speech", "AI", "voice agents", "agents"]
 requires-python = ">=3.11,<3.14"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "kokoro>=0.9.4",

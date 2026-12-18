@@ -9,7 +9,7 @@ description = "Google Gemini LLM integration for Stream Agents"
 readme = "README.md"
 keywords = ["gemini", "google", "LLM", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "google-genai>=2.19.0,<3",

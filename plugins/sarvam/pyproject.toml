@@ -20,7 +20,7 @@ keywords = [
     "agents",
 ]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "stream-agents-plugins-openai",

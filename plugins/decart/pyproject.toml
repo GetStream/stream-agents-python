@@ -9,7 +9,7 @@ description = "Decart plugin for Stream Agents"
 readme = "README.md"
 keywords = ["decart", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "decart>=0.0.34,<0.0.36",

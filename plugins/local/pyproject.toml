@@ -9,7 +9,7 @@ description = "Local audio & video integration for Stream Agents"
 readme = "README.md"
 keywords = ["local", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "sounddevice>=0.5.0",

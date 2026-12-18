@@ -84,4 +84,4 @@ async def get_weather(city: str) -> dict:
 
 ## License
 
-MIT
+Apache-2.0

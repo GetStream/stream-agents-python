@@ -9,7 +9,7 @@ description = "Inworld AI integration for Stream Agents (LLM/VLM router, TTS, Re
 readme = "README.md"
 keywords = ["inworld", "TTS", "text-to-speech", "realtime", "webrtc", "router", "LLM", "VLM", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "stream-agents-plugins-openai",
