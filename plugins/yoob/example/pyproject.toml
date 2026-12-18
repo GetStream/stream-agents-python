@@ -1,0 +1,18 @@
+[project]
+name = "yoob-example"
+version = "0.0.0"
+requires-python = ">=3.10"
+
+dependencies = [
+  "python-dotenv>=1.0",
+  "stream-agents-plugins-yoob",
+  "stream-agents-plugins-getstream",
+  "stream-agents-plugins-openai",
+  "stream-agents",
+]
+
+[tool.uv.sources]
+"stream-agents-plugins-yoob" = {path = "..", editable=true}
+"stream-agents-plugins-getstream" = {path = "../../getstream", editable=true}
+"stream-agents-plugins-openai" = {path = "../../openai", editable=true}
+"stream-agents" = { path = "../../../core", editable = true }
