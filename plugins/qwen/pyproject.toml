@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Qwen Omni plugin for stream agents"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "numpy",

@@ -9,7 +9,7 @@ description = "Tencent TRTC edge transport for Stream Agents"
 readme = "README.md"
 keywords = ["tencent", "trtc", "rtc", "edge", "stream agents", "voice agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 classifiers = ["Operating System :: POSIX :: Linux"]
 dependencies = [
     "stream-agents",

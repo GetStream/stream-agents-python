@@ -9,7 +9,7 @@ description = "Omni messaging for Stream Agents - Slack, WhatsApp, RCS, SMS and 
 readme = "README.md"
 keywords = ["getstream", "chat", "slack", "whatsapp", "rcs", "sms", "imessage", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "getstream>=4.1.0,<5",
 ]

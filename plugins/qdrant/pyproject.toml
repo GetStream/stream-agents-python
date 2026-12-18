@@ -9,7 +9,7 @@ description = "Qdrant RAG integration for Stream Agents with hybrid search"
 readme = "README.md"
 keywords = ["qdrant", "RAG", "vector-search", "hybrid-search", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "qdrant-client[fastembed]>=1.12.0,<1.18.0",

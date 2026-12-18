@@ -4,6 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "stream-agents"
+license = "Apache-2.0"
 description = "Open video agents. Build low latency video and voice agents on any realtime edge network."
 keywords = ["video AI", "AI", "voice AI", "video agents", "voice agents", "agents", "AI"]
 dynamic = ["version", "readme"]

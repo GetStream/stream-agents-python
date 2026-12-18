@@ -9,7 +9,7 @@ description = "Anthropic/Claude LLM integration for Stream Agents"
 readme = "README.md"
 keywords = ["anthropic", "claude", "LLM", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "anthropic>=0.7.0,<1",

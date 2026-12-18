@@ -9,7 +9,7 @@ description = "Deepgram STT and TTS integration for Stream Agents"
 readme = "README.md"
 keywords = ["deepgram", "STT", "TTS", "speech-to-text", "text-to-speech", "transcription", "AI", "voice agents", "agents"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "deepgram-sdk>=7.7.0,<7.8.0",

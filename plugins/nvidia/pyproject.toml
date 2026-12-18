@@ -9,7 +9,7 @@ description = "NVIDIA VLM plugin for Stream Agents"
 readme = "README.md"
 keywords = ["nvidia", "VLM", "AI", "stream agents", "agents", "nvcf"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 dependencies = [
     "stream-agents",
     "aiohttp>=3.13.3",
