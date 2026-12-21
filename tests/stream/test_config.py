@@ -675,6 +675,18 @@ class TestSyncAgent:
         assert stored["keyterms"] == ["Stream Agents"]
         assert stored["tags"] == {"team": "support"}
 
+    async def test_sync_sends_a_greeting_as_text_with_mode_variation(
+        self, router: Router, support_dir
+    ):
+        (support_dir / "agent.yaml").write_text("name: support\ngreeting: Hello.\n")
+
+        result = await stream.sync_agent(
+            "support", path=str(support_dir), url=router.url, customer_id="acme"
+        )
+
+        stored = router.configs[result.config.id]
+        assert stored["greeting"] == {"text": "Hello.", "mode": "variation"}
+
     async def test_a_declaration_says_what_is_left_to_dispatch(
         self, router: Router, support_dir
     ):

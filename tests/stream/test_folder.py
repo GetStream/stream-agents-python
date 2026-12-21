@@ -1306,11 +1306,60 @@ class TestFolder:
         with pytest.raises(ValueError, match="speed"):
             load(root)
 
-    def test_a_greeting_given_as_text_alone_is_refused(self, tmp_path: Path):
+    def test_a_greeting_as_text_has_mode_variation(self, tmp_path: Path):
         root = tmp_path / "jean"
         write(root, "agent.yaml", "name: jean\ngreeting: Hello.\n")
 
-        with pytest.raises(ValueError, match="greeting"):
+        assert load(root).settings.greeting == GreetingSettings(
+            text="Hello.", mode="variation"
+        )
+
+    def test_an_empty_greeting_has_empty_text(self, tmp_path: Path):
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", 'name: jean\ngreeting: ""\n')
+
+        assert load(root).settings.greeting == GreetingSettings(
+            text="", mode="variation"
+        )
+
+    @pytest.mark.parametrize(
+        "declaration",
+        ["greeting:\n  text: Hello.\n", 'greeting:\n  text: Hello.\n  mode: ""\n'],
+    )
+    def test_a_greeting_without_mode_has_mode_variation(
+        self, tmp_path: Path, declaration: str
+    ):
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", "name: jean\n" + declaration)
+
+        assert load(root).settings.greeting == GreetingSettings(
+            text="Hello.", mode="variation"
+        )
+
+    def test_a_greeting_with_mode_exact_has_mode_exact(self, tmp_path: Path):
+        root = tmp_path / "jean"
+        write(
+            root, "agent.yaml", "name: jean\ngreeting:\n  text: Hello.\n  mode: exact\n"
+        )
+
+        assert load(root).settings.greeting == GreetingSettings(
+            text="Hello.", mode="exact"
+        )
+
+    def test_a_greeting_with_no_value_is_none(self, tmp_path: Path):
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", "name: jean\ngreeting:\n")
+
+        assert load(root).settings.greeting is None
+
+    def test_a_greeting_that_is_not_text_or_a_mapping_is_refused(self, tmp_path: Path):
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", "name: jean\ngreeting: [Hello.]\n")
+
+        with pytest.raises(
+            ValueError,
+            match='greeting must be a string, or a mapping with the keys "text" and "mode"',
+        ):
             load(root)
 
     def test_a_greeting_without_text_is_refused(self, tmp_path: Path):

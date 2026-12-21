@@ -211,8 +211,9 @@ class GreetingSettings:
 
     text: str = ""
     mode: str = ""
-    """exact, the default, or variation, which has the model say its own variation of
-    the text on every call."""
+    """The mode is exact or variation. With variation, the model says its own variation of
+    the text on every call. If agent.yaml sets no mode, the SDK uses variation. If the mode
+    is empty, the SDK sends no mode. Then the router uses exact."""
 
 
 @dataclass
@@ -752,15 +753,19 @@ def _connector_require_approval(
 def _greeting(path: Path, value: object) -> GreetingSettings | None:
     if value is None:
         return None
+    if isinstance(value, list):
+        raise ValueError(
+            f'{path}: greeting must be a string, or a mapping with the keys "text" and "mode"'
+        )
     if not isinstance(value, dict):
-        raise ValueError(f"{path} should give greeting as a mapping with text and mode")
+        return GreetingSettings(text=_word(value), mode="variation")
     extra = set(value) - {"text", "mode"}
     if extra:
         raise ValueError(f"{path} unknown greeting setting: {sorted(extra)[0]}")
     text = _word(value.get("text"))
     if not text:
         raise ValueError(f"{path} should give the greeting's text")
-    return GreetingSettings(text=text, mode=_word(value.get("mode")))
+    return GreetingSettings(text=text, mode=_word(value.get("mode")) or "variation")
 
 
 def _tools(path: Path, value: object) -> list[ToolGroupSettings] | None:
