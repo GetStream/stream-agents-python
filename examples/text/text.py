@@ -49,18 +49,30 @@ async def print_reply(agent: Agent, question: str) -> None:
 
 
 async def main() -> None:
+    # The model runs on Stream. `config` names the agent to start from, and `model`
+    # overrides the model it answers with.
     llm = stream.Accelerated(config="jean", model="llm-fast")
+
+    # Register get_weather so that the model can call it. The call runs here, in this
+    # process. Stream refuses a tool that no tool group contains, so agent.yaml adds it to
+    # the `weather` group.
     llm.register_function()(get_weather)
 
     agent = Agent(
         config="jean",
         llm=llm,
         instructions="You are Jean, a friendly assistant. Keep answers to a sentence or two.",
+        # Label the spend with a customer ID, and keep Jean's memories under user 123.
         cost_tracking={"customer_id": "123"},
         memory_filter={"user_id": "123"},
     )
+
+    # Upload agents/jean to Stream, so that the conversation uses its tool group. If the
+    # files haven't changed since the last sync, nothing is sent.
     await agent.sync()
 
+    # Start a text conversation: Jean doesn't join a call. The conversation ends when
+    # the block exits.
     async with agent.chat():
         print("Ask Jean something. Press Ctrl-D to leave.")
         async for question in read_questions():

@@ -52,6 +52,8 @@ def create_call_link(edge: getstream.Edge, call_id: str) -> str:
 
 
 async def main() -> None:
+    # The whole voice pipeline runs on Stream: speech-to-text, the model and
+    # text-to-speech. Jean says the greeting as soon as it joins, without the model.
     llm = stream.Accelerated(
         config="jean",
         stt="deepgram/flux-general-en",
@@ -59,8 +61,14 @@ async def main() -> None:
         model="gemini/gemini-3.8-flash",
         greeting="Hey, I'm Jean. What can I do for you?",
     )
+
+    # Register get_weather so that the model can call it. The call runs here, in this
+    # process. Stream refuses a tool that no tool group contains, so agent.yaml adds it to
+    # the `weather` group.
     llm.register_function()(get_weather)
 
+    # The connection to Stream Video. create_call_link uses its API key and signs the
+    # token for the link.
     edge = getstream.Edge()
     agent = Agent(
         config="jean",
@@ -69,6 +77,8 @@ async def main() -> None:
         instructions="You are Jean, a voice assistant. Be brief and warm, and answer in one or two sentences.",
     )
 
+    # Print what happens on the call: who joins, what the caller says, what Jean
+    # replies, and errors.
     @agent.events.subscribe
     async def on_joined(event: ParticipantJoinedEvent) -> None:
         participant = event.participant
@@ -87,10 +97,16 @@ async def main() -> None:
     async def on_error(event: LLMErrorEvent) -> None:
         print(f"error: {event.error_message}", file=sys.stderr)
 
+    # Upload agents/jean to Stream, so that the call uses its tool group and subagent.
+    # If the files haven't changed since the last sync, nothing is sent.
     await agent.sync()
 
+    # Each run gets a new call.
     call_id = str(uuid4())
     print("joining a Stream call")
+    # Create the call and put Jean on it. With participant_wait_timeout=0, the link is
+    # printed right away instead of after someone joins. When the block exits, it waits
+    # until the call ends.
     async with agent.join(call_id, participant_wait_timeout=0):
         print()
         print("  Open this link to talk to Jean:")
