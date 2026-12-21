@@ -39,8 +39,8 @@ async def get_weather(location: str) -> str:
     return f"It is 20 degrees and sunny in {location}."
 
 
-def call_link(edge: getstream.Edge, call_id: str) -> str:
-    """Make a link that a person opens in a browser to join the call and talk to the agent.
+def create_call_link(edge: getstream.Edge, call_id: str) -> str:
+    """Create a link that a person opens in a browser to join the call and talk to the agent.
 
     The link contains a token that lets anyone who has the link join the call, so keep the
     link out of logs.
@@ -98,8 +98,8 @@ async def main() -> None:
     print("joining a Stream call")
     async with agent.join(call_id, participant_wait_timeout=0):
         print()
-        print("  Open this to talk to Jean:")
-        print(f"  {call_link(edge, call_id)}")
+        print("  Open this link to talk to Jean:")
+        print(f"  {create_call_link(edge, call_id)}")
         print()
     print("the call ended")
 

@@ -26,7 +26,7 @@ async def get_weather(location: str) -> str:
     return f"It is 20 degrees and sunny in {location}."
 
 
-async def answer(agent: Agent, question: str) -> None:
+async def ask(agent: Agent, question: str) -> None:
     """Ask the agent a question and print the reply as it arrives."""
     async for event in agent.ask(question):
         if event.type == "agent_speech_delta":
@@ -51,14 +51,14 @@ async def main() -> None:
     await agent.sync()
 
     async with agent.chat():
-        print("Ask Jean something. Ctrl-D to leave.")
+        print("Ask Jean something. Press Ctrl-D to leave.")
         while True:
             line = await asyncio.to_thread(sys.stdin.readline)
             if not line:
                 break
             question = line.strip()
             if question:
-                await answer(agent, question)
+                await ask(agent, question)
 
 
 if __name__ == "__main__":
