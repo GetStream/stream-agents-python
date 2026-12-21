@@ -1,13 +1,14 @@
-"""A text agent that you chat with in the terminal.
+"""A text agent that answers your questions in the terminal.
 
-Type a question and press Enter. Jean replies in text, and calls `get_weather` when you
+Type a question. Then press Enter. Jean replies in text, and uses `get_weather` when you
 ask about the weather. Press Ctrl-D to quit.
 
     export STREAM_API_KEY=... STREAM_API_SECRET=...
     cd examples/text
     uv run text.py
 
-Run it from this directory: `agent.sync()` looks for the agent in `agents/jean`.
+Run the script from this directory. When the script runs `agent.sync()`, the SDK reads
+the agent from `agents/jean`.
 """
 
 import asyncio
@@ -19,10 +20,10 @@ from stream_agents.plugins import stream
 
 
 async def get_weather(location: str) -> str:
-    """Get the current weather for a location.
+    """Return the current weather for a location.
 
     Args:
-        location: the city and state, e.g. Boulder, CO.
+        location: The city and state, for example Boulder, CO.
     """
     return f"It is 20 degrees and sunny in {location}."
 
@@ -38,7 +39,7 @@ async def read_questions() -> AsyncIterator[str]:
 
 
 async def ask(agent: Agent, question: str) -> None:
-    """Ask the agent a question and print the reply as it arrives."""
+    """Send the question to the agent. Then print each part of the reply when it arrives."""
     async for event in agent.ask(question):
         if event.type == "agent_speech_delta":
             print(event.text, end="", flush=True)
@@ -49,32 +50,34 @@ async def ask(agent: Agent, question: str) -> None:
 
 
 async def main() -> None:
-    # The model runs on Stream. `config` names the agent to start from, and `model`
-    # overrides the model it answers with.
+    # Jean runs on Stream. `config` is the name of the agent on Stream. Use `model` to
+    # select the LLM for this conversation.
     llm = stream.Accelerated(config="jean", model="llm-fast")
 
-    # Register get_weather so that the model can call it. The call runs here, in this
-    # process. Stream refuses a tool that no tool group contains, so agent.yaml adds it to
-    # the `weather` group.
+    # Register get_weather so that the LLM can use it. The tool runs in this
+    # process. Stream accepts only a tool that is in a tool group. In agent.yaml, the tool
+    # group `weather` contains get_weather.
     llm.register_function()(get_weather)
 
     agent = Agent(
         config="jean",
         llm=llm,
         instructions="You are Jean, a friendly assistant. Keep answers to a sentence or two.",
-        # Label the spend with a customer ID, and keep Jean's memories under user 123.
+        # Stream adds the label customer_id=123 to the cost of each request. Jean recalls
+        # only the memories of the user 123.
         cost_tracking={"customer_id": "123"},
         memory_filter={"user_id": "123"},
     )
 
-    # Upload agents/jean to Stream, so that the conversation uses its tool group. If the
-    # files haven't changed since the last sync, nothing is sent.
+    # Upload agents/jean to Stream. Jean then uses the tool group from agents/jean in
+    # this conversation. If the files are the same as they were at the last sync,
+    # the SDK sends no data to Stream.
     await agent.sync()
 
-    # Start a text conversation: Jean doesn't join a call. The conversation ends when
-    # the block exits.
+    # Start a text conversation. Jean does not join a call. The conversation ends at
+    # the end of the block.
     async with agent.chat():
-        print("Ask Jean something. Press Ctrl-D to leave.")
+        print("Ask Jean something. Press Ctrl-D to quit.")
         async for question in read_questions():
             await ask(agent, question)
 
