@@ -211,9 +211,9 @@ class GreetingSettings:
 
     text: str = ""
     mode: str = ""
-    """exact or variation. With variation, the model says its own variation of the text
-    on every call. agent.yaml without a mode gives variation. An empty mode sends no mode,
-    and then the router uses exact."""
+    """The mode is exact or variation. With variation, the model says its own variation of
+    the text on every call. If agent.yaml sets no mode, the SDK uses variation. If the mode
+    is empty, the SDK sends no mode. Then the router uses exact."""
 
 
 @dataclass
