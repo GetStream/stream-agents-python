@@ -1,17 +1,18 @@
-"""A text agent that answers questions in the terminal and calls the get_weather tool.
+"""A text agent that you chat with in the terminal.
 
-The agent answers in text only: no call is joined, and nothing is transcribed or spoken.
-It has the same instructions, skills and tools that it would have on a call.
-
-Run it from this directory, because the agent's configuration is read from agents/jean:
+Type a question and press Enter. Jean replies in text, and calls `get_weather` when you
+ask about the weather. Press Ctrl-D to quit.
 
     export STREAM_API_KEY=... STREAM_API_SECRET=...
     cd examples/text
     uv run text.py
+
+Run it from this directory: `agent.sync()` looks for the agent in `agents/jean`.
 """
 
 import asyncio
 import sys
+from collections.abc import AsyncIterator
 
 from stream_agents.core import Agent
 from stream_agents.plugins import stream
@@ -26,8 +27,18 @@ async def get_weather(location: str) -> str:
     return f"It is 20 degrees and sunny in {location}."
 
 
-async def ask(agent: Agent, question: str) -> None:
-    """Ask the agent a question and print the reply as it arrives."""
+async def read_questions() -> AsyncIterator[str]:
+    """Yield each line you type, until you press Ctrl-D. Blank lines are skipped."""
+    while True:
+        line = await asyncio.to_thread(sys.stdin.readline)
+        if not line:
+            return
+        if line.strip():
+            yield line.strip()
+
+
+async def print_reply(agent: Agent, question: str) -> None:
+    """Send the question to the agent and print the reply as it arrives."""
     async for event in agent.ask(question):
         if event.type == "agent_speech_delta":
             print(event.text, end="", flush=True)
@@ -52,13 +63,8 @@ async def main() -> None:
 
     async with agent.chat():
         print("Ask Jean something. Press Ctrl-D to leave.")
-        while True:
-            line = await asyncio.to_thread(sys.stdin.readline)
-            if not line:
-                break
-            question = line.strip()
-            if question:
-                await ask(agent, question)
+        async for question in read_questions():
+            await print_reply(agent, question)
 
 
 if __name__ == "__main__":

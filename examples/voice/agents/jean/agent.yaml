@@ -1,7 +1,6 @@
 name: jean
-# The subagent is the slower model that runs the built-in think, recall and explain
-# skills while the voice model speaks. Jean continues to talk while the subagent works
-# on a hard question. If you omit subagent, the router selects a model.
+# The model that runs Jean's skills (think, recall, explain) in the background, so Jean
+# can keep talking while it works on a hard question. Remove it to let Stream pick one.
 subagent: openai/gpt-5.6-sol
 tools:
   - name: weather

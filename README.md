@@ -168,9 +168,9 @@ print(token)
 ## More Examples
 
 - [text](https://github.com/GetStream/stream-agents-python/tree/main/examples/text): a text
-  agent that answers questions in the terminal and calls the `get_weather` tool.
+  agent that you chat with in the terminal.
 - [voice](https://github.com/GetStream/stream-agents-python/tree/main/examples/voice): a voice
-  agent that joins a Stream call and prints a link that opens the call in a browser.
+  agent that you talk to on a Stream call from your browser.
 - [mcp_plugins](https://github.com/GetStream/stream-agents-python/tree/main/examples/text_agents/mcp_plugins):
   a text agent that reads the team's issues in Sentry, GitHub and Linear, the customer in
   HubSpot and Salesforce, and your own calendar, Drive, Docs, Calendly, Cal.com and Slack.

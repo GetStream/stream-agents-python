@@ -1,20 +1,16 @@
-"""A voice agent that joins a Stream call and prints a link that opens the call in a browser.
+"""A voice agent that you talk to on a Stream call from your browser.
 
-The router runs the whole voice pipeline: it joins the call, transcribes the caller,
-answers and speaks. This process runs the get_weather tool and sets the agent's
-configuration.
-
-The program prints what the caller and the agent say to stdout. These lines contain the
-caller's speech as plain text, so keep them out of any output that is stored.
-
-Run it from this directory, because the agent's configuration is read from agents/jean:
+The script puts Jean on a new call and prints a link to it. Open the link and start
+talking, and ask about the weather to see Jean call `get_weather`. Speech-to-text, the
+model and text-to-speech run on Stream; only the tool runs in this process. The
+conversation is printed to stdout as it happens.
 
     export STREAM_API_KEY=... STREAM_API_SECRET=...
     cd examples/voice
     uv run voice.py
 
-The link opens Stream's video demo page. Set EXAMPLE_BASE_URL to open a different
-deployment of that page.
+Run it from this directory: `agent.sync()` looks for the agent in `agents/jean`. Set
+`EXAMPLE_BASE_URL` to open the link on another deployment of the demo page.
 """
 
 import asyncio
@@ -40,10 +36,9 @@ async def get_weather(location: str) -> str:
 
 
 def create_call_link(edge: getstream.Edge, call_id: str) -> str:
-    """Create a link that a person opens in a browser to join the call and talk to the agent.
+    """Create a link that opens the call on the Stream video demo page.
 
-    The link contains a token that lets anyone who has the link join the call, so keep the
-    link out of logs.
+    The link contains a user token, so don't log it.
     """
     base = os.environ.get("EXAMPLE_BASE_URL") or "https://getstream.io/video/demos"
     params = {
