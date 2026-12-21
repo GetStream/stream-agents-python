@@ -32,12 +32,12 @@ async def get_weather(location: str) -> str:
 async def read_questions() -> AsyncIterator[str]:
     """Yield each line you type, until you press Ctrl-D. Blank lines are skipped."""
     loop = asyncio.get_running_loop()
-    lines: asyncio.Queue[str] = asyncio.Queue()
+    lines: asyncio.Queue[str] = asyncio.Queue(maxsize=1)
 
     def read_stdin() -> None:
         for line in sys.stdin:
-            loop.call_soon_threadsafe(lines.put_nowait, line)
-        loop.call_soon_threadsafe(lines.put_nowait, "")
+            asyncio.run_coroutine_threadsafe(lines.put(line), loop).result()
+        asyncio.run_coroutine_threadsafe(lines.put(""), loop).result()
 
     # Read stdin in a daemon thread. When the script exits, Python does not wait for a
     # daemon thread. Because of this, the script stops immediately when you press Ctrl-C.
