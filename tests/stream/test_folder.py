@@ -1306,7 +1306,7 @@ class TestFolder:
         with pytest.raises(ValueError, match="speed"):
             load(root)
 
-    def test_a_greeting_as_text_uses_mode_variation(self, tmp_path: Path):
+    def test_a_greeting_as_text_has_mode_variation(self, tmp_path: Path):
         root = tmp_path / "jean"
         write(root, "agent.yaml", "name: jean\ngreeting: Hello.\n")
 
@@ -1314,7 +1314,7 @@ class TestFolder:
             text="Hello.", mode="variation"
         )
 
-    def test_an_empty_greeting_gives_empty_text(self, tmp_path: Path):
+    def test_an_empty_greeting_has_empty_text(self, tmp_path: Path):
         root = tmp_path / "jean"
         write(root, "agent.yaml", 'name: jean\ngreeting: ""\n')
 
@@ -1326,7 +1326,7 @@ class TestFolder:
         "declaration",
         ["greeting:\n  text: Hello.\n", 'greeting:\n  text: Hello.\n  mode: ""\n'],
     )
-    def test_a_greeting_without_mode_uses_mode_variation(
+    def test_a_greeting_without_mode_has_mode_variation(
         self, tmp_path: Path, declaration: str
     ):
         root = tmp_path / "jean"
@@ -1336,7 +1336,7 @@ class TestFolder:
             text="Hello.", mode="variation"
         )
 
-    def test_a_greeting_with_mode_exact_uses_mode_exact(self, tmp_path: Path):
+    def test_a_greeting_with_mode_exact_has_mode_exact(self, tmp_path: Path):
         root = tmp_path / "jean"
         write(
             root, "agent.yaml", "name: jean\ngreeting:\n  text: Hello.\n  mode: exact\n"
@@ -1346,7 +1346,7 @@ class TestFolder:
             text="Hello.", mode="exact"
         )
 
-    def test_a_greeting_with_no_value_gives_no_greeting(self, tmp_path: Path):
+    def test_a_greeting_with_no_value_is_none(self, tmp_path: Path):
         root = tmp_path / "jean"
         write(root, "agent.yaml", "name: jean\ngreeting:\n")
 
