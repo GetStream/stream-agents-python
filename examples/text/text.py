@@ -13,6 +13,7 @@ the agent from `agents/jean`.
 
 import asyncio
 import sys
+import threading
 from collections.abc import AsyncIterator
 
 from stream_agents.core import Agent
@@ -30,10 +31,18 @@ async def get_weather(location: str) -> str:
 
 async def read_questions() -> AsyncIterator[str]:
     """Yield each line you type, until you press Ctrl-D. Blank lines are skipped."""
-    while True:
-        line = await asyncio.to_thread(sys.stdin.readline)
-        if not line:
-            return
+    loop = asyncio.get_running_loop()
+    lines: asyncio.Queue[str] = asyncio.Queue()
+
+    def read_stdin() -> None:
+        for line in sys.stdin:
+            loop.call_soon_threadsafe(lines.put_nowait, line)
+        loop.call_soon_threadsafe(lines.put_nowait, "")
+
+    # Read stdin in a daemon thread. When the script exits, Python does not wait for a
+    # daemon thread. Because of this, the script stops immediately when you press Ctrl-C.
+    threading.Thread(target=read_stdin, daemon=True).start()
+    while line := await lines.get():
         if line.strip():
             yield line.strip()
 
