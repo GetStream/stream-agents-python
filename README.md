@@ -167,6 +167,10 @@ print(token)
 
 ## More Examples
 
+- [text](https://github.com/GetStream/stream-agents-python/tree/main/examples/text): a text
+  agent that answers your questions in the terminal.
+- [voice](https://github.com/GetStream/stream-agents-python/tree/main/examples/voice): a voice
+  agent that talks with you on a Stream call in your browser.
 - [mcp_plugins](https://github.com/GetStream/stream-agents-python/tree/main/examples/text_agents/mcp_plugins):
   a text agent that reads the team's issues in Sentry, GitHub and Linear, the customer in
   HubSpot and Salesforce, and your own calendar, Drive, Docs, Calendly, Cal.com and Slack.
