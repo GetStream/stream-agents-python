@@ -1356,7 +1356,10 @@ class TestFolder:
         root = tmp_path / "jean"
         write(root, "agent.yaml", "name: jean\ngreeting: [Hello.]\n")
 
-        with pytest.raises(ValueError, match="greeting as its text, or as a mapping"):
+        with pytest.raises(
+            ValueError,
+            match='greeting must be a string, or a mapping with the keys "text" and "mode"',
+        ):
             load(root)
 
     def test_a_greeting_without_text_is_refused(self, tmp_path: Path):

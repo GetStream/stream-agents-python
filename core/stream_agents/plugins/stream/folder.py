@@ -755,7 +755,7 @@ def _greeting(path: Path, value: object) -> GreetingSettings | None:
         return None
     if isinstance(value, list):
         raise ValueError(
-            f"{path} should give greeting as its text, or as a mapping with text and mode"
+            f'{path}: greeting must be a string, or a mapping with the keys "text" and "mode"'
         )
     if not isinstance(value, dict):
         return GreetingSettings(text=_word(value), mode="variation")
