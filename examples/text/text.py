@@ -37,8 +37,8 @@ async def read_questions() -> AsyncIterator[str]:
             yield line.strip()
 
 
-async def print_reply(agent: Agent, question: str) -> None:
-    """Send the question to the agent and print the reply as it arrives."""
+async def ask(agent: Agent, question: str) -> None:
+    """Ask the agent a question and print the reply as it arrives."""
     async for event in agent.ask(question):
         if event.type == "agent_speech_delta":
             print(event.text, end="", flush=True)
@@ -76,7 +76,7 @@ async def main() -> None:
     async with agent.chat():
         print("Ask Jean something. Press Ctrl-D to leave.")
         async for question in read_questions():
-            await print_reply(agent, question)
+            await ask(agent, question)
 
 
 if __name__ == "__main__":
