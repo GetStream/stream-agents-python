@@ -1,0 +1,9 @@
+name: jean
+# The fast model that answers is not suited to arithmetic or multi-step questions. A
+# subagent turns on the built-in think, recall and explain skills: Jean hands those
+# questions to the subagent model and keeps talking while it works. Only a voice agent
+# uses the subagent; a text agent answers everything with its own model.
+subagent: openai/gpt-5.6-sol
+tools:
+  - name: weather
+    tools: [get_weather]
