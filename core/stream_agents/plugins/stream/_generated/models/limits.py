@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, Self, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -25,12 +25,18 @@ class Limits:
         low_balance_micros (int | Unset): The balance, in micros, under which the organization is warned.
         sandbox (SandboxLimits | Unset):
         spend_hard_limit (SpendHardLimit | Unset):
+        allowed_models (list[str] | None | Unset): Models that organizations on this tier can route to, as
+            provider/model. All models are allowed by default.
+        max_request_cost_micros (int | Unset): Maximum estimated cost of one request, in millionths of a dollar. The
+            value 0 means no limit.
     """
 
     channels: LimitsChannels | Unset = UNSET
     low_balance_micros: int | Unset = UNSET
     sandbox: SandboxLimits | Unset = UNSET
     spend_hard_limit: SpendHardLimit | Unset = UNSET
+    allowed_models: list[str] | None | Unset = UNSET
+    max_request_cost_micros: int | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         channels: dict[str, Any] | Unset = UNSET
@@ -47,6 +53,17 @@ class Limits:
         if not isinstance(self.spend_hard_limit, Unset):
             spend_hard_limit = self.spend_hard_limit.to_dict()
 
+        allowed_models: list[str] | None | Unset
+        if isinstance(self.allowed_models, Unset):
+            allowed_models = UNSET
+        elif isinstance(self.allowed_models, list):
+            allowed_models = self.allowed_models
+
+        else:
+            allowed_models = self.allowed_models
+
+        max_request_cost_micros = self.max_request_cost_micros
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -58,6 +75,10 @@ class Limits:
             field_dict["sandbox"] = sandbox
         if spend_hard_limit is not UNSET:
             field_dict["spend_hard_limit"] = spend_hard_limit
+        if allowed_models is not UNSET:
+            field_dict["allowed_models"] = allowed_models
+        if max_request_cost_micros is not UNSET:
+            field_dict["max_request_cost_micros"] = max_request_cost_micros
 
         return field_dict
 
@@ -91,11 +112,32 @@ class Limits:
         else:
             spend_hard_limit = SpendHardLimit.from_dict(_spend_hard_limit)
 
+        def _parse_allowed_models(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                allowed_models_type_0 = cast(list[str], data)
+
+                return allowed_models_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        allowed_models = _parse_allowed_models(d.pop("allowed_models", UNSET))
+
+        max_request_cost_micros = d.pop("max_request_cost_micros", UNSET)
+
         limits = cls(
             channels=channels,
             low_balance_micros=low_balance_micros,
             sandbox=sandbox,
             spend_hard_limit=spend_hard_limit,
+            allowed_models=allowed_models,
+            max_request_cost_micros=max_request_cost_micros,
         )
 
         return limits

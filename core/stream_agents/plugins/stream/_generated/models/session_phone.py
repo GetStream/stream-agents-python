@@ -22,8 +22,9 @@ class SessionPhone:
     Attributes:
         number (str): One of your own phone numbers, in E.164 format, for example +15551234567.
         vendor (str | Unset): The vendor that carries the outbound call.
-        vendor_call_id (str | Unset): The ID of the outbound call at the vendor, for a call that the agent placed.
-            Without it, the agent cannot press keys.
+        vendor_call_id (str | Unset): The ID of the outbound call at the vendor, for a call that the agent placed. Set
+            it so that the agent can press keys and the router can detect an answering machine from the first words on the
+            call.
         voicemail (SessionVoicemail | Unset): The action of the agent when an answering machine answers.
     """
 

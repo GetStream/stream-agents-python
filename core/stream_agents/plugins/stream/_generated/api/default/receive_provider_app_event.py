@@ -78,13 +78,13 @@ def sync_detailed(
      Receives the events that a provider sends for the provider app of one customer, for example to the
     Request URL of the Slack app of a customer. The router checks each request with the verifier of the
     connector manifest (channel.verifier) and the signing secret of that app. An event that is signed
-    for another app gets a 401 and changes nothing. The router answers a URL verification with its
-    challenge as text/plain. If an event ends a grant, the connections of the customer to that provider
-    account go to needs_reauthorization, except connections that connected after the event. The router
-    writes each message that an agent answers into the thread channel of its external thread in Stream
-    Chat, and drops a message that the provider sends again. The router also forwards each event to the
-    event destinations of the customer. The body must be 256 KiB or smaller. It has no authentication.
-    Only the provider calls it.
+    for another app gets a 401 and changes nothing. If the provider app does not exist, the response is
+    the same 401. The router answers a URL verification with its challenge as text/plain. If an event
+    ends a grant, the connections of the customer to that provider account go to needs_reauthorization,
+    except connections that connected after the event. The router writes each message that an agent
+    answers into the thread channel of its external thread in Stream Chat, and drops a message that the
+    provider sends again. The router also forwards each event to the event destinations of the customer.
+    The body must be 256 KiB or smaller. It has no authentication. Only the provider calls it.
 
     Args:
         connector_id (str):
@@ -121,13 +121,13 @@ def sync(
      Receives the events that a provider sends for the provider app of one customer, for example to the
     Request URL of the Slack app of a customer. The router checks each request with the verifier of the
     connector manifest (channel.verifier) and the signing secret of that app. An event that is signed
-    for another app gets a 401 and changes nothing. The router answers a URL verification with its
-    challenge as text/plain. If an event ends a grant, the connections of the customer to that provider
-    account go to needs_reauthorization, except connections that connected after the event. The router
-    writes each message that an agent answers into the thread channel of its external thread in Stream
-    Chat, and drops a message that the provider sends again. The router also forwards each event to the
-    event destinations of the customer. The body must be 256 KiB or smaller. It has no authentication.
-    Only the provider calls it.
+    for another app gets a 401 and changes nothing. If the provider app does not exist, the response is
+    the same 401. The router answers a URL verification with its challenge as text/plain. If an event
+    ends a grant, the connections of the customer to that provider account go to needs_reauthorization,
+    except connections that connected after the event. The router writes each message that an agent
+    answers into the thread channel of its external thread in Stream Chat, and drops a message that the
+    provider sends again. The router also forwards each event to the event destinations of the customer.
+    The body must be 256 KiB or smaller. It has no authentication. Only the provider calls it.
 
     Args:
         connector_id (str):
@@ -159,13 +159,13 @@ async def asyncio_detailed(
      Receives the events that a provider sends for the provider app of one customer, for example to the
     Request URL of the Slack app of a customer. The router checks each request with the verifier of the
     connector manifest (channel.verifier) and the signing secret of that app. An event that is signed
-    for another app gets a 401 and changes nothing. The router answers a URL verification with its
-    challenge as text/plain. If an event ends a grant, the connections of the customer to that provider
-    account go to needs_reauthorization, except connections that connected after the event. The router
-    writes each message that an agent answers into the thread channel of its external thread in Stream
-    Chat, and drops a message that the provider sends again. The router also forwards each event to the
-    event destinations of the customer. The body must be 256 KiB or smaller. It has no authentication.
-    Only the provider calls it.
+    for another app gets a 401 and changes nothing. If the provider app does not exist, the response is
+    the same 401. The router answers a URL verification with its challenge as text/plain. If an event
+    ends a grant, the connections of the customer to that provider account go to needs_reauthorization,
+    except connections that connected after the event. The router writes each message that an agent
+    answers into the thread channel of its external thread in Stream Chat, and drops a message that the
+    provider sends again. The router also forwards each event to the event destinations of the customer.
+    The body must be 256 KiB or smaller. It has no authentication. Only the provider calls it.
 
     Args:
         connector_id (str):
@@ -200,13 +200,13 @@ async def asyncio(
      Receives the events that a provider sends for the provider app of one customer, for example to the
     Request URL of the Slack app of a customer. The router checks each request with the verifier of the
     connector manifest (channel.verifier) and the signing secret of that app. An event that is signed
-    for another app gets a 401 and changes nothing. The router answers a URL verification with its
-    challenge as text/plain. If an event ends a grant, the connections of the customer to that provider
-    account go to needs_reauthorization, except connections that connected after the event. The router
-    writes each message that an agent answers into the thread channel of its external thread in Stream
-    Chat, and drops a message that the provider sends again. The router also forwards each event to the
-    event destinations of the customer. The body must be 256 KiB or smaller. It has no authentication.
-    Only the provider calls it.
+    for another app gets a 401 and changes nothing. If the provider app does not exist, the response is
+    the same 401. The router answers a URL verification with its challenge as text/plain. If an event
+    ends a grant, the connections of the customer to that provider account go to needs_reauthorization,
+    except connections that connected after the event. The router writes each message that an agent
+    answers into the thread channel of its external thread in Stream Chat, and drops a message that the
+    provider sends again. The router also forwards each event to the event destinations of the customer.
+    The body must be 256 KiB or smaller. It has no authentication. Only the provider calls it.
 
     Args:
         connector_id (str):

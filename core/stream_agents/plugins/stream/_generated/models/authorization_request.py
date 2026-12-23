@@ -18,7 +18,7 @@ class AuthorizationRequest:
         return_url (str | Unset): The page of your app where the browser goes when the consent ends. The router adds
             connection_id and status to its query. By default, the browser goes to the dashboard. It must be an absolute
             https URL. For a native app, use its private-use scheme in reverse domain form, for example
-            com.example.app:/connected.
+            com.example.app:/connected. It needs no entry in allowed_return_urls of the app policy.
         email (str | Unset): The email address of the end user. For a connection that a user owns, if the connector sets
             owner_email, the account that the user signs in with must have this email address.
     """

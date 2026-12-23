@@ -74,7 +74,8 @@ def sync_detailed(
     `type`.
     The first frame of the client must be `start`, and it must arrive in 30 seconds. It has `session`, a
     `CreateSessionRequest`, and an optional `sample_rate`. The sample rate must be from 8000 to 192000.
-    Defaults to 16000. The router checks `session` with the rules of `createSession`. You cannot set
+    Defaults to 16000. The router checks `session` with the rules of `createSession`. A `return_url`
+    from a client device must match an entry in `allowed_return_urls` of the app policy. You cannot set
     `call`. The session is always a voice session.
     The router answers with a `session` frame, which has the `Session` and the `sample_rate`. After it,
     the binary frames in the two directions are PCM16 mono audio at that rate: the audio of the person
@@ -121,7 +122,8 @@ def sync(
     `type`.
     The first frame of the client must be `start`, and it must arrive in 30 seconds. It has `session`, a
     `CreateSessionRequest`, and an optional `sample_rate`. The sample rate must be from 8000 to 192000.
-    Defaults to 16000. The router checks `session` with the rules of `createSession`. You cannot set
+    Defaults to 16000. The router checks `session` with the rules of `createSession`. A `return_url`
+    from a client device must match an entry in `allowed_return_urls` of the app policy. You cannot set
     `call`. The session is always a voice session.
     The router answers with a `session` frame, which has the `Session` and the `sample_rate`. After it,
     the binary frames in the two directions are PCM16 mono audio at that rate: the audio of the person
@@ -164,7 +166,8 @@ async def asyncio_detailed(
     `type`.
     The first frame of the client must be `start`, and it must arrive in 30 seconds. It has `session`, a
     `CreateSessionRequest`, and an optional `sample_rate`. The sample rate must be from 8000 to 192000.
-    Defaults to 16000. The router checks `session` with the rules of `createSession`. You cannot set
+    Defaults to 16000. The router checks `session` with the rules of `createSession`. A `return_url`
+    from a client device must match an entry in `allowed_return_urls` of the app policy. You cannot set
     `call`. The session is always a voice session.
     The router answers with a `session` frame, which has the `Session` and the `sample_rate`. After it,
     the binary frames in the two directions are PCM16 mono audio at that rate: the audio of the person
@@ -209,7 +212,8 @@ async def asyncio(
     `type`.
     The first frame of the client must be `start`, and it must arrive in 30 seconds. It has `session`, a
     `CreateSessionRequest`, and an optional `sample_rate`. The sample rate must be from 8000 to 192000.
-    Defaults to 16000. The router checks `session` with the rules of `createSession`. You cannot set
+    Defaults to 16000. The router checks `session` with the rules of `createSession`. A `return_url`
+    from a client device must match an entry in `allowed_return_urls` of the app policy. You cannot set
     `call`. The session is always a voice session.
     The router answers with a `session` frame, which has the `Session` and the `sample_rate`. After it,
     the binary frames in the two directions are PCM16 mono audio at that rate: the audio of the person

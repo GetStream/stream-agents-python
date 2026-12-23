@@ -28,7 +28,9 @@ class PlaceCallRequest:
             agent made, the call gets this custom data.
         detect_voicemail (bool | Unset): If true, the vendor of the number reports whether an answering machine answers
             the call. For a machine, the agent does the action in the phone.voicemail field of the session. A vendor that
-            cannot detect machines ignores it.
+            cannot detect machines ignores it. For such a vendor and for your own SIP trunk, the router decides from the
+            first words on the call whether a machine answers. The router does this only if the session sets phone.voicemail
+            and phone.vendor_call_id.
         headers (PlaceCallRequestHeaders | Unset): Custom SIP headers for the call to the person. If the vendor cannot
             send SIP headers, the response is a 400.
         initial_digits (str | Unset): Digits to press after the person answers, for example "ww1234#" to get to an

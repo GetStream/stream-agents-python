@@ -131,7 +131,13 @@ def sync_detailed(
     If the session starts with a floor_control model, it uses that model when it opens again. Otherwise,
     it uses the floor_control that the agent config has when the session opens again.
 
-    The router stores return_url for a new session, a continued session and a fork.
+    The router stores return_url for a new session, a continued session and a fork. A return_url from a
+    client device must match an entry in allowed_return_urls of the app policy. Otherwise, the response
+    is a 400 validation_failed. When you continue or fork a session that a client device opened, the new
+    session keeps the return_url only while an entry still matches it. Otherwise the return_url is
+    dropped, and the continue or fork still succeeds. A fork that a client device makes is checked the
+    same way, whoever opened the session it forks. A session that your backend opened keeps its
+    return_url when it is continued, and when your backend forks it.
 
     With the prefix "custom:" in voice, the router refuses a name that is not one of your voices.
     Without the prefix, the router passes such a name to the voice library of the provider.
@@ -195,7 +201,13 @@ def sync(
     If the session starts with a floor_control model, it uses that model when it opens again. Otherwise,
     it uses the floor_control that the agent config has when the session opens again.
 
-    The router stores return_url for a new session, a continued session and a fork.
+    The router stores return_url for a new session, a continued session and a fork. A return_url from a
+    client device must match an entry in allowed_return_urls of the app policy. Otherwise, the response
+    is a 400 validation_failed. When you continue or fork a session that a client device opened, the new
+    session keeps the return_url only while an entry still matches it. Otherwise the return_url is
+    dropped, and the continue or fork still succeeds. A fork that a client device makes is checked the
+    same way, whoever opened the session it forks. A session that your backend opened keeps its
+    return_url when it is continued, and when your backend forks it.
 
     With the prefix "custom:" in voice, the router refuses a name that is not one of your voices.
     Without the prefix, the router passes such a name to the voice library of the provider.
@@ -254,7 +266,13 @@ async def asyncio_detailed(
     If the session starts with a floor_control model, it uses that model when it opens again. Otherwise,
     it uses the floor_control that the agent config has when the session opens again.
 
-    The router stores return_url for a new session, a continued session and a fork.
+    The router stores return_url for a new session, a continued session and a fork. A return_url from a
+    client device must match an entry in allowed_return_urls of the app policy. Otherwise, the response
+    is a 400 validation_failed. When you continue or fork a session that a client device opened, the new
+    session keeps the return_url only while an entry still matches it. Otherwise the return_url is
+    dropped, and the continue or fork still succeeds. A fork that a client device makes is checked the
+    same way, whoever opened the session it forks. A session that your backend opened keeps its
+    return_url when it is continued, and when your backend forks it.
 
     With the prefix "custom:" in voice, the router refuses a name that is not one of your voices.
     Without the prefix, the router passes such a name to the voice library of the provider.
@@ -316,7 +334,13 @@ async def asyncio(
     If the session starts with a floor_control model, it uses that model when it opens again. Otherwise,
     it uses the floor_control that the agent config has when the session opens again.
 
-    The router stores return_url for a new session, a continued session and a fork.
+    The router stores return_url for a new session, a continued session and a fork. A return_url from a
+    client device must match an entry in allowed_return_urls of the app policy. Otherwise, the response
+    is a 400 validation_failed. When you continue or fork a session that a client device opened, the new
+    session keeps the return_url only while an entry still matches it. Otherwise the return_url is
+    dropped, and the continue or fork still succeeds. A fork that a client device makes is checked the
+    same way, whoever opened the session it forks. A session that your backend opened keeps its
+    return_url when it is continued, and when your backend forks it.
 
     With the prefix "custom:" in voice, the router refuses a name that is not one of your voices.
     Without the prefix, the router passes such a name to the voice library of the provider.

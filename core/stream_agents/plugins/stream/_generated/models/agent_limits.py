@@ -23,8 +23,8 @@ class AgentLimits:
                 call automatically. Omitted is 1800 (30 minutes); 0 means unlimited. Can be overridden per call through the
                 session API.
             max_idle_timeout_seconds (int | Unset): Maximum time in seconds a voice session may remain idle with no
-                conversation activity before the router ends the call automatically. Omitted is 60 (60 seconds). Must be at
-                least 1; 0 is not allowed.
+                conversation activity before the router ends the call automatically. A call that is not a phone call is also
+                idle while only the agent is in it. Omitted is 60 (60 seconds). Must be at least 1; 0 is not allowed.
     """
 
     max_concurrent: int | Unset = UNSET

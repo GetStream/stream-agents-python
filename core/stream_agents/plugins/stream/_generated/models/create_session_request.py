@@ -86,8 +86,14 @@ class CreateSessionRequest:
         resume_history (ResumeHistory | Unset): How the router gives a conversation back to the model when a session
             continues it.
         return_url (str | Unset): The page of your app that the browser returns to after a login or a consent that the
-            chat requires. The browser gets connection_id and status in the query. By default, the browser goes back to the
-            dashboard. The URL must follow the rules of return_url of createAuthorization.
+            chat requires. The browser gets connection_id and status in the query. If the app policy sets
+            require_consent_confirmation, the status for a native app scheme or a loopback http URL can be
+            awaiting_confirmation. By default, the browser goes back to the dashboard. The URL must follow the rules of
+            return_url of createAuthorization. A return_url from a client device must also match an entry in
+            allowed_return_urls of the app policy. When you continue or fork a session that a client device opened, the new
+            session keeps the return_url only while an entry still matches it. Otherwise the return_url is dropped, and the
+            continue or fork still succeeds. A fork that a client device makes is checked the same way, whoever opened the
+            session it forks.
         search (str | Unset): The model for web search, or none for no search tool. Only a server-side caller can set
             it. By default, the session uses the search of the agent config, or search-fast if there is no config.
         start_voice (bool | Unset): If true, voice starts when the session opens, as with startSessionVoice. The

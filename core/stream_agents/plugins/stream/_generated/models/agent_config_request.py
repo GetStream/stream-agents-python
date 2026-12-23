@@ -52,8 +52,9 @@ class AgentConfigRequest:
     """
     Attributes:
         name (str): The name of the agent config. It must be unique among your agent configs.
-        calls (AgentCalls | Unset): The tools of an agent on a phone call: end the call, press keys and transfer. A tool
-            that you set replaces all stored settings of that tool.
+        calls (AgentCalls | Unset): The tools of an agent on a phone call: end the call, press keys, hear keys and
+            transfer. A tool that you set replaces all stored settings of that tool, except that a transfer sent without
+            sip_destinations keeps the stored SIP destinations.
         channels (AgentChannels | Unset): The phone lines of the agent, in addition to its Stream Chat channel. Only one
             agent config can use a number.
         connectors (list[AgentConnectorBinding] | Unset): The connectors whose tools the agent can use, each with an

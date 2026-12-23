@@ -114,12 +114,16 @@ def sync_detailed(
     scopes that the tools need: all tools, or the tools in the body. If scopes are missing, the status
     is needs_scopes. The router also compares the pinned tools with the list. If a tool has a different
     schema, the status is needs_reapproval, and sessions do not use the tool. If both occur, the status
-    is needs_scopes. A pinned tool that the provider does not list now is not in changed_tools. If the
-    instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
-    validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
-    connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
-    connection, the response is a 409. A client device cannot call it.
+    is needs_scopes. A tool of a built-in connector that Stream approved at the schema listed now is no
+    change: a session that pinned the tool uses it, and it is not in changed_tools. Stream approves a
+    description that holds a value of the connection, such as the id of the signed-in user, with that
+    value replaced, so GET .../tools can show another digest than the one Stream approved. A pinned tool
+    that the provider does not list now is not in changed_tools. If the instructions of the MCP server
+    changed, sessions do not add them to the prompt of the agent. A validate does not pin tools again:
+    use POST .../tools/approve. After the approval, or after an OAuth connection connects again,
+    sessions use the changed tools and instructions. If the caller cannot read the connection, the
+    response is a 404. If the connector no longer takes the owner.type of the connection, the response
+    is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -160,12 +164,16 @@ def sync(
     scopes that the tools need: all tools, or the tools in the body. If scopes are missing, the status
     is needs_scopes. The router also compares the pinned tools with the list. If a tool has a different
     schema, the status is needs_reapproval, and sessions do not use the tool. If both occur, the status
-    is needs_scopes. A pinned tool that the provider does not list now is not in changed_tools. If the
-    instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
-    validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
-    connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
-    connection, the response is a 409. A client device cannot call it.
+    is needs_scopes. A tool of a built-in connector that Stream approved at the schema listed now is no
+    change: a session that pinned the tool uses it, and it is not in changed_tools. Stream approves a
+    description that holds a value of the connection, such as the id of the signed-in user, with that
+    value replaced, so GET .../tools can show another digest than the one Stream approved. A pinned tool
+    that the provider does not list now is not in changed_tools. If the instructions of the MCP server
+    changed, sessions do not add them to the prompt of the agent. A validate does not pin tools again:
+    use POST .../tools/approve. After the approval, or after an OAuth connection connects again,
+    sessions use the changed tools and instructions. If the caller cannot read the connection, the
+    response is a 404. If the connector no longer takes the owner.type of the connection, the response
+    is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -201,12 +209,16 @@ async def asyncio_detailed(
     scopes that the tools need: all tools, or the tools in the body. If scopes are missing, the status
     is needs_scopes. The router also compares the pinned tools with the list. If a tool has a different
     schema, the status is needs_reapproval, and sessions do not use the tool. If both occur, the status
-    is needs_scopes. A pinned tool that the provider does not list now is not in changed_tools. If the
-    instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
-    validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
-    connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
-    connection, the response is a 409. A client device cannot call it.
+    is needs_scopes. A tool of a built-in connector that Stream approved at the schema listed now is no
+    change: a session that pinned the tool uses it, and it is not in changed_tools. Stream approves a
+    description that holds a value of the connection, such as the id of the signed-in user, with that
+    value replaced, so GET .../tools can show another digest than the one Stream approved. A pinned tool
+    that the provider does not list now is not in changed_tools. If the instructions of the MCP server
+    changed, sessions do not add them to the prompt of the agent. A validate does not pin tools again:
+    use POST .../tools/approve. After the approval, or after an OAuth connection connects again,
+    sessions use the changed tools and instructions. If the caller cannot read the connection, the
+    response is a 404. If the connector no longer takes the owner.type of the connection, the response
+    is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.
@@ -245,12 +257,16 @@ async def asyncio(
     scopes that the tools need: all tools, or the tools in the body. If scopes are missing, the status
     is needs_scopes. The router also compares the pinned tools with the list. If a tool has a different
     schema, the status is needs_reapproval, and sessions do not use the tool. If both occur, the status
-    is needs_scopes. A pinned tool that the provider does not list now is not in changed_tools. If the
-    instructions of the MCP server changed, sessions do not add them to the prompt of the agent. A
-    validate does not pin tools again: use POST .../tools/approve. After the approval, or after an OAuth
-    connection connects again, sessions use the changed tools and instructions. If the caller cannot
-    read the connection, the response is a 404. If the connector no longer takes the owner.type of the
-    connection, the response is a 409. A client device cannot call it.
+    is needs_scopes. A tool of a built-in connector that Stream approved at the schema listed now is no
+    change: a session that pinned the tool uses it, and it is not in changed_tools. Stream approves a
+    description that holds a value of the connection, such as the id of the signed-in user, with that
+    value replaced, so GET .../tools can show another digest than the one Stream approved. A pinned tool
+    that the provider does not list now is not in changed_tools. If the instructions of the MCP server
+    changed, sessions do not add them to the prompt of the agent. A validate does not pin tools again:
+    use POST .../tools/approve. After the approval, or after an OAuth connection connects again,
+    sessions use the changed tools and instructions. If the caller cannot read the connection, the
+    response is a 404. If the connector no longer takes the owner.type of the connection, the response
+    is a 409. A client device cannot call it.
 
     Args:
         id (str): The ID of the connection.

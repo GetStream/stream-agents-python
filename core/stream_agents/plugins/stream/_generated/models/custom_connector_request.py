@@ -28,7 +28,9 @@ class CustomConnectorRequest:
             deployment. The schemes must be unique. A custom connector cannot use oauth2_client_credentials. An http custom
             connector cannot use oauth2_code. If you set oauth2_code, client.registration must not be empty.
         endpoint (str | Unset): The URL of the MCP server, over Streamable HTTP. It must be a public https URL with no
-            userinfo, query or fragment. You cannot set both endpoint and http.
+            userinfo, query or fragment. You must set it for a new MCP connector. If you set neither endpoint nor http in an
+            update of an MCP connector, the stored URL does not change. The router does not show it after it stores it. You
+            cannot set both endpoint and http.
         category (str | Unset):
         client (ConnectorClient | Unset): How the OAuth client of a connection is registered, and how the client
             authenticates at the token endpoint.
@@ -53,16 +55,23 @@ class CustomConnectorRequest:
             connection that got the 429.
         read_only (bool | Unset): If true, each tool of the MCP server only reads. Set it for a sensitive connector
             whose tools never write, so that an agent config can grant them. The router trusts each tool that the server
-            lists, now and later. Set it only for a server that you control. You can set it only with endpoint. By default,
-            the tools of the connector can write.
+            lists, now and later. Set it only for a server that you control. You can set read_only only for an MCP
+            connector. Set it with endpoint, or without endpoint in an update that keeps the stored endpoint. For an http
+            connector, set read_only on each tool in http.tools that only reads. You cannot set both read_only and
+            read_only_tools. By default, the tools of the connector can write.
         read_only_tools (list[str] | None | Unset): The names of the tools of the MCP server that only read, for a
-            server that also has tools that write. You can set it only with endpoint, and not with read_only.
+            server that also has tools that write. You can set read_only_tools only for an MCP connector. Set it with
+            endpoint, or without endpoint in an update that keeps the stored endpoint. For an http connector, set read_only
+            on each tool in http.tools that only reads. You cannot set both read_only and read_only_tools.
         refresh_ttl_seconds (int | Unset): The lifetime of a refresh token, in seconds, from each time the provider
             issues one. It needs oauth2_code in schemes. By default, a connection does not know when its refresh token
             expires.
-        revoke_on_delete (bool | Unset): If true, the router revokes the grant at the revocation_endpoint of the
-            provider (RFC 8414) when it deletes a connection. It does the same when it deletes the user of the connection,
-            the OAuth client of the app or the connector. It needs oauth2_code in schemes.
+        revoke_on_delete (bool | Unset): If true, the router revokes an OAuth grant at the provider's
+            revocation_endpoint (RFC 8414). Revocation runs when you delete a connection, user, or your OAuth client, or run
+            a forced connector delete. It also runs when a consent ends with account_mismatch. After an OAuth reconnect or
+            PUT /v1/agents/connections/{id}/credentials, the router revokes the old grant if neither the access nor refresh
+            token is reused. If you set revoke_on_delete to true, schemes must include oauth2_code. By default, the router
+            does not revoke grants.
         sensitive (bool | Unset): If true, the tools of the connector read private data. An agent config that binds the
             connector cannot also grant a tool that can send data out, unless a person approves each call of that tool. By
             default, the connector is not sensitive.

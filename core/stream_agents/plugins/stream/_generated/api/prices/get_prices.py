@@ -101,9 +101,8 @@ def sync_detailed(
     number of units in `per` of its meter. The router prices a long prompt fully at the rates of its
     tier. The router prices each item in its `region`, and work with the customer's own key at its
     `byok` price, a fee in addition to the bill of the vendor. There is no fallback to the price of
-    another region or of the other `byok` state. The response also has the prices of the scheduled price
-    changes, soonest first, with their reasons and the items that they withdraw. A change on another
-    router shows within 30 seconds. All customers have the same prices. A client device can call it.
+    another region or of the other `byok` state. A change on another router shows within 30 seconds. All
+    customers have the same prices. A client device can call it.
 
     Args:
         modality (str | Unset): Only the items of this modality, for example llm, stt, tts, sms or
@@ -143,9 +142,8 @@ def sync(
     number of units in `per` of its meter. The router prices a long prompt fully at the rates of its
     tier. The router prices each item in its `region`, and work with the customer's own key at its
     `byok` price, a fee in addition to the bill of the vendor. There is no fallback to the price of
-    another region or of the other `byok` state. The response also has the prices of the scheduled price
-    changes, soonest first, with their reasons and the items that they withdraw. A change on another
-    router shows within 30 seconds. All customers have the same prices. A client device can call it.
+    another region or of the other `byok` state. A change on another router shows within 30 seconds. All
+    customers have the same prices. A client device can call it.
 
     Args:
         modality (str | Unset): Only the items of this modality, for example llm, stt, tts, sms or
@@ -180,9 +178,8 @@ async def asyncio_detailed(
     number of units in `per` of its meter. The router prices a long prompt fully at the rates of its
     tier. The router prices each item in its `region`, and work with the customer's own key at its
     `byok` price, a fee in addition to the bill of the vendor. There is no fallback to the price of
-    another region or of the other `byok` state. The response also has the prices of the scheduled price
-    changes, soonest first, with their reasons and the items that they withdraw. A change on another
-    router shows within 30 seconds. All customers have the same prices. A client device can call it.
+    another region or of the other `byok` state. A change on another router shows within 30 seconds. All
+    customers have the same prices. A client device can call it.
 
     Args:
         modality (str | Unset): Only the items of this modality, for example llm, stt, tts, sms or
@@ -220,9 +217,8 @@ async def asyncio(
     number of units in `per` of its meter. The router prices a long prompt fully at the rates of its
     tier. The router prices each item in its `region`, and work with the customer's own key at its
     `byok` price, a fee in addition to the bill of the vendor. There is no fallback to the price of
-    another region or of the other `byok` state. The response also has the prices of the scheduled price
-    changes, soonest first, with their reasons and the items that they withdraw. A change on another
-    router shows within 30 seconds. All customers have the same prices. A client device can call it.
+    another region or of the other `byok` state. A change on another router shows within 30 seconds. All
+    customers have the same prices. A client device can call it.
 
     Args:
         modality (str | Unset): Only the items of this modality, for example llm, stt, tts, sms or

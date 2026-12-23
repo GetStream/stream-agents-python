@@ -22,13 +22,18 @@ class ConnectionTool:
         description (str):
         input_schema (ConnectionToolInputSchema): The JSON Schema of the arguments.
         name (str): The name of the tool at the provider. An agent config grants the tool by this name.
-        read_only (bool): If true, the tool only reads data: on the latest revision of the connector for MCP tools, and
-            on both the connection's revision (at this digest) and the latest revision for HTTP tools. Beside a sensitive
-            connector, an agent config accepts such a tool without require_approval by name for MCP, or at the latest
-            revision's schema_digest for HTTP.
+        read_only (bool): If true, the tool only reads data on the latest revision of the connector. For an HTTP tool,
+            it also only reads on the connection's revision at this digest. For an MCP tool, it also only reads on the
+            connection's revision if a later revision changes fields that the connection uses. Beside a sensitive connector,
+            an agent config accepts such a tool without require_approval by name for MCP, or at the latest revision's
+            schema_digest for HTTP.
         schema_digest (str): The SHA-256 digest of the tool definition. If an agent config grants the tool without a
             schema_digest, a session pins the tool at this digest. If the digest changes, sessions do not use the tool until
-            you approve it again.
+            you approve it again. For a tool of a built-in connector, Stream may have approved the new definition already.
+            Then sessions keep using the tool and you do not approve it. If the description holds a value of the connection,
+            such as the id of the signed-in user, Stream approves the digest with that value replaced, so the approved
+            digest is not this one: a session that leaves the tool out logs it as masked_digests. A digest that an agent
+            config sets is not covered by Stream's approval: save the config again with the new digest.
         needs_scopes (list[str] | None | Unset): The scopes that the connector declares for a call of the tool.
     """
 

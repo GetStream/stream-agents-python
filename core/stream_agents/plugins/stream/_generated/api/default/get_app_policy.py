@@ -85,7 +85,8 @@ def sync_detailed(
     prompt_injection, prompt_injection_fail_closed, allowed_models, require_own_stream_app and
     tool_output_retention, the app can make it stricter. The app cannot make it weaker. The tags of the
     organization override the tags of the app. The quota and resume_history of the app replace those of
-    the organization, for each value that the app sets. A client device cannot call it.
+    the organization, for each value that the app sets. Only the app policy has allowed_return_urls. A
+    client device cannot call it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -114,7 +115,8 @@ def sync(
     prompt_injection, prompt_injection_fail_closed, allowed_models, require_own_stream_app and
     tool_output_retention, the app can make it stricter. The app cannot make it weaker. The tags of the
     organization override the tags of the app. The quota and resume_history of the app replace those of
-    the organization, for each value that the app sets. A client device cannot call it.
+    the organization, for each value that the app sets. Only the app policy has allowed_return_urls. A
+    client device cannot call it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,7 +141,8 @@ async def asyncio_detailed(
     prompt_injection, prompt_injection_fail_closed, allowed_models, require_own_stream_app and
     tool_output_retention, the app can make it stricter. The app cannot make it weaker. The tags of the
     organization override the tags of the app. The quota and resume_history of the app replace those of
-    the organization, for each value that the app sets. A client device cannot call it.
+    the organization, for each value that the app sets. Only the app policy has allowed_return_urls. A
+    client device cannot call it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,7 +169,8 @@ async def asyncio(
     prompt_injection, prompt_injection_fail_closed, allowed_models, require_own_stream_app and
     tool_output_retention, the app can make it stricter. The app cannot make it weaker. The tags of the
     organization override the tags of the app. The quota and resume_history of the app replace those of
-    the organization, for each value that the app sets. A client device cannot call it.
+    the organization, for each value that the app sets. Only the app policy has allowed_return_urls. A
+    client device cannot call it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

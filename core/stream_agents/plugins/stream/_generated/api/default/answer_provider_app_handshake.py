@@ -48,10 +48,6 @@ def _parse_response(
         response_200 = response.text
         return response_200
 
-    if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
-
     if response.status_code == 405:
         response_405 = cast(Any, None)
         return response_405
@@ -94,8 +90,8 @@ def sync_detailed(
     whose manifest declares channel.handshake answers it. The verify token is the ID of the provider app
     in the URL. The router still checks each event with the secret of the app. If hub.mode is subscribe,
     hub.verify_token is the ID of the provider app, and hub.challenge has only digits, the response is
-    the challenge as text/plain. For another connector, a provider app that does not exist, or a
-    deployment without connectors, the response is a 405. It has no authentication. Only the provider
+    the challenge as text/plain. In every other case, for example a query that does not match or a
+    provider app that does not exist, the response is a 405. It has no authentication. Only the provider
     calls it.
 
     Args:
@@ -144,8 +140,8 @@ def sync(
     whose manifest declares channel.handshake answers it. The verify token is the ID of the provider app
     in the URL. The router still checks each event with the secret of the app. If hub.mode is subscribe,
     hub.verify_token is the ID of the provider app, and hub.challenge has only digits, the response is
-    the challenge as text/plain. For another connector, a provider app that does not exist, or a
-    deployment without connectors, the response is a 405. It has no authentication. Only the provider
+    the challenge as text/plain. In every other case, for example a query that does not match or a
+    provider app that does not exist, the response is a 405. It has no authentication. Only the provider
     calls it.
 
     Args:
@@ -189,8 +185,8 @@ async def asyncio_detailed(
     whose manifest declares channel.handshake answers it. The verify token is the ID of the provider app
     in the URL. The router still checks each event with the secret of the app. If hub.mode is subscribe,
     hub.verify_token is the ID of the provider app, and hub.challenge has only digits, the response is
-    the challenge as text/plain. For another connector, a provider app that does not exist, or a
-    deployment without connectors, the response is a 405. It has no authentication. Only the provider
+    the challenge as text/plain. In every other case, for example a query that does not match or a
+    provider app that does not exist, the response is a 405. It has no authentication. Only the provider
     calls it.
 
     Args:
@@ -237,8 +233,8 @@ async def asyncio(
     whose manifest declares channel.handshake answers it. The verify token is the ID of the provider app
     in the URL. The router still checks each event with the secret of the app. If hub.mode is subscribe,
     hub.verify_token is the ID of the provider app, and hub.challenge has only digits, the response is
-    the challenge as text/plain. For another connector, a provider app that does not exist, or a
-    deployment without connectors, the response is a 405. It has no authentication. Only the provider
+    the challenge as text/plain. In every other case, for example a query that does not match or a
+    provider app that does not exist, the response is a 405. It has no authentication. Only the provider
     calls it.
 
     Args:

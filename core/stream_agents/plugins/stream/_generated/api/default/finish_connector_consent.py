@@ -90,12 +90,15 @@ def sync_detailed(
     an open consent, and the browser must have the cookie from the handoff. The router uses each consent
     one time. Then the router exchanges the code and sends the browser to the return_url of the consent,
     or to the dashboard if the consent has no return_url. The router adds connection_id and status to
-    the query. Available statuses: "connected", "denied", "failed", "account_mismatch". With
-    account_mismatch, the provider account is not the account of the connection, and the router stores
-    no new credential. For a connector that checks the email of the owner, the first consent of a user-
-    owned connection also ends with account_mismatch if the email of the provider account is not the
-    email of the user who owns the connection, or if the provider did not verify it. It has no
-    authentication. The provider sends the browser to it.
+    the query. Available statuses: "connected", "denied", "failed", "account_mismatch",
+    "awaiting_confirmation". With awaiting_confirmation, the router has not stored the grant yet: the
+    query also has authorization_id and confirmation_code, which the client of the session sends in a
+    confirm_consent frame (require_consent_confirmation in the app policy). With account_mismatch, the
+    provider account is not the account of the connection, and the router stores no new credential. For
+    a connector that checks the email of the owner, the first consent of a user-owned connection also
+    ends with account_mismatch if the email of the provider account is not the email of the user who
+    owns the connection, or if the provider did not verify it. It has no authentication. The provider
+    sends the browser to it.
 
     Args:
         state (str | Unset):
@@ -139,12 +142,15 @@ def sync(
     an open consent, and the browser must have the cookie from the handoff. The router uses each consent
     one time. Then the router exchanges the code and sends the browser to the return_url of the consent,
     or to the dashboard if the consent has no return_url. The router adds connection_id and status to
-    the query. Available statuses: "connected", "denied", "failed", "account_mismatch". With
-    account_mismatch, the provider account is not the account of the connection, and the router stores
-    no new credential. For a connector that checks the email of the owner, the first consent of a user-
-    owned connection also ends with account_mismatch if the email of the provider account is not the
-    email of the user who owns the connection, or if the provider did not verify it. It has no
-    authentication. The provider sends the browser to it.
+    the query. Available statuses: "connected", "denied", "failed", "account_mismatch",
+    "awaiting_confirmation". With awaiting_confirmation, the router has not stored the grant yet: the
+    query also has authorization_id and confirmation_code, which the client of the session sends in a
+    confirm_consent frame (require_consent_confirmation in the app policy). With account_mismatch, the
+    provider account is not the account of the connection, and the router stores no new credential. For
+    a connector that checks the email of the owner, the first consent of a user-owned connection also
+    ends with account_mismatch if the email of the provider account is not the email of the user who
+    owns the connection, or if the provider did not verify it. It has no authentication. The provider
+    sends the browser to it.
 
     Args:
         state (str | Unset):
@@ -183,12 +189,15 @@ async def asyncio_detailed(
     an open consent, and the browser must have the cookie from the handoff. The router uses each consent
     one time. Then the router exchanges the code and sends the browser to the return_url of the consent,
     or to the dashboard if the consent has no return_url. The router adds connection_id and status to
-    the query. Available statuses: "connected", "denied", "failed", "account_mismatch". With
-    account_mismatch, the provider account is not the account of the connection, and the router stores
-    no new credential. For a connector that checks the email of the owner, the first consent of a user-
-    owned connection also ends with account_mismatch if the email of the provider account is not the
-    email of the user who owns the connection, or if the provider did not verify it. It has no
-    authentication. The provider sends the browser to it.
+    the query. Available statuses: "connected", "denied", "failed", "account_mismatch",
+    "awaiting_confirmation". With awaiting_confirmation, the router has not stored the grant yet: the
+    query also has authorization_id and confirmation_code, which the client of the session sends in a
+    confirm_consent frame (require_consent_confirmation in the app policy). With account_mismatch, the
+    provider account is not the account of the connection, and the router stores no new credential. For
+    a connector that checks the email of the owner, the first consent of a user-owned connection also
+    ends with account_mismatch if the email of the provider account is not the email of the user who
+    owns the connection, or if the provider did not verify it. It has no authentication. The provider
+    sends the browser to it.
 
     Args:
         state (str | Unset):
@@ -230,12 +239,15 @@ async def asyncio(
     an open consent, and the browser must have the cookie from the handoff. The router uses each consent
     one time. Then the router exchanges the code and sends the browser to the return_url of the consent,
     or to the dashboard if the consent has no return_url. The router adds connection_id and status to
-    the query. Available statuses: "connected", "denied", "failed", "account_mismatch". With
-    account_mismatch, the provider account is not the account of the connection, and the router stores
-    no new credential. For a connector that checks the email of the owner, the first consent of a user-
-    owned connection also ends with account_mismatch if the email of the provider account is not the
-    email of the user who owns the connection, or if the provider did not verify it. It has no
-    authentication. The provider sends the browser to it.
+    the query. Available statuses: "connected", "denied", "failed", "account_mismatch",
+    "awaiting_confirmation". With awaiting_confirmation, the router has not stored the grant yet: the
+    query also has authorization_id and confirmation_code, which the client of the session sends in a
+    confirm_consent frame (require_consent_confirmation in the app policy). With account_mismatch, the
+    provider account is not the account of the connection, and the router stores no new credential. For
+    a connector that checks the email of the owner, the first consent of a user-owned connection also
+    ends with account_mismatch if the email of the provider account is not the email of the user who
+    owns the connection, or if the provider did not verify it. It has no authentication. The provider
+    sends the browser to it.
 
     Args:
         state (str | Unset):

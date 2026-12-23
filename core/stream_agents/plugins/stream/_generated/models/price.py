@@ -34,20 +34,14 @@ class Price:
                 region.
             byok (bool | Unset): If true, the entry is for work with the customer's own key, which the vendor bills to the
                 customer. Only a BYOK entry prices this work, and a BYOK entry prices no other work.
-            change (str | Unset): The price change that set the price. For an entry in force, it is the price_version of
-                each usage row that it prices. It is absent for a model that the deployment runs itself and that no price change
-                prices.
-            description (str | Unset): It is present only in upcoming. The reason for the price change.
-            effective_at (datetime.datetime | Unset): The time when the price took effect or takes effect. It is absent if
-                no price change set it.
+            effective_at (datetime.datetime | Unset): The time when the price took effect. It is absent if no price change
+                set it.
             rates (PriceRates | Unset): The charges to a customer, by meter.
             sku (str | Unset): The SKU of the item. It does not change when the price changes, and each usage event of the
                 work records it. It is absent for a model that the deployment runs itself and that no price change prices.
             tiers (list[PriceTier] | None | Unset): The charges to a customer for long prompts.
             when (PriceWhen | Unset): The item attributes of the entry, for example {"service_tier": "flex"}. If it is
                 absent, the entry is the default entry of the item.
-            withdrawn (bool | Unset): It is present only in upcoming. If true, the router stops pricing the item from
-                effective_at.
     """
 
     free: bool
@@ -57,14 +51,11 @@ class Price:
     provider: str
     region: str
     byok: bool | Unset = UNSET
-    change: str | Unset = UNSET
-    description: str | Unset = UNSET
     effective_at: datetime.datetime | Unset = UNSET
     rates: PriceRates | Unset = UNSET
     sku: str | Unset = UNSET
     tiers: list[PriceTier] | None | Unset = UNSET
     when: PriceWhen | Unset = UNSET
-    withdrawn: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -81,10 +72,6 @@ class Price:
         region = self.region
 
         byok = self.byok
-
-        change = self.change
-
-        description = self.description
 
         effective_at: str | Unset = UNSET
         if not isinstance(self.effective_at, Unset):
@@ -112,8 +99,6 @@ class Price:
         if not isinstance(self.when, Unset):
             when = self.when.to_dict()
 
-        withdrawn = self.withdrawn
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -128,10 +113,6 @@ class Price:
         )
         if byok is not UNSET:
             field_dict["byok"] = byok
-        if change is not UNSET:
-            field_dict["change"] = change
-        if description is not UNSET:
-            field_dict["description"] = description
         if effective_at is not UNSET:
             field_dict["effective_at"] = effective_at
         if rates is not UNSET:
@@ -142,8 +123,6 @@ class Price:
             field_dict["tiers"] = tiers
         if when is not UNSET:
             field_dict["when"] = when
-        if withdrawn is not UNSET:
-            field_dict["withdrawn"] = withdrawn
 
         return field_dict
 
@@ -167,10 +146,6 @@ class Price:
         region = d.pop("region")
 
         byok = d.pop("byok", UNSET)
-
-        change = d.pop("change", UNSET)
-
-        description = d.pop("description", UNSET)
 
         _effective_at = d.pop("effective_at", UNSET)
         effective_at: datetime.datetime | Unset
@@ -217,8 +192,6 @@ class Price:
         else:
             when = PriceWhen.from_dict(_when)
 
-        withdrawn = d.pop("withdrawn", UNSET)
-
         price = cls(
             free=free,
             local=local,
@@ -227,14 +200,11 @@ class Price:
             provider=provider,
             region=region,
             byok=byok,
-            change=change,
-            description=description,
             effective_at=effective_at,
             rates=rates,
             sku=sku,
             tiers=tiers,
             when=when,
-            withdrawn=withdrawn,
         )
 
         price.additional_properties = d

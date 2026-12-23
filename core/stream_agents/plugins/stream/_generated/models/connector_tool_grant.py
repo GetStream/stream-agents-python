@@ -18,8 +18,9 @@ class ConnectorToolGrant:
     Attributes:
         name (str): The name of the tool in the connector.
         schema_digest (str | Unset): The SHA-256 of the name, description and input schema of the tool. If the schema
-            changes, the agent no longer gets the tool. You must set it in a fixed binding. In a session binding, by
-            default, the first session of each connection pins the current digest.
+            changes, the agent no longer gets the tool. Save the config again with the new digest. Stream's approval of a
+            new schema does not give the tool back while you set the digest here. You must set it in a fixed binding. In a
+            session binding, by default, the first session of each connection pins the current digest.
     """
 
     name: str

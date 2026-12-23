@@ -93,8 +93,9 @@ def sync_detailed(
      Deletes your own OAuth client of the connector, with its secrets and its provider app. The
     connections that the client connected cannot refresh their tokens: connect them again. If the
     connector manifest sets revoke_on_delete, the router first asks the provider to revoke the grants of
-    these connections. The connections are not deleted. If no OAuth client is set for the connector, the
-    response is a 404. A client device cannot call it.
+    these connections. The connections are not deleted. If waiting for an active consent or reading the
+    connections times out, nothing changes and the response is a 503. Then send the request again. If no
+    OAuth client is set for the connector, the response is a 404. A client device cannot call it.
 
     Args:
         id (str): The ID of the connector, for example github or custom_crm.
@@ -128,8 +129,9 @@ def sync(
      Deletes your own OAuth client of the connector, with its secrets and its provider app. The
     connections that the client connected cannot refresh their tokens: connect them again. If the
     connector manifest sets revoke_on_delete, the router first asks the provider to revoke the grants of
-    these connections. The connections are not deleted. If no OAuth client is set for the connector, the
-    response is a 404. A client device cannot call it.
+    these connections. The connections are not deleted. If waiting for an active consent or reading the
+    connections times out, nothing changes and the response is a 503. Then send the request again. If no
+    OAuth client is set for the connector, the response is a 404. A client device cannot call it.
 
     Args:
         id (str): The ID of the connector, for example github or custom_crm.
@@ -158,8 +160,9 @@ async def asyncio_detailed(
      Deletes your own OAuth client of the connector, with its secrets and its provider app. The
     connections that the client connected cannot refresh their tokens: connect them again. If the
     connector manifest sets revoke_on_delete, the router first asks the provider to revoke the grants of
-    these connections. The connections are not deleted. If no OAuth client is set for the connector, the
-    response is a 404. A client device cannot call it.
+    these connections. The connections are not deleted. If waiting for an active consent or reading the
+    connections times out, nothing changes and the response is a 503. Then send the request again. If no
+    OAuth client is set for the connector, the response is a 404. A client device cannot call it.
 
     Args:
         id (str): The ID of the connector, for example github or custom_crm.
@@ -191,8 +194,9 @@ async def asyncio(
      Deletes your own OAuth client of the connector, with its secrets and its provider app. The
     connections that the client connected cannot refresh their tokens: connect them again. If the
     connector manifest sets revoke_on_delete, the router first asks the provider to revoke the grants of
-    these connections. The connections are not deleted. If no OAuth client is set for the connector, the
-    response is a 404. A client device cannot call it.
+    these connections. The connections are not deleted. If waiting for an active consent or reading the
+    connections times out, nothing changes and the response is a 503. Then send the request again. If no
+    OAuth client is set for the connector, the response is a 404. A client device cannot call it.
 
     Args:
         id (str): The ID of the connector, for example github or custom_crm.

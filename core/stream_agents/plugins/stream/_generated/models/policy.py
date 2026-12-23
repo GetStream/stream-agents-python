@@ -22,7 +22,8 @@ T = TypeVar("T", bound="Policy")
 @_attrs_define
 class Policy:
     """The policy of an organization or an app: data handling, prompt injection, allowed models and usage labels. If you do
-    not set a field, the policy has no value for it, and the value of the other level applies.
+    not set a field, the policy has no value for it, and the value of the other level applies. The exception is
+    allowed_return_urls, which only the app policy has.
 
         Attributes:
             allowed_models (list[str] | Unset): The models that the router can route requests to, as provider/model, in all
@@ -77,6 +78,21 @@ class Policy:
                 with prompt_injection_unchecked, a 503, and the router does not act on its tool calls. You can send the request
                 again. On a deployment with no decision model, the router refuses all checked responses. It applies only when
                 prompt_injection is on. A true value in the organization policy or the app policy applies to the app.
+            allowed_return_urls (list[str] | None | Unset): The return URLs that a client device of the app can send as
+                return_url when it creates a session. A return_url from a client device must match one entry, so with no entry a
+                device cannot set one. A return_url from your backend needs no entry. When you continue or fork a session that a
+                client device opened, the new session keeps the return_url only while an entry still matches it. Otherwise the
+                return_url is dropped, and the continue or fork still succeeds. A fork that a client device makes is checked the
+                same way, whoever opened the session it forks. An entry matches a URL with the same scheme, host, port and path,
+                and the router ignores the query of the URL. An entry that ends in /* also matches each path under it, for
+                example https://app.example/connected/*. An http loopback entry with no port matches each port. An entry must
+                not have a query. Set this list only in the app policy. Example: ['https://app.example/connected',
+                'com.example.app:/connected'].
+            require_consent_confirmation (bool | Unset): If true, a consent that a session starts with a return_url of a
+                native app scheme or a loopback http URL connects only after the user of the session confirms it. The browser
+                goes back to return_url with status awaiting_confirmation, authorization_id and confirmation_code, and the
+                client of the session sends them in a confirm_consent frame on the events socket of the session
+                (/v1/agents/sessions/{id}/events). Set it only in the app policy.
     """
 
     allowed_models: list[str] | Unset = UNSET
@@ -90,6 +106,8 @@ class Policy:
     tags: PolicyTags | Unset = UNSET
     tool_output_retention: str | Unset = UNSET
     prompt_injection_fail_closed: bool | Unset = UNSET
+    allowed_return_urls: list[str] | None | Unset = UNSET
+    require_consent_confirmation: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -127,6 +145,17 @@ class Policy:
 
         prompt_injection_fail_closed = self.prompt_injection_fail_closed
 
+        allowed_return_urls: list[str] | None | Unset
+        if isinstance(self.allowed_return_urls, Unset):
+            allowed_return_urls = UNSET
+        elif isinstance(self.allowed_return_urls, list):
+            allowed_return_urls = self.allowed_return_urls
+
+        else:
+            allowed_return_urls = self.allowed_return_urls
+
+        require_consent_confirmation = self.require_consent_confirmation
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -152,6 +181,10 @@ class Policy:
             field_dict["tool_output_retention"] = tool_output_retention
         if prompt_injection_fail_closed is not UNSET:
             field_dict["prompt_injection_fail_closed"] = prompt_injection_fail_closed
+        if allowed_return_urls is not UNSET:
+            field_dict["allowed_return_urls"] = allowed_return_urls
+        if require_consent_confirmation is not UNSET:
+            field_dict["require_consent_confirmation"] = require_consent_confirmation
 
         return field_dict
 
@@ -211,6 +244,27 @@ class Policy:
 
         prompt_injection_fail_closed = d.pop("prompt_injection_fail_closed", UNSET)
 
+        def _parse_allowed_return_urls(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                allowed_return_urls_type_0 = cast(list[str], data)
+
+                return allowed_return_urls_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        allowed_return_urls = _parse_allowed_return_urls(
+            d.pop("allowed_return_urls", UNSET)
+        )
+
+        require_consent_confirmation = d.pop("require_consent_confirmation", UNSET)
+
         policy = cls(
             allowed_models=allowed_models,
             balance_warning_micros=balance_warning_micros,
@@ -223,6 +277,8 @@ class Policy:
             tags=tags,
             tool_output_retention=tool_output_retention,
             prompt_injection_fail_closed=prompt_injection_fail_closed,
+            allowed_return_urls=allowed_return_urls,
+            require_consent_confirmation=require_consent_confirmation,
         )
 
         policy.additional_properties = d
