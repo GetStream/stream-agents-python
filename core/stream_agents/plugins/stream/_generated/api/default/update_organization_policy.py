@@ -98,7 +98,8 @@ def sync_detailed(
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,7 +134,8 @@ def sync(
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,7 +165,8 @@ async def asyncio_detailed(
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,7 +199,8 @@ async def asyncio(
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

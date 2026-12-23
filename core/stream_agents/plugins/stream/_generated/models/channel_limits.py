@@ -16,7 +16,8 @@ class ChannelLimits:
     Attributes:
         concurrent (int | Unset): How many at once, for a calling channel.
         countries (list[str] | None | Unset): The destination countries allowed, as ISO 3166-1 alpha-2 codes. Absent or
-            empty allows any; in overrides, a non-empty list replaces the tier's.
+            empty allows any; in overrides, a non-empty list replaces the tier's. A call transferred to a SIP address is not
+            checked against it, since a SIP address has no country.
         per_day (int | Unset): How many a UTC day: messages, or minutes for a calling channel.
         recipients_per_day (int | Unset): How many distinct recipients a UTC day.
     """

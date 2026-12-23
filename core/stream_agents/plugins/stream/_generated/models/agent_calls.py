@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.end_call_settings import EndCallSettings
+    from ..models.keypad_settings import KeypadSettings
     from ..models.press_settings import PressSettings
     from ..models.transfer_settings import TransferSettings
 
@@ -19,18 +20,21 @@ T = TypeVar("T", bound="AgentCalls")
 
 @_attrs_define
 class AgentCalls:
-    """The tools of an agent on a phone call: end the call, press keys and transfer. A tool that you set replaces all
-    stored settings of that tool.
+    """The tools of an agent on a phone call: end the call, press keys, hear keys and transfer. A tool that you set
+    replaces all stored settings of that tool, except that a transfer sent without sip_destinations keeps the stored SIP
+    destinations.
 
         Attributes:
             end_call (EndCallSettings | Unset):
             press (PressSettings | Unset):
             transfer (TransferSettings | Unset):
+            keypad (KeypadSettings | Unset):
     """
 
     end_call: EndCallSettings | Unset = UNSET
     press: PressSettings | Unset = UNSET
     transfer: TransferSettings | Unset = UNSET
+    keypad: KeypadSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,6 +50,10 @@ class AgentCalls:
         if not isinstance(self.transfer, Unset):
             transfer = self.transfer.to_dict()
 
+        keypad: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.keypad, Unset):
+            keypad = self.keypad.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -55,12 +63,15 @@ class AgentCalls:
             field_dict["press"] = press
         if transfer is not UNSET:
             field_dict["transfer"] = transfer
+        if keypad is not UNSET:
+            field_dict["keypad"] = keypad
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.end_call_settings import EndCallSettings
+        from ..models.keypad_settings import KeypadSettings
         from ..models.press_settings import PressSettings
         from ..models.transfer_settings import TransferSettings
 
@@ -86,10 +97,18 @@ class AgentCalls:
         else:
             transfer = TransferSettings.from_dict(_transfer)
 
+        _keypad = d.pop("keypad", UNSET)
+        keypad: KeypadSettings | Unset
+        if isinstance(_keypad, Unset):
+            keypad = UNSET
+        else:
+            keypad = KeypadSettings.from_dict(_keypad)
+
         agent_calls = cls(
             end_call=end_call,
             press=press,
             transfer=transfer,
+            keypad=keypad,
         )
 
         agent_calls.additional_properties = d

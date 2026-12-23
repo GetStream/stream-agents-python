@@ -160,6 +160,8 @@ from .classify_result import ClassifyResult
 from .classify_result_answers import ClassifyResultAnswers
 from .classify_usage import ClassifyUsage
 from .command_receipt import CommandReceipt
+from .confirm_consent_command import ConfirmConsentCommand
+from .confirm_consent_command_type import ConfirmConsentCommandType
 from .connect_channel_request import ConnectChannelRequest
 from .connection import Connection
 from .connection_client import ConnectionClient
@@ -348,6 +350,7 @@ from .input_parts import InputParts
 from .invocation_argument import InvocationArgument
 from .invocation_argument_type import InvocationArgumentType
 from .invocation_error_type import InvocationErrorType
+from .keypad_settings import KeypadSettings
 from .knowledge_document import KnowledgeDocument
 from .knowledge_document_state import KnowledgeDocumentState
 from .knowledge_file_digest import KnowledgeFileDigest
@@ -589,6 +592,7 @@ from .simulation_run import SimulationRun
 from .simulation_run_mode import SimulationRunMode
 from .simulation_run_state import SimulationRunState
 from .simulation_tags import SimulationTags
+from .sip_transfer_destination import SipTransferDestination
 from .sip_trunk import SipTrunk
 from .sip_trunk_transport import SipTrunkTransport
 from .skill import Skill
@@ -875,6 +879,8 @@ __all__ = (
     "ClassifyResultAnswers",
     "ClassifyUsage",
     "CommandReceipt",
+    "ConfirmConsentCommand",
+    "ConfirmConsentCommandType",
     "ConnectChannelRequest",
     "Connection",
     "ConnectionClient",
@@ -1061,6 +1067,7 @@ __all__ = (
     "InvocationArgument",
     "InvocationArgumentType",
     "InvocationErrorType",
+    "KeypadSettings",
     "KnowledgeDocument",
     "KnowledgeDocumentState",
     "KnowledgeFileDigest",
@@ -1302,6 +1309,7 @@ __all__ = (
     "SimulationRunMode",
     "SimulationRunState",
     "SimulationTags",
+    "SipTransferDestination",
     "SipTrunk",
     "SipTrunkTransport",
     "Skill",

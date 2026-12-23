@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.sip_transfer_destination import SipTransferDestination
     from ..models.transfer_destination import TransferDestination
 
 
@@ -20,13 +21,17 @@ class TransferSettings:
     """
     Attributes:
         destinations (list[TransferDestination] | None | Unset): The numbers that the agent can transfer the call to,
-            each with a name. The names must be unique. The router compares them without letter case and without spaces at
-            the start and the end.
+            each with a name. The names must be unique, also among sip_destinations. The router compares them without letter
+            case and without spaces at the start and the end.
         enabled (bool | Unset): If true, the agent gets the tool. Defaults to true.
+        sip_destinations (list[SipTransferDestination] | Unset): The SIP addresses that the agent can transfer the call
+            to, each with a name. The names must be unique, also among destinations. If you do not set it in an update, the
+            stored SIP destinations do not change.
     """
 
     destinations: list[TransferDestination] | None | Unset = UNSET
     enabled: bool | Unset = UNSET
+    sip_destinations: list[SipTransferDestination] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,6 +49,13 @@ class TransferSettings:
 
         enabled = self.enabled
 
+        sip_destinations: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.sip_destinations, Unset):
+            sip_destinations = []
+            for sip_destinations_item_data in self.sip_destinations:
+                sip_destinations_item = sip_destinations_item_data.to_dict()
+                sip_destinations.append(sip_destinations_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -51,11 +63,14 @@ class TransferSettings:
             field_dict["destinations"] = destinations
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
+        if sip_destinations is not UNSET:
+            field_dict["sip_destinations"] = sip_destinations
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.sip_transfer_destination import SipTransferDestination
         from ..models.transfer_destination import TransferDestination
 
         d = dict(src_dict)
@@ -88,9 +103,21 @@ class TransferSettings:
 
         enabled = d.pop("enabled", UNSET)
 
+        _sip_destinations = d.pop("sip_destinations", UNSET)
+        sip_destinations: list[SipTransferDestination] | Unset = UNSET
+        if _sip_destinations is not UNSET:
+            sip_destinations = []
+            for sip_destinations_item_data in _sip_destinations:
+                sip_destinations_item = SipTransferDestination.from_dict(
+                    sip_destinations_item_data
+                )
+
+                sip_destinations.append(sip_destinations_item)
+
         transfer_settings = cls(
             destinations=destinations,
             enabled=enabled,
+            sip_destinations=sip_destinations,
         )
 
         transfer_settings.additional_properties = d

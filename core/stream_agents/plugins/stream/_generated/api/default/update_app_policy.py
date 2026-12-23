@@ -92,12 +92,15 @@ def sync_detailed(
     """Replace the app policy
 
      Replaces the policy of the calling app. If you do not set a field, the app policy has no value for
-    it, and the value of the organization policy applies. A client device cannot call it.
+    it, and the value of the organization policy applies. The exception is allowed_return_urls: the
+    organization policy has none, so with no entry here a client device cannot set return_url. A client
+    device cannot call it.
 
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,12 +129,15 @@ def sync(
     """Replace the app policy
 
      Replaces the policy of the calling app. If you do not set a field, the app policy has no value for
-    it, and the value of the organization policy applies. A client device cannot call it.
+    it, and the value of the organization policy applies. The exception is allowed_return_urls: the
+    organization policy has none, so with no entry here a client device cannot set return_url. A client
+    device cannot call it.
 
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,12 +161,15 @@ async def asyncio_detailed(
     """Replace the app policy
 
      Replaces the policy of the calling app. If you do not set a field, the app policy has no value for
-    it, and the value of the organization policy applies. A client device cannot call it.
+    it, and the value of the organization policy applies. The exception is allowed_return_urls: the
+    organization policy has none, so with no entry here a client device cannot set return_url. A client
+    device cannot call it.
 
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -187,12 +196,15 @@ async def asyncio(
     """Replace the app policy
 
      Replaces the policy of the calling app. If you do not set a field, the app policy has no value for
-    it, and the value of the organization policy applies. A client device cannot call it.
+    it, and the value of the organization policy applies. The exception is allowed_return_urls: the
+    organization policy has none, so with no entry here a client device cannot set return_url. A client
+    device cannot call it.
 
     Args:
         body (Policy): The policy of an organization or an app: data handling, prompt injection,
             allowed models and usage labels. If you do not set a field, the policy has no value for
-            it, and the value of the other level applies.
+            it, and the value of the other level applies. The exception is allowed_return_urls, which
+            only the app policy has.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

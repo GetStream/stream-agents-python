@@ -58,6 +58,11 @@ def _parse_response(
 
         return response_403
 
+    if response.status_code == 409:
+        response_409 = ErrorResponse.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 500:
         response_500 = ErrorResponse.from_dict(response.json())
 
@@ -116,6 +121,11 @@ def sync_detailed(
     answers 429, 500, 502, 503 or 504, the response is a 503 unavailable. The same request can succeed
     later.
 
+    An update of an MCP connector that sets neither endpoint nor http keeps the stored endpoint, and the
+    router does not try it again. If another request changes the connector to another definition, or
+    deletes it, after the router reads the stored endpoint, the response is a 409 conflict, and the
+    router stores nothing. Get the connector and send the update again.
+
     A client device cannot call it.
 
     Args:
@@ -172,6 +182,11 @@ def sync(
     answers 429, 500, 502, 503 or 504, the response is a 503 unavailable. The same request can succeed
     later.
 
+    An update of an MCP connector that sets neither endpoint nor http keeps the stored endpoint, and the
+    router does not try it again. If another request changes the connector to another definition, or
+    deletes it, after the router reads the stored endpoint, the response is a 409 conflict, and the
+    router stores nothing. Get the connector and send the update again.
+
     A client device cannot call it.
 
     Args:
@@ -222,6 +237,11 @@ async def asyncio_detailed(
     answers 401 or 403. If the server does not answer in time, refuses or closes the connection, or
     answers 429, 500, 502, 503 or 504, the response is a 503 unavailable. The same request can succeed
     later.
+
+    An update of an MCP connector that sets neither endpoint nor http keeps the stored endpoint, and the
+    router does not try it again. If another request changes the connector to another definition, or
+    deletes it, after the router reads the stored endpoint, the response is a 409 conflict, and the
+    router stores nothing. Get the connector and send the update again.
 
     A client device cannot call it.
 
@@ -276,6 +296,11 @@ async def asyncio(
     answers 401 or 403. If the server does not answer in time, refuses or closes the connection, or
     answers 429, 500, 502, 503 or 504, the response is a 503 unavailable. The same request can succeed
     later.
+
+    An update of an MCP connector that sets neither endpoint nor http keeps the stored endpoint, and the
+    router does not try it again. If another request changes the connector to another definition, or
+    deletes it, after the router reads the stored endpoint, the response is a 409 conflict, and the
+    router stores nothing. Get the connector and send the update again.
 
     A client device cannot call it.
 

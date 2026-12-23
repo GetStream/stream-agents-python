@@ -25,9 +25,9 @@ class ConnectionLastValidation:
                 provider does not accept the credential: connect the connection again. If the code is
                 connector_credential_rejected, save the credentials again. With needs_scopes, the grant does not have all the
                 scopes that the tools need: missing_scopes has them. With needs_reapproval, the provider changed the schema of a
-                pinned tool, and sessions do not use the tool until you approve it again: changed_tools has the tools. With
-                failed, the router could not list the tools, or the provider refused a consent (code connector_consent_refused):
-                error has the reason.
+                pinned tool, and sessions do not use the tool until you approve it again: changed_tools has the tools. A tool of
+                a built-in connector that Stream approved at its new schema is not one of them. With failed, the router could
+                not list the tools, or the provider refused a consent (code connector_consent_refused): error has the reason.
             code (str | Unset): The code of the validation, if it has one: connector_credential_rejected,
                 connector_scope_required or connector_tool_schema_changed. A consent that the provider refused with an error
                 other than access_denied has connector_consent_refused. Otherwise, if the last response of the provider was an

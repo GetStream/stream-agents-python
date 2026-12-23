@@ -52,8 +52,9 @@ class AgentConfig:
         region (str): The region where the router runs the agent. The models, the knowledge base and the sandbox of the
             agent are in this region. Example: us.
         updated_at (datetime.datetime):
-        calls (AgentCalls | Unset): The tools of an agent on a phone call: end the call, press keys and transfer. A tool
-            that you set replaces all stored settings of that tool.
+        calls (AgentCalls | Unset): The tools of an agent on a phone call: end the call, press keys, hear keys and
+            transfer. A tool that you set replaces all stored settings of that tool, except that a transfer sent without
+            sip_destinations keeps the stored SIP destinations.
         channels (AgentChannels | Unset): The phone lines of the agent, in addition to its Stream Chat channel. Only one
             agent config can use a number.
         connectors (list[AgentConnectorBinding] | Unset): The connector bindings that you set.

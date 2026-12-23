@@ -63,8 +63,9 @@ class SyncAgentRequest:
             name (str): The name of the agent config. If no agent config has this name, the sync creates one.
             base_change (str | Unset): The last_change from GET /v1/agents/configs/{id}/changes. The sync does not fail with
                 unsynced_changes for this change or for older changes.
-            calls (AgentCalls | Unset): The tools of an agent on a phone call: end the call, press keys and transfer. A tool
-                that you set replaces all stored settings of that tool.
+            calls (AgentCalls | Unset): The tools of an agent on a phone call: end the call, press keys, hear keys and
+                transfer. A tool that you set replaces all stored settings of that tool, except that a transfer sent without
+                sip_destinations keeps the stored SIP destinations.
             channels (AgentChannels | Unset): The phone lines of the agent, in addition to its Stream Chat channel. Only one
                 agent config can use a number.
             check_changes (bool | Unset): If true, the sync fails with a 409 unsynced_changes when it replaces a change made

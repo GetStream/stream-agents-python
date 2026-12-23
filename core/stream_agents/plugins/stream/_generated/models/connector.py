@@ -71,8 +71,11 @@ class Connector:
             connection that got the 429.
         refresh_ttl_seconds (int | Unset): The lifetime of a refresh token, in seconds. It is present only for a custom
             connector.
-        revoke_on_delete (bool | Unset): If true, the router revokes the grant at the provider when it deletes a
-            connection. It is present only for a custom connector.
+        revoke_on_delete (bool | Unset): If true, the router revokes an OAuth grant at the provider when you delete a
+            connection, user, or your OAuth client, or run a forced connector delete. It also revokes the grant when a
+            consent ends with account_mismatch. After an OAuth reconnect or PUT /v1/agents/connections/{id}/credentials, the
+            router revokes the old grant if neither the access nor refresh token is reused. It is present only for a custom
+            connector.
         sensitive (bool | Unset): If true, the tools of the connector read private data. It is present only for a custom
             connector.
         bound_by (list[ConnectorBindingUse] | Unset): The bindings of the agent configs of the app that name this

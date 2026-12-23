@@ -132,6 +132,7 @@ def sync_detailed(
     the backend set for the user. The consent uses the latest revision of the connector. After the
     consent connects the connection, the connection uses that revision. If the caller cannot read the
     connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. If the latest revision no longer takes the auth_scheme of the
     connection, the response is a 409. A client device cannot call it.
 
     Args:
@@ -190,6 +191,7 @@ def sync(
     the backend set for the user. The consent uses the latest revision of the connector. After the
     consent connects the connection, the connection uses that revision. If the caller cannot read the
     connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. If the latest revision no longer takes the auth_scheme of the
     connection, the response is a 409. A client device cannot call it.
 
     Args:
@@ -243,6 +245,7 @@ async def asyncio_detailed(
     the backend set for the user. The consent uses the latest revision of the connector. After the
     consent connects the connection, the connection uses that revision. If the caller cannot read the
     connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. If the latest revision no longer takes the auth_scheme of the
     connection, the response is a 409. A client device cannot call it.
 
     Args:
@@ -299,6 +302,7 @@ async def asyncio(
     the backend set for the user. The consent uses the latest revision of the connector. After the
     consent connects the connection, the connection uses that revision. If the caller cannot read the
     connection, the response is a 404. If the connector no longer takes the owner.type of the
+    connection, the response is a 409. If the latest revision no longer takes the auth_scheme of the
     connection, the response is a 409. A client device cannot call it.
 
     Args:

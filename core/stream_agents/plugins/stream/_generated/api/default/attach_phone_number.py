@@ -104,8 +104,10 @@ def sync_detailed(
     """Attach a phone number
 
      Makes calls to the number reach an agent. The router creates a SIP inbound trunk and a routing rule
-    in Stream, and sets the vendor to send the calls to them. If the number is already attached in this
-    app, nothing changes, and the response is the current attachment. A client device cannot call it.
+    in Stream, and sets the vendor to send the calls to them. For a number on your own SIP trunk, you
+    set your carrier to send the calls to sip_uri, with sip_username and sip_password. If the number is
+    already attached in this app, nothing changes, and the response is the current attachment. A client
+    device cannot call it.
 
     Args:
         e164 (str):
@@ -140,8 +142,10 @@ def sync(
     """Attach a phone number
 
      Makes calls to the number reach an agent. The router creates a SIP inbound trunk and a routing rule
-    in Stream, and sets the vendor to send the calls to them. If the number is already attached in this
-    app, nothing changes, and the response is the current attachment. A client device cannot call it.
+    in Stream, and sets the vendor to send the calls to them. For a number on your own SIP trunk, you
+    set your carrier to send the calls to sip_uri, with sip_username and sip_password. If the number is
+    already attached in this app, nothing changes, and the response is the current attachment. A client
+    device cannot call it.
 
     Args:
         e164 (str):
@@ -171,8 +175,10 @@ async def asyncio_detailed(
     """Attach a phone number
 
      Makes calls to the number reach an agent. The router creates a SIP inbound trunk and a routing rule
-    in Stream, and sets the vendor to send the calls to them. If the number is already attached in this
-    app, nothing changes, and the response is the current attachment. A client device cannot call it.
+    in Stream, and sets the vendor to send the calls to them. For a number on your own SIP trunk, you
+    set your carrier to send the calls to sip_uri, with sip_username and sip_password. If the number is
+    already attached in this app, nothing changes, and the response is the current attachment. A client
+    device cannot call it.
 
     Args:
         e164 (str):
@@ -205,8 +211,10 @@ async def asyncio(
     """Attach a phone number
 
      Makes calls to the number reach an agent. The router creates a SIP inbound trunk and a routing rule
-    in Stream, and sets the vendor to send the calls to them. If the number is already attached in this
-    app, nothing changes, and the response is the current attachment. A client device cannot call it.
+    in Stream, and sets the vendor to send the calls to them. For a number on your own SIP trunk, you
+    set your carrier to send the calls to sip_uri, with sip_username and sip_password. If the number is
+    already attached in this app, nothing changes, and the response is the current attachment. A client
+    device cannot call it.
 
     Args:
         e164 (str):

@@ -111,7 +111,9 @@ def sync_detailed(
     session pins a tool when it first offers the tool to the model. If the provider later lists the tool
     with a different schema, sessions do not use the tool, and a validate gives needs_reapproval. This
     operation gives the tools back to sessions. An OAuth connection can also connect again, which starts
-    a new grant.
+    a new grant. For a built-in connector, Stream can approve a new schema of a tool itself. Then
+    sessions use the tool and you do not need this operation. That approval does not apply to a
+    schema_digest that an agent config grants.
 
     Each tool must be in the list of GET .../tools, with the schema_digest of that list. If a tool is
     not in the list, the response is a 400. If a schema_digest is different, the response is a 409. If a
@@ -161,7 +163,9 @@ def sync(
     session pins a tool when it first offers the tool to the model. If the provider later lists the tool
     with a different schema, sessions do not use the tool, and a validate gives needs_reapproval. This
     operation gives the tools back to sessions. An OAuth connection can also connect again, which starts
-    a new grant.
+    a new grant. For a built-in connector, Stream can approve a new schema of a tool itself. Then
+    sessions use the tool and you do not need this operation. That approval does not apply to a
+    schema_digest that an agent config grants.
 
     Each tool must be in the list of GET .../tools, with the schema_digest of that list. If a tool is
     not in the list, the response is a 400. If a schema_digest is different, the response is a 409. If a
@@ -206,7 +210,9 @@ async def asyncio_detailed(
     session pins a tool when it first offers the tool to the model. If the provider later lists the tool
     with a different schema, sessions do not use the tool, and a validate gives needs_reapproval. This
     operation gives the tools back to sessions. An OAuth connection can also connect again, which starts
-    a new grant.
+    a new grant. For a built-in connector, Stream can approve a new schema of a tool itself. Then
+    sessions use the tool and you do not need this operation. That approval does not apply to a
+    schema_digest that an agent config grants.
 
     Each tool must be in the list of GET .../tools, with the schema_digest of that list. If a tool is
     not in the list, the response is a 400. If a schema_digest is different, the response is a 409. If a
@@ -254,7 +260,9 @@ async def asyncio(
     session pins a tool when it first offers the tool to the model. If the provider later lists the tool
     with a different schema, sessions do not use the tool, and a validate gives needs_reapproval. This
     operation gives the tools back to sessions. An OAuth connection can also connect again, which starts
-    a new grant.
+    a new grant. For a built-in connector, Stream can approve a new schema of a tool itself. Then
+    sessions use the tool and you do not need this operation. That approval does not apply to a
+    schema_digest that an agent config grants.
 
     Each tool must be in the list of GET .../tools, with the schema_digest of that list. If a tool is
     not in the list, the response is a 400. If a schema_digest is different, the response is a 409. If a

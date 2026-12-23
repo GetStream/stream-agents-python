@@ -21,7 +21,8 @@ class TransferCallRequest:
     Attributes:
         from_ (str): One of your phone numbers. The person sees this number.
         session_id (str): The ID of the session. The router adds the person to the Stream call of the session.
-        to (str): The phone number of the person to add to the call.
+        to (str): The phone number of the person to add to the call. To transfer to a SIP address, set it as sip_uri in
+            a SIP destination of the agent config.
         tags (TransferCallRequestTags | Unset):
     """
 

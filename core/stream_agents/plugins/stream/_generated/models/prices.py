@@ -21,12 +21,10 @@ class Prices:
         at (datetime.datetime): The time of the read.
         entries (list[Price]): All items with a price now, by modality, provider, model and region. The BYOK price of an
             item comes after its price without BYOK.
-        upcoming (list[Price]): The prices from the price changes after at, soonest first.
     """
 
     at: datetime.datetime
     entries: list[Price]
-    upcoming: list[Price]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,18 +35,12 @@ class Prices:
             entries_item = entries_item_data.to_dict()
             entries.append(entries_item)
 
-        upcoming = []
-        for upcoming_item_data in self.upcoming:
-            upcoming_item = upcoming_item_data.to_dict()
-            upcoming.append(upcoming_item)
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "at": at,
                 "entries": entries,
-                "upcoming": upcoming,
             }
         )
 
@@ -68,17 +60,9 @@ class Prices:
 
             entries.append(entries_item)
 
-        upcoming = []
-        _upcoming = d.pop("upcoming")
-        for upcoming_item_data in _upcoming:
-            upcoming_item = Price.from_dict(upcoming_item_data)
-
-            upcoming.append(upcoming_item)
-
         prices = cls(
             at=at,
             entries=entries,
-            upcoming=upcoming,
         )
 
         prices.additional_properties = d
