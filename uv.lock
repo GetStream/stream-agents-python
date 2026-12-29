@@ -50,6 +50,7 @@ members = [
     "stream-agents-plugins-vogent",
     "stream-agents-plugins-wizper",
     "stream-agents-plugins-xai",
+    "stream-agents-plugins-yoob",
 ]
 overrides = [{ name = "numpy", specifier = ">=1.26.0,<2.0" }]
 build-constraints = [{ name = "cython", specifier = "<3.3" }]
@@ -5810,6 +5811,9 @@ wizper = [
 xai = [
     { name = "stream-agents-plugins-xai" },
 ]
+yoob = [
+    { name = "stream-agents-plugins-yoob" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -5873,10 +5877,11 @@ requires-dist = [
     { name = "stream-agents-plugins-vogent", marker = "extra == 'vogent'", editable = "plugins/vogent" },
     { name = "stream-agents-plugins-wizper", marker = "extra == 'wizper'", editable = "plugins/wizper" },
     { name = "stream-agents-plugins-xai", marker = "extra == 'xai'", editable = "plugins/xai" },
+    { name = "stream-agents-plugins-yoob", marker = "extra == 'yoob'", editable = "plugins/yoob" },
     { name = "urllib3", specifier = ">=2.6.3" },
     { name = "uvicorn", specifier = ">=0.38.0" },
 ]
-provides-extras = ["anam", "anthropic", "assemblyai", "aws", "cartesia", "decart", "deepgram", "dev", "elevenlabs", "fast-whisper", "fish", "gemini", "getstream", "huggingface", "inworld", "kokoro", "local", "minimax", "mistral", "moondream", "nvidia", "omni", "openai", "openrouter", "pocket", "qdrant", "qwen", "redis", "roboflow", "sarvam", "smart-turn", "speechify", "stream", "telnyx", "tencent", "turbopuffer", "twelvelabs", "twilio", "ultralytics", "vogent", "wizper", "xai"]
+provides-extras = ["anam", "anthropic", "assemblyai", "aws", "cartesia", "decart", "deepgram", "dev", "elevenlabs", "fast-whisper", "fish", "gemini", "getstream", "huggingface", "inworld", "kokoro", "local", "minimax", "mistral", "moondream", "nvidia", "omni", "openai", "openrouter", "pocket", "qdrant", "qwen", "redis", "roboflow", "sarvam", "smart-turn", "speechify", "stream", "telnyx", "tencent", "turbopuffer", "twelvelabs", "twilio", "ultralytics", "vogent", "wizper", "xai", "yoob"]
 
 [[package]]
 name = "stream-agents-plugins-anam"
@@ -7023,6 +7028,32 @@ dev = [
     { name = "pytest", specifier = ">=8.4.1" },
     { name = "pytest-asyncio", specifier = ">=1.0.0" },
     { name = "python-dotenv", specifier = ">=1.1.1" },
+]
+
+[[package]]
+name = "stream-agents-plugins-yoob"
+source = { editable = "plugins/yoob" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "stream-agents" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiohttp", specifier = ">=3.9" },
+    { name = "stream-agents", editable = "core" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8.4.1" },
+    { name = "pytest-asyncio", specifier = ">=1.0.0" },
 ]
 
 [[package]]

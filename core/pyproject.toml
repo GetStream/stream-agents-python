@@ -94,6 +94,7 @@ speechify = ["stream-agents-plugins-speechify"]
 # Included in stream-agents directly; kept as a no-op extra so `stream-agents[stream]` still works.
 stream = []
 omni = ["stream-agents-plugins-omni"]
+yoob = ["stream-agents-plugins-yoob"]
 
 
 [tool.hatch.metadata]

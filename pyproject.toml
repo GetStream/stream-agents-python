@@ -44,6 +44,7 @@ stream-agents-plugins-tencent = { workspace = true }
 stream-agents-plugins-twelvelabs = { workspace = true }
 stream-agents-plugins-speechify = { workspace = true }
 stream-agents-plugins-omni = { workspace = true }
+stream-agents-plugins-yoob = { workspace = true }
 
 [tool.uv]
 # Workspace-level override to resolve numpy version conflicts
@@ -100,6 +101,7 @@ members = [
     "plugins/twelvelabs",
     "plugins/speechify",
     "plugins/omni",
+    "plugins/yoob",
 ]
 exclude = [
     "**/__pycache__",
