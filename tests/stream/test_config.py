@@ -785,6 +785,76 @@ class TestSyncAgent:
 
         assert "tools" not in router.configs[result.config.id]
 
+    async def test_agents_are_sent_with_the_routers_keys(
+        self, router: Router, support_dir
+    ):
+        (support_dir / "agent.yaml").write_text(
+            "name: support\n"
+            "mode: text\n"
+            "agents:\n"
+            "  - config: billing\n"
+            "    tool: ask_billing\n"
+            "    description: Answers questions about invoices.\n"
+            "    timeout_ms: 60000\n"
+            "    max_tool_rounds: 4\n"
+            "  - config: returns\n"
+            "    tool: ask_returns\n"
+            "  - config: triage\n"
+            "    tool: ask_triage\n"
+            "    timeout_ms: 0\n"
+            "    max_tool_rounds: 0\n"
+        )
+
+        await stream.sync_agent(
+            "support", path=str(support_dir), url=router.url, customer_id="acme"
+        )
+
+        assert router.bodies[-1]["agents"] == [
+            {
+                "config": "billing",
+                "tool": "ask_billing",
+                "description": "Answers questions about invoices.",
+                "timeout_ms": 60000,
+                "max_tool_rounds": 4,
+            },
+            {
+                "config": "returns",
+                "tool": "ask_returns",
+            },
+            {
+                "config": "triage",
+                "tool": "ask_triage",
+                "timeout_ms": 0,
+                "max_tool_rounds": 0,
+            },
+        ]
+
+    async def test_an_empty_agents_list_is_sent_so_the_stored_ones_are_removed(
+        self, router: Router, support_dir
+    ):
+        (support_dir / "agent.yaml").write_text("name: support\nagents: []\n")
+
+        result = await stream.sync_agent(
+            "support", path=str(support_dir), url=router.url, customer_id="acme"
+        )
+
+        assert router.bodies[-1]["agents"] == []
+        assert router.configs[result.config.id]["agents"] == []
+
+    @pytest.mark.parametrize(
+        "declared", ["llm: llm-fast\n", "agents:\n", "agents: null\n", "agents: ~\n"]
+    )
+    async def test_a_file_naming_no_agents_sends_none_so_the_stored_ones_stay(
+        self, router: Router, support_dir, declared: str
+    ):
+        (support_dir / "agent.yaml").write_text("name: support\n" + declared)
+
+        await stream.sync_agent(
+            "support", path=str(support_dir), url=router.url, customer_id="acme"
+        )
+
+        assert "agents" not in router.bodies[-1]
+
     async def test_the_channels_the_agent_answers_on_are_sent(
         self, router: Router, support_dir
     ):
