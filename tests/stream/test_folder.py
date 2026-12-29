@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from stream_agents.plugins.stream.folder import (
     ChannelSettings,
+    ChildAgentSettings,
     ConnectorSettings,
     FloorControlSettings,
     GreetingSettings,
@@ -1064,6 +1065,156 @@ class TestFolder:
         write(root, "agent.yaml", "name: artist\nsandbox_options:\n" + options)
 
         with pytest.raises(ValueError, match="sandbox_options"):
+            load(root)
+
+    @pytest.mark.parametrize(
+        ("declared", "children"),
+        [
+            (
+                "agents:\n"
+                "  - config: billing\n"
+                "    tool: ask_billing\n"
+                "    description: Answers questions about invoices.\n"
+                "    timeout_ms: 60000\n"
+                "    max_tool_rounds: -1\n"
+                "  - {config: returns, tool: ask_returns}\n",
+                [
+                    ChildAgentSettings(
+                        config="billing",
+                        tool="ask_billing",
+                        description="Answers questions about invoices.",
+                        timeout_ms=60000,
+                        max_tool_rounds=-1,
+                    ),
+                    ChildAgentSettings(config="returns", tool="ask_returns"),
+                ],
+            ),
+            (
+                "agents: [{config: billing, tool: ask_billing, max_tool_rounds: 0}]\n",
+                [
+                    ChildAgentSettings(
+                        config="billing", tool="ask_billing", max_tool_rounds=0
+                    )
+                ],
+            ),
+            # Ranges are checked by the router, so timeout_ms: 0 is preserved as written.
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    timeout_ms: 0\n",
+                [
+                    ChildAgentSettings(
+                        config="billing", tool="ask_billing", timeout_ms=0
+                    )
+                ],
+            ),
+            (
+                "agents:\n"
+                "  - config: billing\n"
+                "    tool: ask_billing\n"
+                "    description:\n"
+                "    timeout_ms: ~\n"
+                "    max_tool_rounds: null\n",
+                [ChildAgentSettings(config="billing", tool="ask_billing")],
+            ),
+            ("agents: []\n", []),
+            ("agents:\nllm: llm-fast\n", None),
+            ("agents: null\n", None),
+            ("agents: ~\n", None),
+            ("agents:\n  # later\n", None),
+            ("llm: llm-fast\n", None),
+        ],
+    )
+    def test_agents_are_read_with_the_keys_the_router_takes(
+        self, tmp_path: Path, declared: str, children: list[ChildAgentSettings] | None
+    ):
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", "name: jean\n" + declared)
+
+        assert load(root).settings.agents == children
+
+    @pytest.mark.parametrize(
+        ("declared", "reason"),
+        [
+            ("agents: billing\n", "agents should be a list"),
+            ("agents:\n  config: billing\n", "agents should be a list"),
+            ("agents: 5\n", "agents should be a list"),
+            ("agents: true\n", "agents should be a list"),
+            (
+                "agents:\n  - billing\n",
+                "agents: each entry must be a mapping with a config and a tool",
+            ),
+            (
+                "agents:\n  - ~\n",
+                "agents: each entry must be a mapping with a config and a tool",
+            ),
+            (
+                "agents:\n  - tool: ask_billing\n",
+                "agents: each entry must be a mapping with a config and a tool",
+            ),
+            (
+                "agents:\n  - config: billing\n",
+                "agents: each entry must be a mapping with a config and a tool",
+            ),
+            (
+                'agents:\n  - config: "   "\n    tool: ask_billing\n',
+                "agents: each entry must be a mapping with a config and a tool",
+            ),
+            (
+                'agents:\n  - config: billing\n    tool: ""\n',
+                "agents: each entry must be a mapping with a config and a tool",
+            ),
+            (
+                "agents:\n  - config: 123\n    tool: ask_billing\n",
+                "agents.config must be a string",
+            ),
+            (
+                "agents:\n  - config: [billing]\n    tool: ask_billing\n",
+                "agents.config must be a string",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: 123\n",
+                "agents.tool must be a string",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    description: [a]\n",
+                "agents.description must be a string",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    timeout: 60000\n",
+                "unknown agents setting: timeout",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    timeout_ms: 1m\n",
+                "agents.timeout_ms must be a whole number",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    timeout_ms: 60000.5\n",
+                "agents.timeout_ms must be a whole number",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    timeout_ms: true\n",
+                "agents.timeout_ms must be a whole number",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    max_tool_rounds: 2.5\n",
+                "agents.max_tool_rounds must be a whole number",
+            ),
+            (
+                "agents:\n  - config: billing\n    tool: ask_billing\n    max_tool_rounds: false\n",
+                "agents.max_tool_rounds must be a whole number",
+            ),
+            (
+                'agents:\n  - config: billing\n    tool: ask_billing\n    max_tool_rounds: "4"\n',
+                "agents.max_tool_rounds must be a whole number",
+            ),
+        ],
+    )
+    def test_agents_that_cannot_be_read_are_refused(
+        self, tmp_path: Path, declared: str, reason: str
+    ):
+        root = tmp_path / "jean"
+        write(root, "agent.yaml", "name: jean\n" + declared)
+
+        with pytest.raises(ValueError, match=re.escape(reason)):
             load(root)
 
     def test_the_channels_an_agent_answers_on_round_trip(self, tmp_path: Path):

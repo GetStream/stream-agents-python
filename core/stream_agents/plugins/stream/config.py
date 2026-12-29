@@ -28,6 +28,7 @@ from ._generated.models import (
     AgentScheduling,
     ChannelIdentity,
     ChannelLineRequest,
+    ChildAgent,
     ConnectionOwnerType,
     DispatchSetting,
     ErrorResponse,
@@ -387,6 +388,20 @@ async def _declare_settings(
                 output_retention=group.output_retention or UNSET,
             )
             for group in settings.tools
+        ]
+    if settings.agents is not None:
+        # An empty list is sent so the router removes any stored child agents.
+        body.agents = [
+            ChildAgent(
+                config=child.config,
+                tool=child.tool,
+                description=child.description or UNSET,
+                timeout_ms=UNSET if child.timeout_ms is None else child.timeout_ms,
+                max_tool_rounds=(
+                    UNSET if child.max_tool_rounds is None else child.max_tool_rounds
+                ),
+            )
+            for child in settings.agents
         ]
     if settings.channels is not None:
         declared = AgentChannels()

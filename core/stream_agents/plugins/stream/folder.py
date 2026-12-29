@@ -217,6 +217,24 @@ class GreetingSettings:
 
 
 @dataclass
+class ChildAgentSettings:
+    """One text agent of the same app this agent may hand work to, offered to its model
+    as a tool."""
+
+    config: str
+    """The agent config that receives the work, by name or ID."""
+    tool: str
+    """The tool name the model uses to call the agent."""
+    description: str = ""
+    """The description the model uses to decide when to call the agent."""
+    timeout_ms: int | None = None
+    """The maximum duration of one call, in milliseconds. None uses the router's default."""
+    max_tool_rounds: int | None = None
+    """The maximum number of tool rounds after the agent receives its input. None uses
+    the router's default."""
+
+
+@dataclass
 class FloorControlSettings:
     """The model that controls the agent's floor, and how long a caller may wait once they
     stop, each None when the file does not name it, and both sent as written: which models
@@ -275,6 +293,9 @@ class Settings:
     """The groups naming the functions this process provides that the agent may offer: a
     function no group names is never offered. None when the file says nothing, which
     leaves the groups stored."""
+    agents: list[ChildAgentSettings] | None = None
+    """Other text agents of the same app this agent may hand work to, each offered to its
+    model as a tool. None leaves the stored list; an empty list removes it."""
     channels: ChannelsSettings | None = None
     """Lines the agent answers on besides Stream Chat. The provider's credentials live on
     the router, connected once for the app; this only names the numbers."""
@@ -539,6 +560,8 @@ def _declare(path: Path) -> Settings:
             _refuse_mcp_servers(path, value)
         elif field_name == "tools":
             settings.tools = _tools(path, value)
+        elif field_name == "agents":
+            settings.agents = _agents(path, value)
         elif field_name == "channels":
             settings.channels = _channels(path, value)
         elif field_name == "scheduling":
@@ -835,6 +858,64 @@ def _loading(path: Path, owner: str, value: object) -> str:
             f'{path}: {owner}: loading is {", ".join(TOOL_LOADINGS)}, not "{loading}"'
         )
     return loading
+
+
+def _agents(path: Path, value: object) -> list[ChildAgentSettings] | None:
+    """The app's other text agents this agent may hand work to, each offered as a tool.
+
+    None leaves the stored list; an empty list removes it. Only the keys and value types
+    are checked here; ranges, tool name syntax, and target agent existence are checked by
+    the router on sync.
+    """
+    if value is None:
+        return None
+    if not isinstance(value, list):
+        raise ValueError(f"{path}: agents should be a list")
+    children: list[ChildAgentSettings] = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise ValueError(
+                f"{path}: agents: each entry must be a mapping with a config and a tool"
+            )
+        extra = set(item) - {
+            "config",
+            "tool",
+            "description",
+            "timeout_ms",
+            "max_tool_rounds",
+        }
+        if extra:
+            unknown = sorted(str(key) for key in extra)[0]
+            raise ValueError(f"{path}: unknown agents setting: {unknown}")
+        config = item.get("config")
+        if config is not None and not isinstance(config, str):
+            raise ValueError(f"{path}: agents.config must be a string")
+        tool = item.get("tool")
+        if tool is not None and not isinstance(tool, str):
+            raise ValueError(f"{path}: agents.tool must be a string")
+        if not config or not config.strip() or not tool or not tool.strip():
+            raise ValueError(
+                f"{path}: agents: each entry must be a mapping with a config and a tool"
+            )
+        description = item.get("description")
+        if description is not None and not isinstance(description, str):
+            raise ValueError(f"{path}: agents.description must be a string")
+        timeout_ms = item.get("timeout_ms")
+        if timeout_ms is not None and type(timeout_ms) is not int:
+            raise ValueError(f"{path}: agents.timeout_ms must be a whole number")
+        max_tool_rounds = item.get("max_tool_rounds")
+        if max_tool_rounds is not None and type(max_tool_rounds) is not int:
+            raise ValueError(f"{path}: agents.max_tool_rounds must be a whole number")
+        children.append(
+            ChildAgentSettings(
+                config=config,
+                tool=tool,
+                description=description or "",
+                timeout_ms=timeout_ms,
+                max_tool_rounds=max_tool_rounds,
+            )
+        )
+    return children
 
 
 def _channels(path: Path, value: object) -> ChannelsSettings | None:
