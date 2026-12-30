@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stream-agents-plugins-funasr"
+dynamic = ["version"]
+description = "Local SenseVoice speech recognition using FunASR models for Stream Agents"
+readme = "README.md"
+keywords = ["funasr", "sensevoice", "STT", "speech-to-text", "AI", "voice agents", "agents"]
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "stream-agents",
+    "kaldi-native-fbank>=1.20",
+    "numpy>=1.24",
+    "onnxruntime>=1.16.1,<2",
+    "sentencepiece>=0.2",
+    "pooch>=1.6",
+]
+
+[project.urls]
+Documentation = "https://getstream.io/agents/"
+Website = "https://getstream.io/agents/"
+Source = "https://github.com/GetStream/stream-agents-python"
+
+[tool.hatch.version]
+source = "vcs"
+raw-options = { root = "..", search_parent_directories = true, fallback_version = "0.0.0" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["stream_agents"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/stream_agents"]
+
+[tool.uv.sources]
+stream-agents = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.0.0",
+]

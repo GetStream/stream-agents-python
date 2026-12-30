@@ -27,6 +27,7 @@ stream-agents-plugins-inworld = { workspace = true }
 stream-agents-plugins-moondream = { workspace = true }
 stream-agents-plugins-vogent = { workspace = true }
 stream-agents-plugins-fast-whisper = { workspace = true }
+stream-agents-plugins-funasr = { workspace = true }
 stream-agents-plugins-roboflow = { workspace = true }
 stream-agents-plugins-decart = { workspace = true }
 stream-agents-plugins-telnyx = { workspace = true }
@@ -83,6 +84,7 @@ members = [
     "plugins/vogent",
     "plugins/moondream",
     "plugins/fast_whisper",
+    "plugins/funasr",
     "plugins/roboflow",
     "plugins/decart",
     "plugins/telnyx",
